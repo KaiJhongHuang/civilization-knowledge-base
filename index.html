@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en" class="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civilization Knowledge Base</title>
+<meta name="description" content="Civilization Knowledge Base 地球文明知識庫: a catalog of the most authoritative public sources across all of human civilization, each rated for authority and marked for whether an AI can fetch it.">
+<script>(function(){var t;try{t=localStorage.getItem('ckb-theme')}catch(e){}if(t!=='day'&&t!=='night')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.className=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Libre+Franklin:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+.day{--paper:#FFFFFF;--plate:#F7F5F0;--field:#FFFFFF;--ink:#141414;--ink2:#3A3936;--mute:#5E5A54;--rule:#D3CFC8;--rule2:#141414;--leader:#8E8A83;--frame:#141414;--title:#141414;--device:#141414;--accent:#A8321C;--accent-ink:#FFFFFF;--btn:#141414;--btn-ink:#FFFFFF}
+.night{--paper:#16110C;--plate:#1E1812;--field:#110D09;--ink:#ECE3D0;--ink2:#CDC2AC;--mute:#A39885;--rule:#463E34;--rule2:#8A7F6E;--leader:#6E6455;--frame:#9C7F4A;--title:#DDB970;--device:#C9A25A;--accent:#D4AA5C;--accent-ink:#16110C;--btn:#ECE3D0;--btn-ink:#16110C}
+body{margin:0;background:var(--paper)}
+*{box-sizing:border-box}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input::placeholder{color:var(--mute);opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.btn:hover{background:var(--accent) !important;border-color:var(--accent) !important;color:var(--accent-ink) !important}
+.lng:hover{color:var(--accent) !important}
+.hb{position:relative;height:16px;border:1px solid var(--rule2);border-bottom:0;border-radius:10px 10px 0 0}
+.hb::before{content:'';position:absolute;left:50%;top:-17px;height:16px;border-left:1px solid var(--rule2)}
+.br{display:block;padding:16px 0 14px;border-bottom:1px solid var(--rule);min-height:44px}
+.br:hover .nm{color:var(--accent)}.br:hover .ld{border-bottom-color:var(--accent)}
+.ln{display:flex;align-items:baseline;gap:8px}
+.rn{flex:none;width:2.4em;font-family:'Libre Caslon Display',serif;font-size:19px;color:var(--accent)}
+.nm{font-family:'EB Garamond',serif;font-size:20px;line-height:1.2}
+.ld{flex:1;min-width:12px;border-bottom:1px dotted var(--leader);transform:translateY(-5px)}
+.ct{font-family:'EB Garamond',serif;font-size:19px;font-variant-numeric:oldstyle-nums tabular-nums}
+.zh{display:block;margin:5px 0 0 2.4em;padding-left:8px;font-family:'Noto Serif TC',serif;font-size:14px;color:var(--mute);letter-spacing:0.08em}
+.gh{text-align:center;padding:0 8px}
+.gn{margin:0;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:0.1em;font-size:20px}.gs{margin:2px 0 0;font-family:'EB Garamond',serif;font-style:italic;font-size:15px;color:var(--mute)}.gz{font-style:normal;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:0.1em;margin-left:4px}
+.tl{font-family:'Libre Caslon Display',serif;font-size:64px;line-height:1}.tn{font-family:'EB Garamond',serif;font-size:21px}.td{margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.fg{margin:0;font-family:'Libre Caslon Display',serif;font-size:clamp(46px,4.8vw,64px);line-height:1}.fl{margin:10px 0 0;font-size:15px;color:var(--ink2)}
+@media (max-width:1000px){.sys{grid-template-columns:1fr 1fr !important}.big{display:none}}
+@media (max-width:700px){.top{flex-direction:column;align-items:flex-start !important}.sys,.two{grid-template-columns:1fr !important}.sform{flex-direction:column}.sform button{width:100%;border-left:0 !important;border-top:1px solid var(--ink) !important}.tp{padding:40px 18px 32px !important}}
+.lng{border-bottom:1px solid transparent !important;color:var(--mute) !important;font-weight:400 !important}.lng[aria-pressed=true]{border-bottom-color:var(--ink) !important;color:var(--ink) !important;font-weight:600 !important}
+.thm:hover{color:var(--accent) !important}
+
+/* zh typography safety net */
+html[lang^="zh"]{
+  /* 中文明體：西文用 EB Garamond、中文用 Noto Serif TC */
+  --zh-serif:'EB Garamond','Noto Serif TC',serif;
+  /* 中文介面小字（12–14px 的標籤、計數、篩選）改用系統黑體，不另外下載字型：
+     Apple 蘋方、Android/Linux 思源黑體、Windows 微軟正黑體 */
+  --zh-ui:'Libre Franklin','PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;
+
+  /* 安全網：任何漏改的 italic 都不再把中文「硬斜」；EB Garamond 有真斜體，
+     西文斜體不受影響。font-synthesis 會繼承，放在 html 上全站有效。 */
+  font-synthesis-style:none;
+
+  /* 避頭尾：strict 是最嚴的禁則（Chromium/Safari/Firefox 都支援） */
+  line-break:strict;
+  word-break:normal;
+
+  /* 臺灣習慣標點居中、全形、不擠壓。Noto Serif TC 的「，。、」字身在正中，
+     半形擠壓後兩側不對稱，所以明確關掉。只支援 Chromium 123+，其他瀏覽器本來就不擠壓。 */
+  text-spacing-trim:space-all;
+
+  /* 中西文之間自動補 1/8em 間隙。漸進增強，不支援的瀏覽器會忽略；
+     文案裡已有的半形空格保留，兩者不會疊加。 */
+  text-autospace:ideograph-alpha ideograph-numeric;
+}
+/* 避免段落最後一行只剩一兩個字（孤字）；標題分行求平衡 */
+html[lang^="zh"] p,
+html[lang^="zh"] dd,
+html[lang^="zh"] li{text-wrap:pretty}
+html[lang^="zh"] h1,
+html[lang^="zh"] h2,
+html[lang^="zh"] h4{text-wrap:balance}
+
+/* ==================================================================
+   index.html
+   ================================================================== */
+
+/* ---- 1. 字體安全網 ------------------------------------------------
+   所有會被換成中文的元素（[data-zh]）一律補上 Noto Serif TC。
+   原本行內只寫 'EB Garamond',serif 或 'Libre Caslon Display',serif 的
+   元素（副題、引言、h2、說明文字等約 15 處），中文會落到系統預設字體：
+   iPhone 多半是蘋方黑體，Windows 是新細明體。
+   !important：要蓋過行內 font-family / font-style / font-variant。 */
+html[lang^="zh"] [data-zh]{font-family:var(--zh-serif) !important}
+html[lang^="zh"] [data-zh][style*="font-style:italic"]{font-style:normal !important}
+html[lang^="zh"] [data-zh][style*="small-caps"]{font-variant:normal !important}
+
+/* ---- 2. 頁首 ---- */
+html[lang^="zh"] header a[href="./"] > span{letter-spacing:.12em}
+html[lang^="zh"] header .nav a[data-zh]{font-size:16px;letter-spacing:.1em}
+
+/* ---- 3. 扉頁（純 CSS 版，現有 HTML 不動）----------------------------
+   順序：小題 → 雙線 → 主標「地球文明知識庫」 → 朱紅短線 → 英文副標 → 引言…
+   做法：.tp 改成直向 flex，用 order 重排。
+   width:100% 是必要的：在 flex 裡 margin:auto 會讓元素縮成內容寬度，
+   空的雙線 div 會變成 0 寬而消失（figure 的行內 width:132px 不受影響）。 */
+html[lang^="zh"] .tp{display:flex;flex-direction:column}
+html[lang^="zh"] .tp > *{order:10;width:100%}
+
+/* 小題「人類知識公開來源的參考指南」：取消斜體（安全網已處理），改成疏排小字 */
+html[lang^="zh"] .tp > p:first-child{
+  order:1;
+  font-size:clamp(15px,1.3vw,18px) !important;
+  letter-spacing:.42em;padding-left:.42em;   /* padding 抵銷行末字距，置中才準 */
+  color:var(--ink2) !important;
+}
+/* 雙線 */
+html[lang^="zh"] .tp > p:first-child + div{order:2;margin:22px auto 30px !important}
+
+/* 主標：原本 52px／600／字距 .28em 的副標，升為主標 */
+html[lang^="zh"] .tp > h1 + div{order:3;margin:0 !important}
+html[lang^="zh"] .tp > h1 + div > span{display:none}   /* 兩側朱紅線移到英文副標上方，見 h1::before */
+html[lang^="zh"] .tp > h1 + div > p{
+  font-weight:700 !important;
+  /* 9.4vw：320px 寬手機上七個字剛好一行（約 236px）；1190px 以上封頂 112px */
+  font-size:clamp(28px,9.4vw,112px) !important;
+  line-height:1.25 !important;
+  letter-spacing:.14em !important;       /* 大字不需要 .28em，.12–.16em 最穩 */
+  margin-right:-.14em !important;        /* 抵銷最後一字的字距，視覺置中 */
+  white-space:nowrap;
+}
+/* 夜間金字在深底上會「暈開」顯得更粗，主標反而降一級字重 */
+html.night[lang^="zh"] .tp > h1 + div > p{font-weight:600 !important}
+
+/* 英文副標：原本 148px 的 h1，降成兩行小標 */
+html[lang^="zh"] .tp > h1{
+  order:4;
+  margin-top:clamp(18px,2.2vw,28px) !important;
+  font-size:clamp(20px,2.6vw,34px) !important;
+  line-height:1.12 !important;
+  letter-spacing:.01em !important;
+  color:var(--ink2) !important;
+}
+html[lang^="zh"] .tp > h1::before{
+  content:"";display:block;width:48px;
+  margin:0 auto clamp(16px,2vw,24px);
+  border-top:1px solid var(--accent);
+}
+
+/* 引言「收錄人類文明各領域…」：34em 對中文太寬（一行 34 字），改成兩行對稱 */
+html[lang^="zh"] .tp > p[style*="max-width:34em"]{
+  max-width:22em !important;
+  font-size:clamp(17px,1.5vw,20px) !important;
+  line-height:1.9 !important;
+  letter-spacing:.04em;
+  text-wrap:balance;
+}
+html.night[lang^="zh"] .tp > p[style*="max-width:34em"]{font-weight:500}
+
+/* 「兩種語言 · 十二大類 · 五十一個領域」 */
+html[lang^="zh"] .tp > p[style*="small-caps"]{
+  font-size:15px !important;
+  letter-spacing:.24em !important;padding-left:.24em;
+}
+/* 搜尋框：20px 的中文 placeholder 偏大 */
+html[lang^="zh"] #q{font-size:18px !important}
+
+/* 按鈕「瀏覽目錄」：明體 600、疏排 */
+html[lang^="zh"] .tp a.btn{
+  font-size:16px !important;font-weight:600 !important;
+  letter-spacing:.24em !important;
+  padding:0 30px 0 calc(30px + .24em) !important;
+}
+html[lang^="zh"] .tp a[href="#rating"]{font-size:17px !important;letter-spacing:.08em}
+/* 扉頁底線「開放資料 · 不追蹤」 */
+html[lang^="zh"] .tp > div:last-child span[data-zh]{font-size:14px;letter-spacing:.16em !important}
+
+/* ---- 4. 數字欄 ---- */
+html[lang^="zh"] .fl{font-size:16px;letter-spacing:.12em}
+
+/* ---- 5. 各節標題 h2 與引言 ----
+   h2「來源如何評級」「給人，也給 AI」原本只有 Libre Caslon Display（沒有中文字），
+   靠安全網補上明體後，再設中文專用的字重、字級、行高。 */
+html[lang^="zh"] h2[data-zh]{
+  font-weight:600 !important;
+  font-size:clamp(28px,3vw,40px) !important;
+  line-height:1.3 !important;
+  letter-spacing:.12em;
+}
+/* 各節右側斜體引言 */
+html[lang^="zh"] section > div:first-child > p[data-zh]{
+  font-size:17px !important;line-height:1.85 !important;letter-spacing:.02em;
+}
+
+/* 「Système figuré 知識體系圖」主從對調（純 CSS）：
+   中文放大到與其他 h2 同級，法文退為小字。row-reverse 讓中文排在前面。 */
+html[lang^="zh"] #system{
+  display:flex;flex-wrap:wrap;flex-direction:row-reverse;
+  justify-content:flex-end;align-items:baseline;column-gap:.6em;
+  font-size:clamp(18px,1.8vw,24px) !important;
+  line-height:1.3 !important;
+  color:var(--ink2);
+}
+html[lang^="zh"] #system > span[lang]{
+  font-size:clamp(28px,3vw,40px) !important;
+  font-weight:600;
+  letter-spacing:.12em !important;
+  margin-left:0 !important;
+  color:var(--ink) !important;
+}
+
+/* ---- 6. 十二大類：中文為主、英文為輔 ------------------------------
+   .ln 用 display:contents 拆開，讓 .br 變成格線：
+   第一列「I ｜ 物質與宇宙 ……… 29」，第二列英文小字。不用改 HTML。 */
+html[lang^="zh"] .br{
+  display:grid;
+  grid-template-columns:auto minmax(0,max-content) minmax(12px,1fr) auto;
+  column-gap:8px;align-items:baseline;
+}
+html[lang^="zh"] .br .ln{display:contents}
+html[lang^="zh"] .br .rn{grid-column:1;grid-row:1;text-align:right;padding-right:.3em}
+html[lang^="zh"] .br .zh{
+  grid-column:2;grid-row:1;
+  margin:0;padding:0;
+  font-size:18px;line-height:1.4;letter-spacing:.06em;
+  color:var(--ink);
+}
+html[lang^="zh"] .br .ld{grid-column:3;grid-row:1}
+html[lang^="zh"] .br .ct{grid-column:4;grid-row:1}
+html[lang^="zh"] .br .nm{
+  grid-column:2 / 5;grid-row:2;
+  margin-top:2px;
+  font-size:15px;font-style:italic;line-height:1.3;   /* 斜體只落在英文上，這是英文的傳統 */
+  color:var(--mute);
+}
+html[lang^="zh"] .br:hover .zh{color:var(--accent)}
+html[lang^="zh"] .br:hover .nm{color:var(--mute)}
+html.night[lang^="zh"] .br .zh{font-weight:500}
+/* 中文旁的數字用等高數字；舊式數字高低起伏，配方塊字顯得跳 */
+html[lang^="zh"] .ct{font-variant-numeric:lining-nums tabular-nums;font-size:18px}
+
+/* 四個大組（自然、人類、技術、記憶與理性）
+   沒改 HTML 時：先把小字中文放大到看得清楚。 */
+html[lang^="zh"] .gz{font-size:16px;color:var(--ink);letter-spacing:.16em}
+/* 【需 HTML】.gn 加上 data-zh 之後：組名改顯示中文，隱藏重複的 .gz */
+html[lang^="zh"] .gn[data-zh]{
+  font-size:21px;font-weight:600;font-variant:normal;
+  letter-spacing:.3em;padding-left:.3em;
+}
+html[lang^="zh"] .gn[data-zh] ~ .gs{font-style:normal}
+html[lang^="zh"] .gn[data-zh] ~ .gs .gz{display:none}
+
+/* 【需 HTML】「Human knowledge／人類知識」頂框加上 data-zh 之後 */
+html[lang^="zh"] a[style*="double"] > span[data-zh]{
+  font-size:21px !important;font-weight:600;
+  letter-spacing:.3em !important;padding-left:.3em;
+}
+html[lang^="zh"] a[style*="double"] > span[data-zh] + span{font-style:normal !important}
+html[lang^="zh"] a[style*="double"] > span[data-zh] + span > span[lang]{display:none}
+
+/* ---- 7. 評級 S／A／B／C ---- */
+html[lang^="zh"] .tn{font-size:20px;font-weight:600;letter-spacing:.1em}
+html[lang^="zh"] .td{font-size:16px;line-height:1.85}
+html.night[lang^="zh"] .td{font-weight:500}
+html[lang^="zh"] section[aria-labelledby="rating"] > p[data-zh]{
+  font-size:16px !important;line-height:1.8 !important;
+}
+
+/* ---- 8. 給人，也給 AI ---- */
+html[lang^="zh"] .two > div > p[style*="small-caps"]{
+  font-size:17px !important;font-weight:600;
+  letter-spacing:.16em !important;
+}
+html[lang^="zh"] .two > div > p[style*="font-size:20px"]{
+  font-size:18px !important;line-height:1.9 !important;letter-spacing:.02em;
+}
+html.night[lang^="zh"] .two > div > p[style*="font-size:20px"]{font-weight:500}
+
+/* ---- 9. 頁尾 ---- */
+html[lang^="zh"] footer p > span[data-zh]{
+  font-size:15px !important;letter-spacing:.04em;margin-top:8px !important;
+}
+html[lang^="zh"] footer .nav a[data-zh]{letter-spacing:.1em}
+html[lang^="zh"] footer .nav span[data-zh]{font-size:15px !important;letter-spacing:.08em}
+html[lang^="zh"] footer > p[data-zh]{font-size:15px !important;line-height:1.85 !important}
+
+
+
+/* phone layout fixes (seen on a real device 2026-11-28) */
+@media (max-width:700px){
+.figs{grid-template-columns:1fr 1fr !important}
+.figs>div{padding:20px 14px 18px !important;border-left:0 !important}
+.figs>div:nth-child(even){border-left:1px solid var(--rule) !important}
+.figs>div:nth-child(n+3){border-top:1px solid var(--rule)}
+.figs .fg{font-size:44px}
+.tiers{grid-template-columns:1fr !important}
+.tiers>div{padding:24px 0 26px !important;border-left:0 !important}
+}
+html[lang^="zh"] p,html[lang^="zh"] dd{text-wrap:pretty}
+html[lang^="zh"] .tp p{text-wrap:balance}
+html[lang^="zh"] .gs{font-style:normal;font-family:'Noto Serif TC',serif;font-size:14px;letter-spacing:.06em}
+html[lang^="zh"] a[style*="double"] > span + span{font-style:normal !important;font-family:'Noto Serif TC',serif !important;font-size:14px !important}
+</style>
+</head>
+<body>
+<div style="background: var(--paper); color: var(--ink); font-family:'Libre Franklin','Noto Serif TC',sans-serif; width:100%;">
+
+  <header style="max-width:1240px;margin:0 auto;padding:20px clamp(20px,4vw,40px) 0;">
+    <div class="top" style="display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;">
+      <a href="./" style="display:inline-flex;align-items:center;gap:12px;min-height:44px;font-family:'EB Garamond','Noto Serif TC',serif;font-size:21px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--device);"><circle cx="12" cy="12" r="10.5"/><ellipse cx="12" cy="12" rx="4.5" ry="10.5"/><path d="M1.5 12H22.5M3.5 6.5H20.5M3.5 17.5H20.5"/></svg>
+        <span data-zh="地球文明知識庫">Civilization Knowledge Base</span>
+      </a>
+      <nav class="nav" aria-label="Primary" style="display:flex;align-items:center;gap:clamp(10px,2.2vw,30px);flex-wrap:wrap;font-size:15px;">
+        <a href="catalog.html" data-zh="目錄">Catalog</a>
+        <a href="catalog.html#how" data-zh="評級方法">Method</a>
+        <a href="#readers" data-zh="關於">About</a>
+        <a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>
+        <span role="group" aria-label="Language" style="display:inline-flex;align-items:center;gap:2px;padding-left:clamp(10px,2vw,22px);border-left:1px solid var(--rule);">
+          <button type="button" class="lng" data-lang="en" aria-pressed="true" style="font:inherit;font-weight:600;background:none;border:0;border-bottom:1px solid var(--ink);color: var(--ink);min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;">EN</button>
+          <button type="button" class="lng" data-lang="zh" aria-pressed="false" lang="zh-Hant" style="font-family:'Noto Serif TC',serif;font-size:15px;background:none;border:0;color: var(--mute);min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;">中文</button>
+        </span>
+        <button type="button" id="theme" class="thm" aria-label="Toggle night mode" style="background:none;border:0;min-height:44px;min-width:44px;cursor:pointer;color: var(--ink);display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor" stroke="none"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <section aria-label="Title page" style="max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(12px,3vw,40px) clamp(40px,5vw,64px);">
+    <div style="border:3px solid var(--frame);padding:6px;">
+    <div class="tp" style="border:1px solid var(--frame);padding:clamp(44px,5vw,68px) clamp(20px,5vw,72px) clamp(36px,4vw,48px);text-align:center;">
+
+      <p style="margin:0;font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(17px,1.5vw,21px);color: var(--ink2);" data-zh="人類知識公開來源的參考指南">A reference to the public sources of human knowledge</p>
+      <div aria-hidden="true" style="max-width:520px;margin:26px auto 36px;">
+        <div style="border-top:3px solid var(--rule2);"></div>
+        <div style="border-top:1px solid var(--rule2);margin-top:3px;"></div>
+      </div>
+
+      <h1 style="margin:0;font-family:'Libre Caslon Display','Noto Serif TC',serif;font-weight:400;font-size:clamp(54px,9.2vw,148px);line-height:0.94;letter-spacing:-0.012em;color: var(--title);">Civilization<br>Knowledge Base</h1>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);margin:clamp(24px,3vw,36px) 0 0;">
+        <span aria-hidden="true" style="width:clamp(28px,6vw,90px);border-top:1px solid var(--accent);"></span>
+        <p lang="zh-Hant" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1.2;letter-spacing:0.28em;margin-right:-0.28em;color: var(--title);">地球文明知識庫</p>
+        <span aria-hidden="true" style="width:clamp(28px,6vw,90px);border-top:1px solid var(--accent);"></span>
+      </div>
+
+      <p style="margin:clamp(26px,3vw,38px) auto 0;max-width:34em;font-family:'EB Garamond',serif;font-size:clamp(19px,1.75vw,24px);line-height:1.5;color: var(--ink);" data-zh="收錄人類文明各領域最具權威的公開來源，每一筆都評定權威度，並標明 AI 能否直接取用。"><span style="font-style:italic;">or,</span> a catalog of the most authoritative public sources across all of human civilization, each rated for authority and marked for whether an AI can fetch it.</p>
+
+      <p style="margin:18px 0 0;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:0.1em;font-size:17px;color: var(--mute);" data-zh="兩種語言 · 十二大類 · 111 個領域">in two languages &middot; twelve branches &middot; one hundred and eleven fields</p>
+
+      <form role="search" action="catalog.html" method="get" style="max-width:640px;margin:clamp(32px,4vw,44px) auto 0;text-align:left;">
+        <label for="q" class="sr" data-zh="搜尋目錄">Search the catalog</label>
+        <div class="sform" style="display:flex;border:1px solid var(--ink);background: var(--field);">
+          <input id="q" name="q" type="search" data-zh-ph="搜尋 1914 個來源：CPI、CVE、系外行星、佛經…" placeholder="Search 1914 sources: CPI, CVE, exoplanets, sutras…" style="flex:1;min-width:0;min-height:58px;border:0;background:transparent;padding:0 18px;font-family:'EB Garamond','Noto Serif TC',serif;font-size:20px;color: var(--ink);">
+          <button type="submit" aria-label="Search" style="min-width:58px;min-height:58px;border:0;border-left:1px solid var(--ink);background:transparent;color: var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5.5 5.5"/></svg>
+          </button>
+        </div>
+      </form>
+      <div style="display:flex;justify-content:center;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:20px;">
+        <a href="catalog.html" class="btn" style="display:inline-flex;align-items:center;min-height:52px;padding:0 30px;background: var(--btn);color: var(--btn-ink);border:1px solid var(--btn);font-size:15px;font-weight:500;letter-spacing:0.02em;" data-zh="瀏覽目錄">Browse the catalog</a>
+        <a href="#rating" style="display:inline-flex;align-items:center;min-height:44px;font-family:'EB Garamond',serif;font-style:italic;font-size:19px;border-bottom:1px solid var(--rule);" data-zh="來源如何評級">How sources are rated</a>
+      </div>
+
+      <figure style="margin:clamp(40px,5vw,56px) auto 0;width:132px;">
+        <svg viewBox="0 0 132 132" role="img" aria-label="Printer's device: a globe in line resting on an open book, inside a lettered ring." style="display:block;width:132px;height:auto;color: var(--device);" fill="none" stroke="currentColor" stroke-linecap="round">
+          <defs><path id="ring" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs>
+          <circle cx="66" cy="66" r="63" stroke-width="1.6"/>
+          <circle cx="66" cy="66" r="59.5" stroke-width="0.5"/>
+          <circle cx="66" cy="66" r="44" stroke-width="0.5"/>
+          <text font-family="EB Garamond, serif" font-size="9.2" letter-spacing="2.1" fill="currentColor" stroke="none"><textPath href="#ring">CIVILIZATION · KNOWLEDGE · BASE · MMXXVI ·</textPath></text>
+          <g stroke-width="0.9">
+            <circle cx="66" cy="56" r="20"/>
+            <ellipse cx="66" cy="56" rx="8" ry="20"/>
+            <ellipse cx="66" cy="56" rx="15" ry="20" stroke-width="0.5"/>
+            <path d="M66 36V76M46 56H86"/>
+            <path d="M49 46H83M49 66H83" stroke-width="0.6"/>
+          </g>
+          <g stroke-width="1">
+            <path d="M40 86C50 81 59 81 66 86C73 81 82 81 92 86V96C82 91 73 91 66 96C59 91 50 91 40 96Z"/>
+            <path d="M66 86V96"/>
+            <path d="M45 89C52 86 58 86 62 88M45 92C52 89 58 89 62 91M70 88C74 86 80 86 87 89M70 91C74 89 80 89 87 92" stroke-width="0.45"/>
+          </g>
+          <circle cx="66" cy="27" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </figure>
+
+      <div style="max-width:760px;margin:28px auto 0;border-top:1px solid var(--rule2);padding-top:14px;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;font-family:'EB Garamond',serif;font-size:16px;color: var(--ink2);">
+        <span style="font-variant:small-caps;letter-spacing:0.08em;" data-zh="開放資料 · 不追蹤">Open data &middot; no tracking</span>
+        <a href="https://github.com/KaiJhongHuang/civilization-knowledge-base" style="display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;font-style:italic;">github.com/KaiJhongHuang/civilization-knowledge-base</a>
+        <span style="font-variant:small-caps;letter-spacing:0.08em;">English &amp; <span lang="zh-Hant" style="font-variant:normal;font-family:'Noto Serif TC',serif;font-size:14px;letter-spacing:0.1em;">繁體中文</span></span>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section aria-label="Key figures" style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px);">
+    <div style="border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));" class="figs">
+      <div style="padding:26px 24px 24px 0;">
+        <p class="fg" id="n-src">1914</p>
+        <p class="fl" data-zh="個來源">sources</p>
+      </div>
+      <div style="padding:26px 24px 24px;border-left:1px solid var(--rule);">
+        <p class="fg" id="n-fld">111</p>
+        <p class="fl" data-zh="個領域">fields</p>
+      </div>
+      <div style="padding:26px 24px 24px;border-left:1px solid var(--rule);">
+        <p class="fg">12</p>
+        <p class="fl" data-zh="大類">branches</p>
+      </div>
+      <div style="padding:26px 24px 24px;border-left:1px solid var(--rule);">
+        <p class="fg" id="n-ver" style="color: var(--accent);">459</p>
+        <p class="fl" data-zh="經實測驗證">verified by live test</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="system" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(20px,4vw,40px) 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px 32px;flex-wrap:wrap;border-bottom:1px solid var(--rule2);padding-bottom:18px;">
+      <h2 id="system" style="margin:0;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(36px,4vw,56px);line-height:1.05;">Système figuré <span lang="zh-Hant" style="font-family:'Noto Serif TC',serif;font-size:0.46em;letter-spacing:0.2em;margin-left:8px;color: var(--ink2);">知識體系圖</span></h2>
+      <p style="margin:0;max-width:30em;font-family:'EB Garamond',serif;font-style:italic;font-size:19px;line-height:1.45;color: var(--ink2);" data-zh="仿狄德羅的知識體系圖，把十二大類畫成一個系統：從宇宙，經人類與其技術，到知識本身。">The twelve branches drawn as one system, after Diderot: from the universe, through humanity and its techniques, to knowledge itself.</p>
+    </div>
+
+    <div style="text-align:center;margin-top:44px;">
+      <a href="catalog.html" style="display:inline-block;border:3px double var(--rule2);padding:12px 30px 11px;min-height:44px;">
+        <span style="display:block;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:0.12em;font-size:21px;" data-zh="人類知識">Human knowledge</span>
+        <span style="display:block;margin-top:2px;font-family:'EB Garamond',serif;font-style:italic;font-size:16px;color: var(--mute);"><span id="n-all">1914</span><span data-zh=" 個來源"> sources</span></span>
+      </a>
+    </div>
+    <div class="hb big" aria-hidden="true" style="margin:16px 12.5% 0;"></div>
+
+    <div class="sys" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px);">
+      <div>
+        <div class="gh" style="padding-top:12px;">
+          <p class="gn" data-zh="自然">Nature</p>
+          <p class="gs"><span data-zh="第 I 至 III 類 · ">I to III &middot; </span><span data-g="0">114</span><span data-zh=" 個來源"> sources</span></p>
+        </div>
+        <div class="hb" aria-hidden="true" style="margin:28px 6px 0;"></div>
+        <ol style="list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);">
+          <li><a href="catalog.html#b1" class="br"><span class="ln"><span class="rn">I</span><span class="nm">Matter &amp; the universe</span><span class="ld"></span><span class="ct" data-b="1">29</span></span><span lang="zh-Hant" class="zh">物質與宇宙</span></a></li>
+          <li><a href="catalog.html#b2" class="br"><span class="ln"><span class="rn">II</span><span class="nm">Earth</span><span class="ld"></span><span class="ct" data-b="2">55</span></span><span lang="zh-Hant" class="zh">地球</span></a></li>
+          <li><a href="catalog.html#b3" class="br"><span class="ln"><span class="rn">III</span><span class="nm">Life</span><span class="ld"></span><span class="ct" data-b="3">30</span></span><span lang="zh-Hant" class="zh">生命</span></a></li>
+        </ol>
+      </div>
+      <div>
+        <div class="gh" style="padding-top:12px;">
+          <p class="gn" data-zh="人類">Humanity</p>
+          <p class="gs"><span data-zh="第 IV 至 VII 類 · ">IV to VII &middot; </span><span data-g="1">315</span><span data-zh=" 個來源"> sources</span></p>
+        </div>
+        <div class="hb" aria-hidden="true" style="margin:28px 6px 0;"></div>
+        <ol start="4" style="list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);">
+          <li><a href="catalog.html#b4" class="br"><span class="ln"><span class="rn">IV</span><span class="nm">Human life</span><span class="ld"></span><span class="ct" data-b="4">43</span></span><span lang="zh-Hant" class="zh">人類生命</span></a></li>
+          <li><a href="catalog.html#b5" class="br"><span class="ln"><span class="rn">V</span><span class="nm">Society: economy</span><span class="ld"></span><span class="ct" data-b="5">85</span></span><span lang="zh-Hant" class="zh">人類社會：經濟</span></a></li>
+          <li><a href="catalog.html#b6" class="br"><span class="ln"><span class="rn">VI</span><span class="nm">Society: governance &amp; nations</span><span class="ld"></span><span class="ct" data-b="6">132</span></span><span lang="zh-Hant" class="zh">人類社會：治理與各國</span></a></li>
+          <li><a href="catalog.html#b7" class="br"><span class="ln"><span class="rn">VII</span><span class="nm">Arts &amp; culture</span><span class="ld"></span><span class="ct" data-b="7">55</span></span><span lang="zh-Hant" class="zh">藝術與文化</span></a></li>
+        </ol>
+      </div>
+      <div>
+        <div class="gh" style="padding-top:12px;">
+          <p class="gn" data-zh="技術">Technique</p>
+          <p class="gs"><span data-zh="第 VIII 至 IX 類 · ">VIII to IX &middot; </span><span data-g="2">205</span><span data-zh=" 個來源"> sources</span></p>
+        </div>
+        <div class="hb" aria-hidden="true" style="margin:28px 6px 0;"></div>
+        <ol start="8" style="list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);">
+          <li><a href="catalog.html#b8" class="br"><span class="ln"><span class="rn">VIII</span><span class="nm">Technology: computing &amp; AI</span><span class="ld"></span><span class="ct" data-b="8">144</span></span><span lang="zh-Hant" class="zh">技術：資訊與 AI</span></a></li>
+          <li><a href="catalog.html#b9" class="br"><span class="ln"><span class="rn">IX</span><span class="nm">Technology: engineering &amp; industry</span><span class="ld"></span><span class="ct" data-b="9">61</span></span><span lang="zh-Hant" class="zh">技術：工程與產業</span></a></li>
+        </ol>
+      </div>
+      <div>
+        <div class="gh" style="padding-top:12px;">
+          <p class="gn" data-zh="記憶與理性">Memory &amp; reason</p>
+          <p class="gs"><span data-zh="第 X 至 XII 類 · ">X to XII &middot; </span><span data-g="3">65</span><span data-zh=" 個來源"> sources</span></p>
+        </div>
+        <div class="hb" aria-hidden="true" style="margin:28px 6px 0;"></div>
+        <ol start="10" style="list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);">
+          <li><a href="catalog.html#b10" class="br"><span class="ln"><span class="rn">X</span><span class="nm">Religion &amp; thought</span><span class="ld"></span><span class="ct" data-b="10">16</span></span><span lang="zh-Hant" class="zh">宗教與思想</span></a></li>
+          <li><a href="catalog.html#b11" class="br"><span class="ln"><span class="rn">XI</span><span class="nm">History</span><span class="ld"></span><span class="ct" data-b="11">14</span></span><span lang="zh-Hant" class="zh">歷史</span></a></li>
+          <li><a href="catalog.html#b12" class="br"><span class="ln"><span class="rn">XII</span><span class="nm">Tools of scholarship</span><span class="ld"></span><span class="ct" data-b="12">35</span></span><span lang="zh-Hant" class="zh">治學工具</span></a></li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin:32px 0 0;max-width:62em;font-family:'EB Garamond',serif;font-size:17px;line-height:1.5;color: var(--ink2);" data-zh="收錄機構包括：NIST、CERN、NASA、世界銀行、世界衛生組織、國際貨幣基金、聯合國教科文組織、IETF、大都會藝術博物館、CBETA、OEIS、Crossref、行政院主計總處與臺灣證券交易所等。"><span style="font-variant:small-caps;letter-spacing:0.06em;color: var(--ink);">Among the entries:</span> NIST, CERN, NASA, the World Bank, WHO, IMF, UNESCO, IETF, The Met, CBETA, OEIS, Crossref, DGBAS (Taiwan) and the Taiwan Stock Exchange.</p>
+  </section>
+
+  <section aria-labelledby="rating" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(20px,4vw,40px) 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px 32px;flex-wrap:wrap;border-bottom:1px solid var(--rule2);padding-bottom:18px;">
+      <h2 id="rating" style="margin:0;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.1;" data-zh="來源如何評級">How sources are rated</h2>
+      <p style="margin:0;font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color: var(--ink2);" data-zh="四個權威等級，離源頭最近的排最前。">Four tiers of authority, nearest the origin first.</p>
+    </div>
+    <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));" class="tiers">
+      <div style="padding:28px 28px 30px 0;border-bottom:1px solid var(--rule);">
+        <dt style="display:flex;align-items:baseline;gap:14px;"><span class="tl" style="color: var(--accent);">S</span><span class="tn" data-zh="法定一手">First-party</span></dt>
+        <dd class="td" data-zh="依法負責這類資料的機關本身，或標準的制定者本身。">The body legally responsible for the data, or the standard-setter itself.</dd>
+      </div>
+      <div style="padding:28px 28px 30px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);">
+        <dt style="display:flex;align-items:baseline;gap:14px;"><span class="tl">A</span><span class="tn" data-zh="官方彙整">Official compilation</span></dt>
+        <dd class="td" data-zh="國際組織與政府共同平臺。">International organizations and shared government platforms.</dd>
+      </div>
+      <div style="padding:28px 28px 30px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);">
+        <dt style="display:flex;align-items:baseline;gap:14px;"><span class="tl">B</span><span class="tn" data-zh="專業機構">Professional body</span></dt>
+        <dd class="td" data-zh="研究機構，以及公開方法的開放資料計畫。">Research institutions, and open data projects that publish their methods.</dd>
+      </div>
+      <div style="padding:28px 0 30px 28px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);">
+        <dt style="display:flex;align-items:baseline;gap:14px;"><span class="tl">C</span><span class="tn" data-zh="社群與聚合">Community</span></dt>
+        <dd class="td" data-zh="社群專案與聚合站。好用，並如實標示。">Community projects and aggregators. Useful, and labelled as such.</dd>
+      </div>
+    </dl>
+    <p style="margin:14px 0 0;font-family:'EB Garamond',serif;font-size:17px;color: var(--ink2);" data-zh="每筆另標示 AI 取用方式：直接取用、GitHub、需金鑰、需瀏覽器或未測試。">Each entry also carries a reach label: <span style="font-variant:small-caps;letter-spacing:0.05em;color: var(--ink);">direct, github, key, browser</span> or <span style="font-variant:small-caps;letter-spacing:0.05em;color: var(--ink);">untested</span>.</p>
+  </section>
+
+  <section aria-labelledby="readers" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(20px,4vw,40px);">
+    <div class="two" style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);border-top:1px solid var(--rule2);padding-top:32px;">
+      <h2 id="readers" style="margin:0;font-family:'Libre Caslon Display',serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.1;" data-zh="給人，也給 AI">For people and for AI</h2>
+      <div>
+        <p style="margin:0 0 10px;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:0.08em;font-size:19px;color: var(--accent);" data-zh="給人">For people</p>
+        <p style="margin:0;font-family:'EB Garamond',serif;font-size:20px;line-height:1.55;" data-zh="依大類瀏覽，或依主題搜尋。每筆列出來源、等級與原始連結。">Browse by branch or search by topic. Each entry gives the source, its tier, and a link to the original.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 10px;font-family:'EB Garamond',serif;font-variant:small-caps;letter-spacing:0.08em;font-size:19px;color: var(--accent);" data-zh="給 AI 代理">For AI agents</p>
+        <p style="margin:0;font-family:'EB Garamond',serif;font-size:20px;line-height:1.55;" data-zh="讀一個開放的 JSON 檔。每筆都寫明能否直接取用，代理在動手前就知道。">Read one open JSON file. Every entry says whether it can be fetched directly, so an agent knows before it tries.</p>
+        <p style="margin:14px 0 0;font-size:14px;"><a href="catalog.json" style="display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);color: var(--ink2);overflow-wrap:anywhere;">catalog.json</a></p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer style="background: var(--plate);border-top:3px double var(--rule2);">
+    <div style="max-width:1240px;margin:0 auto;padding:36px clamp(20px,4vw,40px) 40px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;">
+      <p style="margin:0;font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;">Civilization Knowledge Base <span lang="zh-Hant" style="font-family:'Noto Serif TC',serif;font-size:15px;color: var(--ink2);margin-left:6px;">地球文明知識庫</span><span style="display:block;margin-top:4px;font-style:italic;font-size:16px;color: var(--ink2);" data-zh="一份記錄人類知識存放何處的目錄，向所有人開放。">A catalog of where human knowledge is kept, open to everyone.</span></p>
+      <nav class="nav" aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:15px;">
+        <a href="catalog.html" data-zh="目錄">Catalog</a>
+        <a href="catalog.html#how" data-zh="評級方法">Method</a>
+        <a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>
+        <span style="font-family:'EB Garamond',serif;font-style:italic;font-size:17px;color: var(--ink2);" data-zh="開放資料，不追蹤。">Open data. No tracking.</span>
+      </nav>
+    </div>
+    <p style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 32px;font-size:14px;line-height:1.6;color: var(--ink2);" data-zh="目錄資料採 CC BY 4.0，網站程式採 MIT。授權只涵蓋目錄本身；各來源的資料仍適用它們自己的條款。">The catalog is licensed CC BY 4.0; the site code is MIT. The license covers the catalog itself; each source’s data remains under its own terms.</p>
+  </footer>
+</div>
+<script src="taxonomy.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+let lang="en";try{const s=localStorage.getItem("ckb-lang");lang=s==="en"||s==="zh"?s:(/^zh/i.test(navigator.language||"")?"zh":"en")}catch(e){lang=/^zh/i.test(navigator.language||"")?"zh":"en"}
+const setLang=l=>{lang=l;document.documentElement.lang=l==="zh"?"zh-Hant-TW":"en";document.title=l==="zh"?"地球文明知識庫":"Civilization Knowledge Base";
+  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;if(l==="zh")e.textContent=e.dataset.zh;else e.innerHTML=e.dataset.en});
+  document.querySelectorAll("[data-zh-ph]").forEach(e=>{if(e.dataset.enPh===undefined)e.dataset.enPh=e.placeholder;e.placeholder=l==="zh"?e.dataset.zhPh:e.dataset.enPh});
+  document.querySelectorAll(".lng").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l))};
+document.querySelectorAll(".lng").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("ckb-lang",b.dataset.lang)}catch(e){}setLang(b.dataset.lang)}));
+$("#theme").addEventListener("click",()=>{const t=document.documentElement.className==="night"?"day":"night";document.documentElement.className=t;try{localStorage.setItem("ckb-theme",t)}catch(e){}});
+setLang(lang);
+fetch("catalog.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const G=window.CKB.G,n=G.map(g=>d.filter(x=>g[3].includes(x.sector)).length),set=(q,v)=>{const e=$(q);if(e)e.textContent=v};
+  set("#n-src",d.length);set("#n-all",d.length);set("#n-fld",G.reduce((a,g)=>a+g[3].length,0));set("#n-ver",d.filter(x=>x.verified).length);
+  n.forEach((v,i)=>set('[data-b="'+(i+1)+'"]',v));
+  [[0,3],[3,7],[7,9],[9,12]].forEach(([a,b],i)=>set('[data-g="'+i+'"]',n.slice(a,b).reduce((x,y)=>x+y,0)));
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

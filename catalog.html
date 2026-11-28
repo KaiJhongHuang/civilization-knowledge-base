@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" class="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Catalog · Civilization Knowledge Base</title>
+<meta name="description" content="Browse and search the Civilization Knowledge Base catalog: authoritative public sources rated S to C, with endpoints and AI reach.">
+<script>(function(){var t;try{t=localStorage.getItem('ckb-theme')}catch(e){}if(t!=='day'&&t!=='night')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.className=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Libre+Franklin:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html.day{--bg:#FFFFFF;--plate:#F7F5F0;--ink:#141414;--ink2:#3A3936;--mute:#5E5A54;--line:#D3CFC8;--rule2:#141414;--acc:#A8321C;--acc-ink:#FFFFFF;--title:#141414;--field:#FFFFFF}
+html.night{--bg:#16110C;--plate:#1E1812;--ink:#ECE3D0;--ink2:#CDC2AC;--mute:#A39885;--line:#463E34;--rule2:#8A7F6E;--acc:#D4AA5C;--acc-ink:#16110C;--title:#DDB970;--field:#110D09}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin','Noto Serif TC',sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.pad{padding-block:clamp(20px,3vw,36px)}
+.topin{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:14px}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:21px 'EB Garamond','Noto Serif TC',serif}
+.brand svg{color:var(--title)}
+nav{display:flex;align-items:center;gap:clamp(8px,2vw,24px);flex-wrap:wrap;font-size:15px}
+nav>a{display:inline-flex;align-items:center;min-height:44px}
+.lang{display:inline-flex;gap:2px;padding-left:clamp(8px,2vw,20px);border-left:1px solid var(--line)}
+.lang button{font:inherit;background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.thm:hover,.lang button:hover{color:var(--acc)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;border-top:3px solid var(--rule2);padding-top:24px;position:relative}
+.head::before{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--rule2)}
+h1{margin:0;font:400 clamp(40px,5.4vw,72px)/1 'Libre Caslon Display','Noto Serif TC',serif;letter-spacing:-.01em;color:var(--title)}
+.lede{margin:14px 0 0;max-width:36em;font:19px/1.5 'EB Garamond','Noto Serif TC',serif;color:var(--ink2)}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tally div{padding:0 12px;border-left:1px solid var(--line)}
+.tally div:first-child{border-left:0;padding-left:0}
+.tally b{display:block;font:400 clamp(28px,3.4vw,44px)/1 'Libre Caslon Display',serif}
+.tally div:last-child b{color:var(--acc)}
+.tally span{font-size:13px;color:var(--ink2)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding-block:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row+.row{margin-top:8px}
+.row input{flex:1 1 240px;height:48px;border:1px solid var(--ink);background:var(--field);color:var(--ink);font:19px 'EB Garamond','Noto Serif TC',serif;padding:0 14px;border-radius:0}
+.row input::placeholder{color:var(--mute);opacity:1}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button,.chip{height:48px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:500 15px 'Libre Franklin','Noto Serif TC',sans-serif;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:40px;border:1px solid var(--line);flex:none;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+details.how{border-bottom:1px solid var(--line);margin-bottom:18px}
+details.how summary{cursor:pointer;min-height:44px;padding:10px 0;font:italic 19px 'EB Garamond','Noto Serif TC',serif}
+.how h4{margin:12px 0 4px;font:400 20px 'EB Garamond','Noto Serif TC',serif;font-variant:small-caps;letter-spacing:.06em}
+.how p,.how li{font:18px/1.5 'EB Garamond','Noto Serif TC',serif;max-width:70ch}
+.how p{margin:0 0 8px}.how ol{margin:4px 0 18px;padding-left:1.3em}
+.scroll{overflow-x:auto}
+.how table{border-collapse:collapse;width:100%;margin:4px 0 12px;font:18px/1.45 'EB Garamond','Noto Serif TC',serif}
+.how td{padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.how td:first-child{white-space:nowrap}.how td b{font:400 22px 'Libre Caslon Display',serif;color:var(--acc);margin-right:6px}
+details.grp{border-top:1px solid var(--rule2)}
+details.grp:last-of-type{border-bottom:1px solid var(--rule2)}
+details.grp>summary{display:flex;align-items:center;gap:14px;padding:14px 0;cursor:pointer;list-style:none;min-height:60px}
+details.grp>summary::-webkit-details-marker,details.sec>summary::-webkit-details-marker,details.it>summary::-webkit-details-marker{display:none}
+details.grp>summary div{flex:1}
+details.grp>summary b{display:block;font:400 clamp(22px,2.4vw,28px)/1.2 'EB Garamond','Noto Serif TC',serif}
+.rn{display:inline-block;min-width:2.3em;font:400 .9em 'Libre Caslon Display',serif;font-style:normal;color:var(--acc)}
+details.grp>summary small{display:block;margin-top:2px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.grp>summary>span{font:17px 'EB Garamond','Noto Serif TC',serif;font-variant-numeric:oldstyle-nums;color:var(--ink2);white-space:nowrap}
+details.grp[open]>summary{border-bottom:3px double var(--rule2)}
+details.grp[open]>summary b{color:var(--title)}
+details.grp>details.sec{margin-left:clamp(0px,3vw,40px)}
+details.sec{border-top:1px solid var(--line)}
+details.grp>details.sec:first-of-type{border-top:0}
+details.sec>summary{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:10px 0;cursor:pointer;list-style:none}
+details.sec>summary::before{content:"+";width:1em;flex:none;font:400 20px/1 'Libre Caslon Display',serif;color:var(--acc)}
+details.sec[open]>summary::before{content:"\2212"}
+details.sec>summary b{font:400 20px/1.3 'EB Garamond','Noto Serif TC',serif}
+details.sec>summary span{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+details.sec[open]>summary{border-bottom:1px solid var(--rule2)}
+.rows{padding:0 0 14px}
+details.it{border-bottom:1px solid var(--line)}
+details.it>summary{display:grid;grid-template-columns:26px minmax(0,auto) minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:40px;padding:4px 0;cursor:pointer;list-style:none}
+details.it>summary:hover,details.it[open]>summary{background:var(--plate)}
+.gr{width:26px;height:26px;display:grid;place-items:center;font:400 17px/1 'Libre Caslon Display',serif;border:1px solid var(--rule2)}
+.gr.S{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.gr.A{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.gr.C,.gr.D{border-style:dotted;color:var(--mute);border-color:var(--mute)}
+.nm{font:18px/1.3 'EB Garamond','Noto Serif TC',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:24em}
+.nt{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt{padding:10px 8px 14px 36px;display:grid;gap:6px;background:var(--plate);font-size:14.5px}
+.dt p{margin:0;font:17px/1.5 'EB Garamond','Noto Serif TC',serif}.dt p.b{color:var(--ink2);font-style:italic}
+.dt p:first-child{font:14px/1.5 'Libre Franklin','Noto Serif TC',sans-serif;color:var(--ink2)}
+.dt a{border-bottom:1px solid var(--line)}
+.tg{font-size:12px;font-weight:500;padding:1px 8px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap;letter-spacing:.02em}
+.tg.ok{border-color:var(--acc);color:var(--acc)}
+.tg.key{border-color:var(--ink2)}
+.tg.un{border-style:dotted;color:var(--mute)}
+.ep{display:flex;align-items:stretch;gap:6px}
+.ep code{flex:1;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--field);border:1px solid var(--line);padding:7px 9px;overflow-wrap:anywhere}
+.cp{flex:none;min-width:52px;min-height:36px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 13px 'Libre Franklin','Noto Serif TC',sans-serif;cursor:pointer}
+.cp:hover{background:var(--ink);color:var(--bg)}
+.list{border-top:1px solid var(--rule2)}
+.li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.li a{font:18px 'EB Garamond',serif;overflow-wrap:anywhere}
+.li p{margin:0;color:var(--ink2);font-size:15px}
+.li .meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note{font:italic 18px/1.5 'EB Garamond','Noto Serif TC',serif;color:var(--ink2);margin:0 0 14px;max-width:70ch}
+.more{display:block;margin:20px auto 0;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px 'Libre Franklin','Noto Serif TC',sans-serif;cursor:pointer}
+.empty{padding:40px 0;text-align:center;font:italic 19px 'EB Garamond','Noto Serif TC',serif;color:var(--ink2)}
+mark{background:color-mix(in srgb,var(--acc) 24%,transparent);color:inherit}
+footer{background:var(--plate);border-top:3px double var(--rule2);margin-top:40px;font-size:14px;line-height:1.6;color:var(--ink2)}
+footer p{margin:0 0 6px;max-width:74ch}footer a{border-bottom:1px solid var(--line)}
+@media(max-width:720px){.head{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:minmax(0,1fr)}.li .meta{justify-content:flex-start}}
+@media(max-width:600px){html{scroll-padding-top:130px}.seg button{padding:0 10px;font-size:14px}.tally div{padding:0 8px}.tally span{font-size:12px}details.it>summary{grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;min-height:44px}.nt{display:none}.nm{max-width:none}.dt{padding-left:10px}details.grp>summary small{white-space:normal}details.grp>summary>span{display:none}}
+
+
+/* zh typography safety net */
+html[lang^="zh"]{
+  /* 中文明體：西文用 EB Garamond、中文用 Noto Serif TC */
+  --zh-serif:'EB Garamond','Noto Serif TC',serif;
+  /* 中文介面小字（12–14px 的標籤、計數、篩選）改用系統黑體，不另外下載字型：
+     Apple 蘋方、Android/Linux 思源黑體、Windows 微軟正黑體 */
+  --zh-ui:'Libre Franklin','PingFang TC','Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;
+
+  /* 安全網：任何漏改的 italic 都不再把中文「硬斜」；EB Garamond 有真斜體，
+     西文斜體不受影響。font-synthesis 會繼承，放在 html 上全站有效。 */
+  font-synthesis-style:none;
+
+  /* 避頭尾：strict 是最嚴的禁則（Chromium/Safari/Firefox 都支援） */
+  line-break:strict;
+  word-break:normal;
+
+  /* 臺灣習慣標點居中、全形、不擠壓。Noto Serif TC 的「，。、」字身在正中，
+     半形擠壓後兩側不對稱，所以明確關掉。只支援 Chromium 123+，其他瀏覽器本來就不擠壓。 */
+  text-spacing-trim:space-all;
+
+  /* 中西文之間自動補 1/8em 間隙。漸進增強，不支援的瀏覽器會忽略；
+     文案裡已有的半形空格保留，兩者不會疊加。 */
+  text-autospace:ideograph-alpha ideograph-numeric;
+}
+/* 避免段落最後一行只剩一兩個字（孤字）；標題分行求平衡 */
+html[lang^="zh"] p,
+html[lang^="zh"] dd,
+html[lang^="zh"] li{text-wrap:pretty}
+html[lang^="zh"] h1,
+html[lang^="zh"] h2,
+html[lang^="zh"] h4{text-wrap:balance}
+/* ==================================================================
+   catalog.html
+   （樣式都在 <style> 內，靠權重即可覆寫，不需要 !important）
+   ================================================================== */
+
+html[lang^="zh"] body{line-height:1.7}
+html[lang^="zh"] .brand{letter-spacing:.1em}
+html[lang^="zh"] nav > a{font-family:var(--zh-serif);font-size:16px;letter-spacing:.1em}
+
+/* 大標「目錄」：原本字距 -.01em（為 Caslon 設的負字距），兩個中文字會擠在一起 */
+html[lang^="zh"] h1{
+  font-weight:600;
+  font-size:clamp(40px,5vw,64px);
+  line-height:1.2;
+  letter-spacing:.24em;
+}
+html.night[lang^="zh"] h1{font-weight:500}
+html[lang^="zh"] .lede{font-size:18px;line-height:1.85;letter-spacing:.02em;max-width:30em}
+
+/* 統計欄 */
+html[lang^="zh"] .tally span{font-family:var(--zh-ui);font-size:14px;letter-spacing:.06em}
+
+/* 搜尋與篩選：介面字改黑體（與 Libre Franklin 同屬無襯線，不再「英文黑、中文明」混搭） */
+html[lang^="zh"] .row input{font-size:18px}
+html[lang^="zh"] .seg button,
+html[lang^="zh"] .chip,
+html[lang^="zh"] .more,
+html[lang^="zh"] .cp{font-family:var(--zh-ui);letter-spacing:.04em}
+html[lang^="zh"] .chip{font-size:14px}
+
+/* 評級方法 */
+html[lang^="zh"] details.how summary{font-style:normal;font-size:18px;letter-spacing:.06em}
+html[lang^="zh"] .how h4{
+  font-variant:normal;font-weight:600;
+  font-size:17px;letter-spacing:.1em;margin-top:18px;
+}
+html[lang^="zh"] .how p,
+html[lang^="zh"] .how li{font-size:17px;line-height:1.85}
+html[lang^="zh"] .how table{font-size:16px;line-height:1.75}
+html[lang^="zh"] .how td:first-child{font-weight:600}
+
+/* 大類（第一層） */
+html[lang^="zh"] details.grp>summary b{font-weight:600;line-height:1.35;letter-spacing:.06em}
+html[lang^="zh"] details.grp>summary small{font-family:var(--zh-ui);font-size:14px;margin-top:4px}
+html[lang^="zh"] details.grp>summary>span{font-variant-numeric:lining-nums;font-size:15px;letter-spacing:.04em}
+
+/* 領域（第二層） */
+html[lang^="zh"] details.sec>summary b{font-size:19px;line-height:1.4;letter-spacing:.04em}
+html[lang^="zh"] details.sec>summary span{font-family:var(--zh-ui);font-size:14px}
+
+/* 來源列（第三層）：名稱 18px 明體可讀；說明 14px 明體太細，改 15px 並加深 */
+html[lang^="zh"] .nm{line-height:1.4;letter-spacing:.02em}
+html[lang^="zh"] .nt{font-family:var(--zh-serif);font-size:15px;color:var(--ink2)}
+
+/* 標籤「直撈／金鑰／瀏覽器／未測／MCP」：12px 明體在細框裡筆畫會糊，
+   改 13px 黑體；兩字標籤統一寬度，整欄看起來像一排印章而不是參差的字 */
+html[lang^="zh"] .tg{
+  font-family:var(--zh-ui);
+  font-size:13px;line-height:1.5;
+  padding:1px 7px;letter-spacing:.06em;
+  display:inline-block;min-width:3.4em;text-align:center;
+}
+
+/* 展開內容 */
+html[lang^="zh"] .dt{font-size:15px}
+html[lang^="zh"] .dt p{font-size:16px;line-height:1.85}
+html[lang^="zh"] .dt p:first-child{font-family:var(--zh-ui);font-size:14px;line-height:1.7}
+html[lang^="zh"] .dt p.b{font-style:normal}
+
+/* 社群大清單、空狀態 */
+html[lang^="zh"] .note{font-style:normal;font-size:17px;line-height:1.85}
+html[lang^="zh"] .empty{font-style:normal;letter-spacing:.04em}
+
+/* 頁尾 */
+html[lang^="zh"] footer{font-size:15px;line-height:1.85}
+
+/* 夜間：明體細橫畫在深底上（尤其非 Retina、macOS 灰階反鋸齒）容易斷，
+   15–17px 的中文內文提一級到 500。大標反而不加粗（見 h1）。 */
+html.night[lang^="zh"] .nt,
+html.night[lang^="zh"] .dt p,
+html.night[lang^="zh"] .how p,
+html.night[lang^="zh"] .how li,
+html.night[lang^="zh"] .lede,
+html.night[lang^="zh"] footer p{font-weight:500}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="./"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10.5"/><ellipse cx="12" cy="12" rx="4.5" ry="10.5"/><path d="M1.5 12H22.5M3.5 6.5H20.5M3.5 17.5H20.5"/></svg><span id="brand">Civilization Knowledge Base</span></a>
+  <nav aria-label="Primary"><a href="./" id="home">Home</a><a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hant">中文</button></span>
+    <button type="button" id="theme" class="thm" aria-label="Toggle night mode" style="background:none;border:0;min-height:44px;min-width:44px;cursor:pointer;color: var(--ink);display:inline-flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor" stroke="none"/></svg></button>
+  </nav>
+</div></header>
+<div class="wrap pad">
+  <div class="head"><div><h1 id="h1">The Catalog</h1><p class="lede" id="lede"></p></div><div class="tally" id="tally"></div></div>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="row">
+    <input id="q" type="search" autocomplete="off">
+    <div class="seg" role="group">
+      <button type="button" id="vCur" aria-pressed="true"></button>
+      <button type="button" id="vAll" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="row chips" id="chips">
+    <button class="chip" type="button" data-f="S" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="A" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="core" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="ver" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="easy" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="tw" aria-pressed="false"></button>
+    <button class="chip" type="button" id="exp" aria-pressed="false"></button>
+  </div>
+</div></div>
+<main class="wrap pad">
+  <details class="how" id="how"><summary id="howS"></summary><div id="howB"></div></details>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap pad" id="foot"></div></footer>
+<script src="taxonomy.js"></script>
+<script>
+{
+const T={zh:{title:"地球文明知識庫",cat:"目錄",home:"首頁",lede:"人類文明各領域最具權威的公開知識來源，從物質、地球、生命，到社會、技術與思想。每筆都評了權威度，並標明 AI 能不能直接取用。",
+ q:"搜尋，例如「CPI」「CVE」「匯率」「專利」",cur:"權威目錄",all:"社群大清單",S:"S 法定一手",A:"A 官方彙整",core:"核心",ver:"已驗證",easy:"AI 可取用",easyAll:"只看免金鑰",tw:"臺灣",exp:"全部展開",col:"全部收合",
+ t1:"知識來源",t2:"個領域",t3:"S 級一手",t4:"已驗證",loading:"載入目錄中…",loadErr:"目錄載入失敗，重新整理再試一次。",none:"沒有符合的來源。放寬篩選，或到「社群大清單」找。",
+ items:"筆",direct:"可取用",cats:"個領域",vOn:"驗證 ",vNo:"待驗證",open:"開啟網站",basis:"依據：",kw:"可查：",ret:"回傳：",alt:"GitHub 替代路：",altO:"（官方）",altC:"（社群鏡像）",copy:"複製",copied:"已複製",manual:"請手動選取",
+ R:{o:"直接取用",g:"GitHub",k:"需金鑰",b:"需瀏覽器","?":"未測試"},I:{"核心":"核心","常用":"常用","偏門":"專門"},
+ bulkLoad:"載入 3,600 筆清單中…",bulkErr:"清單載入失敗，重新整理再試一次。",bulkNote:(n,q)=>`${n} 筆${q?`符合「${q}」`:""}。未經評級與實測，說明沿用英文原文；引用前請依本站的補驗證流程逐項查核。`,bulkNone:"沒有符合的項目。",more:n=>`再顯示 60 筆（還有 ${n} 筆）`,ds:"資料集",key:"金鑰 ",nokey:"免金鑰",other:"其他",
+ howS:"評級方法與補驗證流程",
+ howB:`<h4>權威度：看誰發布、憑什麼</h4><div class="scroll"><table><tr><td><b>S</b> 法定一手</td><td>依法負責產生或公告這類資料的機關本身，或標準的制定者本身。例：主計總處、中央銀行、證交所、IETF、NIST NVD。</td></tr><tr><td><b>A</b> 官方彙整</td><td>國際組織、政府共同平臺、國家級研究機構、學界公認基礎設施。例：World Bank、WHO、data.gov.tw、Crossref。</td></tr><tr><td><b>B</b> 專業機構</td><td>業界協會、主要研究機構、方法公開的非營利資料計畫。例：Our World in Data、Epoch AI。</td></tr><tr><td><b>C</b> 社群與聚合</td><td>社群整理、商業聚合、第三方鏡像。好用，但數字要追溯到一手來源才算數。</td></tr></table></div><h4>重要度與驗證</h4><p>每個領域挑出「核心」來源並實測。其餘標為「常用」或「專門」；未附驗證日期者尚未實測，使用前請依下列流程補驗證。</p><h4>補驗證流程</h4><ol><li>發布者：網域屬於機關本身，或從機關官網連得到。不是的話最高給 C。</li><li>角色：是不是這類資料的法定或公認發布者。是就 S，彙整他人資料就 A 或 B。</li><li>一手或轉載：有沒有標示來源與授權。</li><li>維護：最後更新日期。即時型資料超過一年沒更新，降一級。</li><li>抽查：取出一筆資料，與另一個獨立來源比對其中一項數值。</li><li>實測：測試端點，記錄能否直接取用，並將日期寫回目錄。</li></ol>`,
+ foot:`<p>取用方式以雲端 AI 環境的實測為準：「直接取用」表示以一般 HTTP 請求即可取得；「GitHub」表示可整批下載；「需瀏覽器」表示網站阻擋海外或自動化連線；「需金鑰」表示須先免費註冊。許多臺灣政府網站僅限境內連線。</p><p>社群大清單來自 public-apis 與 awesome-public-datasets，共 3,607 筆，未評級、未實測。資料與原始碼：<a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>。</p><p>目錄資料採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，網站程式採 MIT。授權只涵蓋目錄本身；各來源的資料仍適用它們自己的條款。</p>`},
+en:{title:"Civilization Knowledge Base",cat:"The Catalog",home:"Home",lede:"The most authoritative public knowledge sources across human civilization, from matter, Earth and life to society, technology and thought. Every source is rated for authority and marked for whether an AI can fetch it directly.",
+ q:"Search, e.g. CPI, CVE, exchange rate, patent",cur:"Rated catalog",all:"Community list",S:"S First-party",A:"A Official",core:"Core",ver:"Verified",easy:"AI-fetchable",easyAll:"No key only",tw:"Taiwan",exp:"Expand all",col:"Collapse all",
+ t1:"sources",t2:"fields",t3:"tier S",t4:"verified",loading:"Loading catalog…",loadErr:"Could not load the catalog. Reload to try again.",none:"No matching sources. Loosen the filters or try the community list.",
+ items:"",direct:"direct",cats:"fields",vOn:"Verified ",vNo:"Not yet verified",open:"Open site",basis:"Basis: ",kw:"Look up: ",ret:"Returns: ",alt:"GitHub route: ",altO:" (official)",altC:" (community mirror)",copy:"Copy",copied:"Copied",manual:"Select manually",
+ R:{o:"Direct",g:"GitHub",k:"Key",b:"Browser","?":"Untested"},I:{"核心":"Core","常用":"Common","偏門":"Niche"},
+ bulkLoad:"Loading 3,600 entries…",bulkErr:"Could not load the list. Reload to try again.",bulkNote:(n,q)=>`${n} entries${q?` matching “${q}”`:""}. Unrated and untested; verify with the steps above before relying on one.`,bulkNone:"No matching entries.",more:n=>`Show 60 more (${n} left)`,ds:"Dataset",key:"Key: ",nokey:"No key",other:"Other",
+ howS:"How sources are rated and verified",
+ howB:`<h4>Authority: who publishes it, and on what basis</h4><div class="scroll"><table><tr><td><b>S</b> First-party</td><td>The body legally responsible for producing or publishing the data, or the standard-setter itself. Examples: a national statistics office, a central bank, a stock exchange, IETF, NIST NVD.</td></tr><tr><td><b>A</b> Official compilation</td><td>International organizations, shared government platforms, national research bodies and recognized scholarly infrastructure. Examples: World Bank, WHO, data.gov.tw, Crossref.</td></tr><tr><td><b>B</b> Professional body</td><td>Industry associations, major research institutions and non-profit data projects with published methods. Examples: Our World in Data, Epoch AI.</td></tr><tr><td><b>C</b> Community and aggregators</td><td>Community projects, commercial aggregators and third-party mirrors. Useful, but figures should be traced back to a first-party source.</td></tr></table></div><h4>Importance and verification</h4><p>Core sources in each field were tested against their endpoints. The rest are marked Common or Niche; a source with no verification date has not been tested yet and should go through the steps below before use.</p><h4>Verification steps</h4><ol><li>Publisher: the domain belongs to the institution, or is linked from its official site. If not, tier C at most.</li><li>Role: is it the legal or recognized publisher of this kind of data? If so, S; if it compiles others’ data, A or B.</li><li>First-party or republished: does it state its sources and license?</li><li>Maintenance: check the last update. Live data untouched for over a year drops one tier.</li><li>Spot check: fetch one record and compare a figure with an independent source.</li><li>Test the endpoint, record whether it can be fetched directly, and write the date back to the catalog.</li></ol>`,
+ foot:`<p>Reach is measured from a cloud AI environment: “Direct” can be fetched over HTTP; “GitHub” can be downloaded in bulk; “Browser” means the site blocks overseas or automated access; “Key” needs a free registration. Many Taiwanese government sites are reachable only from Taiwan.</p><p>The community list comes from public-apis and awesome-public-datasets (3,607 entries, unrated and untested). Data and source: <a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>.</p><p>The catalog is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the site code is MIT. The license covers the catalog itself; each source’s data remains under its own terms.</p>`}};
+const {SE,G}=window.CKB;
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];const hb=+(/^#b(\d+)$/.exec(location.hash)||[])[1]||0;
+const RC={o:"ok",g:"ok",k:"key",b:"","?":"un"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="zh";try{const s=localStorage.getItem("ckb-lang");lang=s==="en"||s==="zh"?s:(/^zh/i.test(navigator.language||"")?"zh":"en")}catch(e){lang=/^zh/i.test(navigator.language||"")?"zh":"en"}
+let cat=null,catErr=false,bulk=null,bulkErr=false,view="cur",q="",shown=60,allOpen=false;
+const F={S:false,A:false,core:false,ver:false,easy:false,tw:false};
+const t=()=>T[lang];
+const f=(x,k)=>lang==="en"&&x[k+"_en"]?x[k+"_en"]:x[k];
+const sn=s=>lang==="en"?(SE[s]||s):s;
+const sep=()=>lang==="en"?" · ":"・";
+const rx=()=>q?new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"):null;
+const hl=(s,r)=>{const e=esc(s||"");return r?e.replace(r,m=>`<mark>${m}</mark>`):e};
+const hit=s=>!q||q.toLowerCase().split(/\s+/).every(w=>s.toLowerCase().includes(w));
+const safe=u=>/^https?:\/\//.test(u)?u:"#";
+const pass=x=>{const ts=[];if(F.S)ts.push("S");if(F.A)ts.push("A");return(!ts.length||ts.includes(x.tier))&&(!F.core||x.importance==="核心")&&(!F.ver||x.verified)&&(!F.easy||x.reach==="o"||x.reach==="g")&&(!F.tw||x.scope==="TW")&&hit([x.name,x.name_en,x.publisher,x.publisher_en,x.sector,SE[x.sector],x.note,x.note_en,x.basis,x.url,x.endpoint,x.keys,x.keys_en,x.sub,x.alt].join(" "))};
+const tally=()=>{if(!cat){$("#tally").innerHTML="";return}const n=k=>cat.filter(k).length;$("#tally").innerHTML=[[cat.length,t().t1],[G.reduce((a,g)=>a+g[3].length,0),t().t2],[n(x=>x.tier==="S"),t().t3],[n(x=>x.verified),t().t4]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("")};
+const row=(x,r)=>{const L=t(),k=RC[x.reach]!==undefined?x.reach:"?",note=f(x,"note"),basis=f(x,"basis");return `<details class="it"><summary><span class="gr ${esc(x.tier)}">${esc(x.tier)}</span><span class="nm">${hl(f(x,"name"),r)}</span><span class="nt">${hl(note,r)}</span>${x.mcp?'<span class="tg key">MCP</span>':""}<span class="tg ${RC[k]}">${L.R[k]}</span></summary><div class="dt"><p>${hl(f(x,"publisher"),r)}${sep()}${esc(x.scope)}${sep()}${L.I[x.importance]||esc(x.importance)}${sep()}${x.verified?L.vOn+esc(x.verified):L.vNo}${sep()}<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${L.open}</a></p>${note?`<p>${hl(note,r)}</p>`:""}${basis?`<p class="b">${L.basis}${hl(basis,r)}</p>`:""}${x.endpoint?`<div class="ep"><code>${hl(x.endpoint,r)}</code><button class="cp" type="button" data-t="${esc(x.endpoint)}">${L.copy}</button></div>`:""}${x.mcp?`<div class="ep"><code>MCP  ${esc(x.mcp)}</code><button class="cp" type="button" data-t="${esc(x.mcp)}">${L.copy}</button></div>${f(x,"mcp_info")?`<p class="b">${esc(f(x,"mcp_info"))}</p>`:""}`:""}${x.alt?`<p class="b">${L.alt}<a href="${safe(x.alt)}" target="_blank" rel="noopener">${esc(x.alt.replace("https://github.com/",""))}</a>${x.alt_kind==="official"?L.altO:L.altC}${f(x,"alt_info")?"　"+esc(f(x,"alt_info")):""}</p>`:""}${x.sample?`<p class="b">${L.ret}${esc(f(x,"returns"))}</p><div class="ep"><code>${esc(x.sample)}</code><button class="cp" type="button" data-t="${esc(x.sample)}">${L.copy}</button></div>`:""}${f(x,"keys")?`<p class="b kw">${L.kw}${esc(f(x,"keys"))}</p>`:""}</div></details>`};
+const renderCur=()=>{
+  const L=t();
+  if(!cat){$("#list").innerHTML=`<p class="empty">${catErr?L.loadErr:L.loading}</p>`;return}
+  const r=rx(),m=new Map();
+  for(const x of cat){if(!pass(x))continue;if(!m.has(x.sector))m.set(x.sector,[]);m.get(x.sector).push(x)}
+  const open=allOpen||q||Object.values(F).some(Boolean),known=new Set(G.flatMap(g=>g[3])),rest=[...m.keys()].filter(k=>!known.has(k));
+  const cnt=n=>lang==="en"?n:`${n} ${L.items}`;
+  const sec=(n,xs)=>`<details class="sec"${open?" open":""}><summary><b>${esc(sn(n))}</b><span>${cnt(xs.length)}${sep()}S ${xs.filter(x=>x.tier==="S").length}${sep()}${L.direct} ${xs.filter(x=>x.reach==="o"||x.reach==="g").length}</span></summary><div class="rows">${xs.map(x=>row(x,r)).join("")}</div></details>`;
+  const html=[...G,...(rest.length?[["",L.other,L.other,rest]]:[])].map(([e,zh,en,ss],gi)=>{const have=ss.filter(n=>m.has(n));if(!have.length)return"";const n=have.reduce((a,k)=>a+m.get(k).length,0);return `<details class="grp" id="b${gi+1}"${open||hb===gi+1?" open":""}><summary><div><b><i class="rn">${ROM[gi]||""}</i>${esc(lang==="en"?en:zh)}</b><small>${have.map(s=>esc(sn(s))).join(lang==="en"?", ":"、")}</small></div><span>${lang==="en"?`${have.length} ${L.cats}${sep()}${n}`:`${have.length} ${L.cats}${sep()}${n} ${L.items}`}</span></summary>${have.map(k=>sec(k,m.get(k))).join("")}</details>`}).join("");
+  $("#list").innerHTML=html||`<p class="empty">${L.none}</p>`;
+};
+const renderAll=()=>{
+  const L=t();
+  if(!bulk){$("#list").innerHTML=`<p class="empty">${bulkErr?L.bulkErr:L.bulkLoad}</p>`;return}
+  const r=rx(),xs=bulk.filter(x=>(!F.easy||(x[5]==="a"&&!x[4]))&&hit(x[0]+" "+x[2]+" "+x[3]+" "+x[1])),page=xs.slice(0,shown);
+  $("#list").innerHTML=`<p class="note">${L.bulkNote(xs.length.toLocaleString(),esc(q))}</p>`+(page.length?`<div class="list">${page.map(x=>`<div class="li"><a href="${esc(safe(x[1]))}" target="_blank" rel="noopener">${hl(x[0],r)}</a><p>${hl(x[2],r)}</p><div class="meta"><span class="tg">${hl(x[3],r)}</span><span class="tg${x[4]?" key":""}">${x[5]==="d"?L.ds:x[4]?L.key+esc(x[4]):L.nokey}</span></div></div>`).join("")}</div>`:`<p class="empty">${L.bulkNone}</p>`)+(xs.length>shown?`<button class="more" type="button" id="more">${L.more((xs.length-shown).toLocaleString())}</button>`:"");
+};
+const render=()=>{view==="cur"?renderCur():renderAll()};
+const chrome=()=>{
+  const L=t();document.documentElement.lang=lang==="en"?"en":"zh-Hant-TW";document.title=L.cat+" · "+L.title;
+  $("#h1").textContent=L.cat;$("#brand").textContent=L.title;$("#home").textContent=L.home;$("#lede").textContent=L.lede;$("#q").placeholder=L.q;$("#q").setAttribute("aria-label",L.q);
+  $("#vCur").textContent=L.cur;$("#vAll").textContent=L.all;$("#howS").textContent=L.howS;$("#howB").innerHTML=L.howB;$("#foot").innerHTML=L.foot;
+  document.querySelectorAll(".chip[data-f]").forEach(c=>{const k=c.dataset.f;c.textContent=k==="easy"&&view==="all"?L.easyAll:L[k]});
+  $("#exp").textContent=allOpen?L.col:L.exp;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  tally();
+};
+const getJ=(u,ok,ng)=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(ok).catch(ng);
+const setView=v=>{view=v;shown=60;$("#vCur").setAttribute("aria-pressed",v==="cur");$("#vAll").setAttribute("aria-pressed",v==="all");$("#how").hidden=v!=="cur";document.querySelectorAll(".chip").forEach(c=>{c.hidden=v==="all"&&c.dataset.f!=="easy"});chrome();render();if(v==="all"&&!bulk&&!bulkErr)getJ("bulk.json",d=>{bulk=d;render()},()=>{bulkErr=true;render()})};
+$("#q").addEventListener("input",e=>{q=e.target.value.trim();shown=60;render()});
+$("#vCur").addEventListener("click",()=>setView("cur"));
+$("#vAll").addEventListener("click",()=>setView("all"));
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;try{localStorage.setItem("ckb-lang",lang)}catch(err){}chrome();render()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.id==="exp"){allOpen=!allOpen;b.setAttribute("aria-pressed",allOpen);b.textContent=allOpen?t().col:t().exp;render();return}const k=b.dataset.f;F[k]=!F[k];b.setAttribute("aria-pressed",F[k]);shown=60;render()});
+$("#list").addEventListener("click",e=>{
+  if(e.target.id==="more"){shown+=60;render();return}
+  const b=e.target.closest(".cp");if(!b)return;
+  const done=s=>{b.textContent=s;setTimeout(()=>{b.textContent=t().copy},1400)};
+  try{navigator.clipboard.writeText(b.dataset.t).then(()=>done(t().copied),()=>done(t().manual))}catch(err){done(t().manual)}
+});
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
+{const u=new URLSearchParams(location.search).get("q");if(u){q=u.trim();$("#q").value=q}}
+$("#theme").addEventListener("click",()=>{const t=document.documentElement.className==="night"?"day":"night";document.documentElement.className=t;try{localStorage.setItem("ckb-theme",t)}catch(e){}});
+setView("cur");
+getJ("catalog.json",d=>{cat=d;tally();render();if(hb){const e=document.getElementById("b"+hb);if(e)e.scrollIntoView()}else if(location.hash==="#how"){$("#how").open=true;$("#how").scrollIntoView()}},()=>{catErr=true;render()});
+}
+</script>
+</body>
+</html>

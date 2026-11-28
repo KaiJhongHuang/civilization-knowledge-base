@@ -1,0 +1,863 @@
+[
+ {
+  "id": "I",
+  "zh": "物質與宇宙",
+  "en": "Matter & the universe",
+  "subs": [
+   {
+    "id": "I.1",
+    "zh": "粒子與基本作用力",
+    "en": "Particles & fundamental forces",
+    "covers": "基本粒子、標準模型、夸克、輕子、微中子、希格斯玻色子、四種基本作用力、量子力學、核物理、放射性與衰變、核反應資料、同位素核數據、粒子加速器、對撞機實驗、宇宙射線",
+    "covers_en": "elementary particles, Standard Model, quarks, leptons, neutrinos, Higgs boson, four fundamental forces, quantum mechanics, nuclear physics, radioactivity and decay, nuclear reaction data, isotope nuclear data, particle accelerators, collider experiments, cosmic rays, dark-matter particle searches"
+   },
+   {
+    "id": "I.2",
+    "zh": "原子、分子與化學",
+    "en": "Atoms, molecules & chemistry",
+    "covers": "原子結構、元素週期表、元素性質、化學鍵、分子結構、化合物資料庫、化學反應、反應熱力學、光譜學、化學命名、CAS 登錄號、有機化學、無機化學、電化學、分析化學、催化、天然物化學、化學史上的元素發現",
+    "covers_en": "atomic structure, periodic table, element properties, chemical bonds, molecular structure, compound databases, chemical reactions, reaction thermodynamics, spectroscopy, chemical nomenclature, CAS registry numbers, organic chemistry, inorganic chemistry, electrochemistry, analytical chemistry, catalysis, natural-product chemistry, element discovery"
+   },
+   {
+    "id": "I.3",
+    "zh": "物質狀態與材料科學",
+    "en": "States of matter & materials science",
+    "covers": "固態、液態、氣態、電漿、相變與相圖、晶體結構、材料性質資料、金屬與合金性質、陶瓷材料性質、高分子科學、複合材料、半導體物理、超導體、磁性材料、奈米材料、二維材料、材料基因資料庫",
+    "covers_en": "solids, liquids, gases, plasma, phase transitions and phase diagrams, crystal structures, materials property data, metal and alloy properties, ceramic material properties, polymer science, composites, semiconductor physics, superconductors, magnetic materials, nanomaterials, 2D materials, materials-genome databases"
+   },
+   {
+    "id": "I.4",
+    "zh": "力、熱、光、電磁",
+    "en": "Mechanics, heat, light & electromagnetism",
+    "covers": "古典力學、牛頓重力、運動與能量、流體力學、空氣動力學原理、熱力學、熱傳導、統計力學、聲學與聲音、振動與波動、光學、雷射、色彩科學、電學、磁學、電磁波、物理教學實驗",
+    "covers_en": "classical mechanics, Newtonian gravity, motion and energy, fluid dynamics, aerodynamics principles, thermodynamics, heat transfer, statistical mechanics, acoustics and sound, vibration and waves, optics, lasers, colour science, electricity, magnetism, electromagnetic waves, physics teaching experiments"
+   },
+   {
+    "id": "I.5",
+    "zh": "太陽系與行星",
+    "en": "Solar system & planets",
+    "covers": "太陽、太空天氣、太陽風、太陽閃焰、極光、地磁暴、行星、矮行星、衛星（天然）、小行星、彗星、隕石、流星雨、日月食、行星探測任務科學成果、火星地表、行星地圖、星曆表、近地天體",
+    "covers_en": "the Sun, space weather, solar wind, solar flares, aurora, geomagnetic storms, planets, dwarf planets, natural moons, asteroids, comets, meteorites, meteor showers, solar and lunar eclipses, planetary mission science results, Martian surface, planetary maps, ephemerides, near-Earth objects"
+   },
+   {
+    "id": "I.6",
+    "zh": "恆星、星系與宇宙學",
+    "en": "Stars, galaxies & cosmology",
+    "covers": "恆星、星表與星圖、星座、變星、超新星、黑洞、中子星、系外行星、星雲、銀河系、星系、星系團、宇宙學、大霹靂、宇宙微波背景、暗能量、廣義相對論、重力波、天文望遠鏡與巡天資料、天文影像",
+    "covers_en": "stars, star catalogues and charts, constellations, variable stars, supernovae, black holes, neutron stars, exoplanets, nebulae, Milky Way, galaxies, galaxy clusters, cosmology, Big Bang, cosmic microwave background, dark energy, general relativity, gravitational waves, telescopes and sky surveys, astronomical images"
+   },
+   {
+    "id": "I.7",
+    "zh": "物理常數與度量衡",
+    "en": "Physical constants & measurement",
+    "covers": "物理常數、國際單位制、單位換算、度量衡、計量學、標準時間、計時、原子鐘、閏秒、時區、日光節約時間、曆法、農曆、二十四節氣、儒略日與日期換算、歷史紀年對照、日出日落時刻、數量級",
+    "covers_en": "physical constants, SI units, unit conversion, weights and measures, metrology, standard time, timekeeping, atomic clocks, leap seconds, time zones, daylight saving time, calendars, lunar calendar, solar terms, Julian day and date conversion, historical era tables, sunrise and sunset times, orders of magnitude"
+   }
+  ]
+ },
+ {
+  "id": "II",
+  "zh": "地球",
+  "en": "Earth",
+  "subs": [
+   {
+    "id": "II.1",
+    "zh": "固體地球：地質、地震、火山",
+    "en": "Solid Earth: geology, earthquakes & volcanoes",
+    "covers": "地質學、岩石與礦物學、板塊構造、地層、地質圖、地震、地震目錄、斷層、火山、火山噴發紀錄、地熱、地球內部構造、地磁、土壤與土壤調查、地形演化、洞穴與喀斯特、地質年代、地殼變形 GPS 觀測",
+    "covers_en": "geology, rocks and mineralogy, plate tectonics, stratigraphy, geological maps, earthquakes, earthquake catalogues, faults, volcanoes, eruption records, geothermal activity, Earth's interior, geomagnetism, soils and soil surveys, landform evolution, caves and karst, geologic time scale, crustal deformation GPS"
+   },
+   {
+    "id": "II.2",
+    "zh": "大氣、天氣與氣候",
+    "en": "Atmosphere, weather & climate",
+    "covers": "大氣組成、天氣觀測、天氣預報、氣象站資料、雷達與氣象衛星、颱風路徑、降雨、氣溫、風、天氣紀錄與極端值、氣候、氣候平年值、氣候變遷、全球暖化、氣候模式、聖嬰現象、古氣候、臭氧層、大氣科學",
+    "covers_en": "atmospheric composition, weather observations, weather forecasts, weather-station data, radar and weather satellites, typhoon tracks, rainfall, temperature, wind, weather records and extremes, climate, climate normals, climate change, global warming, climate models, El Niño, paleoclimate, ozone layer, atmospheric science"
+   },
+   {
+    "id": "II.3",
+    "zh": "海洋",
+    "en": "Oceans",
+    "covers": "海洋學、海溫、海流、潮汐、海平面、海浪、海冰、海底地形、海洋化學、海洋酸化、深海、珊瑚礁環境、海岸與海岸線變遷、海洋觀測浮標、航海圖、海洋保護區範圍、極地海洋",
+    "covers_en": "oceanography, sea temperature, ocean currents, tides, sea level, waves, sea ice, bathymetry, ocean chemistry, ocean acidification, deep sea, coral reef environment, coasts and shoreline change, ocean observing buoys, nautical charts, marine protected area boundaries, polar oceans"
+   },
+   {
+    "id": "II.4",
+    "zh": "陸水與冰雪：河川、湖泊、冰川",
+    "en": "Inland waters & ice: rivers, lakes & glaciers",
+    "covers": "河川、流量、水位、湖泊、水庫蓄水、地下水、水文學、流域、濕地水文、冰川、冰原與冰蓋、積雪、永凍土、水資源統計、乾旱指標、水循環、泉水、河口",
+    "covers_en": "rivers, streamflow, water levels, lakes, reservoir storage, groundwater, hydrology, river basins, wetland hydrology, glaciers, ice sheets, snow cover, permafrost, water-resource statistics, drought indices, water cycle, springs, estuaries"
+   },
+   {
+    "id": "II.5",
+    "zh": "地理與測繪",
+    "en": "Geography & mapping",
+    "covers": "地理學、地圖、地形圖、高程與數值地形、地名與地名辭典、經緯度與座標系統、地址與地理編碼、國界與行政區界、GIS、遙測與衛星影像、航照、山岳與山峰、島嶼、登山步道與路線地圖、地景與區域地理、測量與大地測量",
+    "covers_en": "geography, maps, topographic maps, elevation and DEMs, place names and gazetteers, latitude-longitude and coordinate systems, addresses and geocoding, national and administrative boundaries, GIS, remote sensing and satellite imagery, aerial photos, mountains and peaks, islands, hiking trail and route maps, landscape and regional geography, surveying and geodesy"
+   },
+   {
+    "id": "II.6",
+    "zh": "自然災害",
+    "en": "Natural hazards",
+    "covers": "自然災害、洪水、淹水、土石流、山崩、海嘯、野火、熱浪災害、寒害、龍捲風災害、災害警報、災害潛勢圖、災害損失、災害事件資料庫、防災與減災、疏散避難、緊急應變、復原重建",
+    "covers_en": "natural hazards, floods, inundation, debris flows, landslides, tsunamis, wildfires, heatwave disasters, cold damage, tornado damage, hazard warnings, hazard potential maps, disaster losses, disaster event databases, disaster prevention and mitigation, evacuation and shelters, emergency response, recovery and reconstruction"
+   },
+   {
+    "id": "II.7",
+    "zh": "環境變遷與自然資源",
+    "en": "Environmental change & natural resources",
+    "covers": "環境變遷、空氣品質、空氣污染、水污染、土壤污染、噪音、廢棄物與回收、溫室氣體排放清冊、碳排放、碳足跡、土地利用與土地覆蓋、森林覆蓋與砍伐、沙漠化、自然資源、森林資源、環境影響評估、環境監測、環境法規執行、古氣候、氣候代用資料、物候",
+    "covers_en": "environmental change, air quality, air pollution, water pollution, soil contamination, noise, waste and recycling, greenhouse-gas emission inventories, carbon emissions, carbon footprint, land use and land cover, forest cover and deforestation, desertification, natural resources, forest resources, environmental impact assessment, environmental monitoring, environmental enforcement, paleoclimate, climate proxies, phenology"
+   }
+  ]
+ },
+ {
+  "id": "III",
+  "zh": "生命",
+  "en": "Life",
+  "subs": [
+   {
+    "id": "III.1",
+    "zh": "生命的分子：基因、蛋白質",
+    "en": "Molecules of life: genes & proteins",
+    "covers": "DNA、RNA、基因、基因組、基因組定序、基因註解、蛋白質、蛋白質結構、酵素、代謝途徑、分子生物學、生物化學、序列資料庫、結構資料庫、基因表現、表觀遺傳、基因編輯、合成生物學、生物資訊",
+    "covers_en": "DNA, RNA, genes, genomes, genome sequencing, gene annotation, proteins, protein structures, enzymes, metabolic pathways, molecular biology, biochemistry, sequence databases, structure databases, gene expression, epigenetics, gene editing, synthetic biology, bioinformatics"
+   },
+   {
+    "id": "III.2",
+    "zh": "細胞與遺傳",
+    "en": "Cells & heredity",
+    "covers": "細胞、細胞結構、胞器、細胞分裂、幹細胞、細胞株、細胞圖譜、遺傳學、孟德爾遺傳、染色體、突變、族群遺傳學、模式生物、發育生物學、生物數字與數量級、細胞數量、生物體大小與速率、顯微影像",
+    "covers_en": "cells, cell structure, organelles, cell division, stem cells, cell lines, cell atlases, genetics, Mendelian inheritance, chromosomes, mutations, population genetics, model organisms, developmental biology, biological numbers and orders of magnitude, cell counts, organism sizes and rates, microscopy images"
+   },
+   {
+    "id": "III.3",
+    "zh": "演化與生命史",
+    "en": "Evolution & the history of life",
+    "covers": "演化論、天擇、物種形成、親緣關係、生命之樹、系統發生、化石、古生物學、恐龍、化石紀錄資料庫、寒武紀大爆發、演化發育、共同祖先、絕滅物種、古生態",
+    "covers_en": "evolutionary theory, natural selection, speciation, phylogenetic relationships, tree of life, phylogenetics, fossils, paleontology, dinosaurs, fossil-record databases, mass extinctions, Cambrian explosion, evo-devo, common ancestry, extinct species, paleoecology"
+   },
+   {
+    "id": "III.4",
+    "zh": "物種分類與名錄",
+    "en": "Species classification & checklists",
+    "covers": "生物分類學、學名、命名法規、物種名錄、分類階層、物種鑑定、模式標本、自然史標本館藏、俗名對照、物種識別碼、同物異名、新種發表、地區物種清單、DNA 條碼",
+    "covers_en": "taxonomy, scientific names, nomenclature codes, species checklists, taxonomic ranks, species identification, type specimens, natural-history specimen collections, common-name lookups, species identifiers, synonyms, new species descriptions, regional species lists, DNA barcoding"
+   },
+   {
+    "id": "III.5",
+    "zh": "微生物與病毒",
+    "en": "Microbes & viruses",
+    "covers": "細菌、古菌、病毒學、病毒、噬菌體、原生生物、微藻、微生物學、人體微生物體、腸道菌、環境微生物體、微生物基因組、病原體生物學、抗藥性菌株、微生物培養、發酵微生物、病毒分類",
+    "covers_en": "bacteria, archaea, virology, viruses, bacteriophages, protists, microalgae, microbiology, human microbiome, gut bacteria, environmental microbiome, microbial genomes, pathogen biology, drug-resistant strains, microbial culture, fermentation microbes, virus taxonomy"
+   },
+   {
+    "id": "III.6",
+    "zh": "植物與真菌",
+    "en": "Plants & fungi",
+    "covers": "植物學、植物形態、植物生理、光合作用、樹木、花卉、種子、藥用植物、野生植物、植物誌、植物物候、真菌、蕈類、地衣、苔蘚與蕨類、藻類（大型）、園藝與園藝植物、植物病害",
+    "covers_en": "botany, plant morphology, plant physiology, photosynthesis, trees, flowers, seeds, medicinal plants, wild plants, floras, plant phenology, fungi, mushrooms, lichens, mosses and ferns, seaweeds, gardening and horticultural plants, plant diseases"
+   },
+   {
+    "id": "III.7",
+    "zh": "動物",
+    "en": "Animals",
+    "covers": "動物學、哺乳類、鳥類、爬蟲類、兩生類、魚類、昆蟲、無脊椎動物、動物特徵、生活史、壽命、動物行為、動物睡眠、遷徙、動物追蹤、動物解剖與生理、動物認知、寵物、家畜與家禽品種、獸醫與動物健康、動物園動物",
+    "covers_en": "zoology, mammals, birds, reptiles, amphibians, fish, insects, invertebrates, animal traits, life history, lifespan, animal behaviour, animal sleep, migration, animal tracking, animal anatomy and physiology, animal cognition, pets, livestock and poultry breeds, veterinary and animal health, zoo animals"
+   },
+   {
+    "id": "III.8",
+    "zh": "生態系與保育",
+    "en": "Ecosystems & conservation",
+    "covers": "生態學、生態系、生物多樣性、物種分布、物種出現紀錄、族群動態、食物網、保育、瀕危物種、紅皮書、保護區、外來入侵種、棲地、濕地生態、珊瑚礁生態、公民科學觀察紀錄、野生動物貿易",
+    "covers_en": "ecology, ecosystems, biodiversity, species distributions, species occurrence records, population dynamics, food webs, conservation, endangered species, Red List, protected areas, invasive species, habitats, wetland ecology, coral reef ecology, citizen-science observations, wildlife trade"
+   }
+  ]
+ },
+ {
+  "id": "IV",
+  "zh": "人類生命",
+  "en": "Human life",
+  "subs": [
+   {
+    "id": "IV.1",
+    "zh": "人體：結構與功能",
+    "en": "The human body: structure & function",
+    "covers": "人體解剖、人體生理、器官系統、骨骼、肌肉、神經系統解剖、心血管、內分泌、免疫系統、人體 3D 模型、人體測量、身體尺寸、身高體重、運動生物力學、步態、運動生理學、人體生物數值、生長發育",
+    "covers_en": "human anatomy, human physiology, organ systems, skeleton, muscles, nervous system anatomy, cardiovascular system, endocrine system, immune system, 3D human body models, anthropometry, body measurements, height and weight, biomechanics of movement, gait, exercise physiology, human physiological values, growth and development"
+   },
+   {
+    "id": "IV.2",
+    "zh": "人類的起源與變異",
+    "en": "Human origins & variation",
+    "covers": "人類演化、古人類、人屬化石、智人起源、人類遷徙史、古 DNA、人類遺傳變異、人類基因組多樣性、族群遺傳祖源、膚色與適應、體質人類學、尼安德塔人、生物人類學",
+    "covers_en": "human evolution, hominins, Homo fossils, origin of Homo sapiens, prehistoric human migrations, ancient DNA, human genetic variation, human genome diversity, genetic ancestry, skin colour and adaptation, physical anthropology, Neanderthals, biological anthropology"
+   },
+   {
+    "id": "IV.3",
+    "zh": "疾病與醫學",
+    "en": "Disease & medicine",
+    "covers": "疾病、症狀、診斷、臨床醫學、病理學、癌症、心血管疾病、糖尿病、遺傳疾病、罕見疾病、傳染病臨床、醫學影像判讀、臨床指引、醫學術語、醫學教科書、牙科、眼科、外科、醫學文獻摘要",
+    "covers_en": "diseases, symptoms, diagnosis, clinical medicine, pathology, cancer, cardiovascular disease, diabetes, genetic disorders, rare diseases, clinical infectious disease, medical image interpretation, clinical guidelines, medical terminology, medical textbooks, dentistry, ophthalmology, surgery, medical literature summaries"
+   },
+   {
+    "id": "IV.4",
+    "zh": "公共衛生與流行病",
+    "en": "Public health & epidemics",
+    "covers": "公共衛生、流行病學、傳染病監測、疫情、疫苗接種、死因統計、疾病負擔、健康調查、健康不平等、醫療體系、醫院與醫療院所、健康保險、醫療支出、性與生殖健康、菸酒健康危害、職業健康、環境衛生、飲用水衛生、全球衛生",
+    "covers_en": "public health, epidemiology, infectious-disease surveillance, outbreaks, vaccination, causes of death, burden of disease, health surveys, health inequality, health systems, hospitals and clinics, health insurance, health expenditure, sexual and reproductive health, tobacco and alcohol harms, occupational health, environmental health, drinking-water hygiene, global health"
+   },
+   {
+    "id": "IV.5",
+    "zh": "藥物與治療",
+    "en": "Drugs & therapies",
+    "covers": "藥物、藥品許可、藥品仿單、藥理學、藥物交互作用、不良反應、臨床試驗、藥物化學結構、疫苗產品、生物製劑、細胞與基因治療、傳統醫學、中醫藥、草藥、保健食品、處方與用藥指引、管制藥品、物理治療與復健",
+    "covers_en": "drugs, drug approvals, drug labels, pharmacology, drug interactions, adverse reactions, clinical trials, drug chemical structures, vaccine products, biologics, cell and gene therapy, traditional medicine, Chinese medicine, herbal remedies, dietary supplements, prescribing guidelines, controlled substances, physiotherapy and rehabilitation"
+   },
+   {
+    "id": "IV.6",
+    "zh": "營養與食品安全",
+    "en": "Nutrition & food safety",
+    "covers": "營養學、食物成分、營養素、熱量、維生素與礦物質、膳食指南、飲食調查、肥胖與飲食、食品安全、食品添加物、農藥殘留、食物中毒、食品標示、過敏原、食品衛生檢驗、飲食與疾病關係、嬰幼兒營養",
+    "covers_en": "nutrition science, food composition, nutrients, calories, vitamins and minerals, dietary guidelines, dietary surveys, obesity and diet, food safety, food additives, pesticide residues, food poisoning, food labelling, allergens, food hygiene testing, diet and disease, infant nutrition"
+   },
+   {
+    "id": "IV.7",
+    "zh": "心智、腦與行為",
+    "en": "Mind, brain & behavior",
+    "covers": "心理學、認知、記憶、注意力、學習心理、情緒、人格、智力、腦科學、神經科學、腦圖譜、人類睡眠、睡眠與作息、心理健康、精神疾病、成癮、自殺防治統計、幸福感與主觀福祉、行為經濟與決策、發展心理",
+    "covers_en": "psychology, cognition, memory, attention, learning psychology, emotion, personality, brain science, neuroscience, brain atlases, human sleep, sleep and daily rhythms, mental health, psychiatric disorders, addiction, suicide-prevention statistics, happiness and subjective well-being, behavioural decision-making, developmental psychology"
+   },
+   {
+    "id": "IV.8",
+    "zh": "生老病死：人口與生命歷程",
+    "en": "Births, deaths & the life course",
+    "covers": "人口、人口普查、人口推估、出生登記、生育率、死亡登記、平均餘命、生命表、結婚登記、離婚、戶籍、人口遷移、國際移民統計、人口老化、生命歷程、世代、人口金字塔、戶口與住民登記",
+    "covers_en": "population, census, population projections, birth registration, fertility rates, death registration, life expectancy, life tables, marriage registration, divorce, household registration, internal migration, international migration statistics, population ageing, life course, generations, population pyramids, residence registration"
+   }
+  ]
+ },
+ {
+  "id": "V",
+  "zh": "人類社會：經濟",
+  "en": "Society: economy",
+  "subs": [
+   {
+    "id": "V.1",
+    "zh": "總體經濟與國民所得",
+    "en": "Macroeconomy & national accounts",
+    "covers": "總體經濟、國內生產毛額、國民所得帳、經濟成長、景氣循環、景氣指標、產業關聯表、生產力、經濟預測、經濟展望報告、潛在產出、經濟史統計長期序列、國民儲蓄、資本存量",
+    "covers_en": "macroeconomics, GDP, national accounts, economic growth, business cycles, leading indicators, input-output tables, productivity, economic forecasts, economic outlook reports, potential output, long-run historical economic series, national saving, capital stock"
+   },
+   {
+    "id": "V.2",
+    "zh": "貨幣、銀行與利率",
+    "en": "Money, banking & interest rates",
+    "covers": "貨幣、貨幣政策、中央銀行、利率、基準利率、匯率、貨幣供給、銀行業、存放款、支付系統、電子支付、加密貨幣、數位貨幣、金融穩定、外匯存底、信用卡與消費信貸、銀行監理、錢幣鑄造量、紀念幣、鑄幣局",
+    "covers_en": "money, monetary policy, central banks, interest rates, policy rates, exchange rates, money supply, banking, deposits and loans, payment systems, electronic payments, cryptocurrencies, digital currencies, financial stability, foreign-exchange reserves, credit cards and consumer credit, bank supervision, coin mintage, commemorative coins, mints"
+   },
+   {
+    "id": "V.3",
+    "zh": "金融市場與投資",
+    "en": "Financial markets & investment",
+    "covers": "股票市場、股價、債券、基金、ETF、期貨與選擇權、證券申報、上市公司財報、投資、資產配置、保險、證券監理、信用評等、市場指數、創投與私募",
+    "covers_en": "stock markets, share prices, bonds, funds, ETFs, futures and options, securities filings, listed-company financial statements, investing, asset allocation, insurance, securities regulation, credit ratings, market indices, venture capital and private equity"
+   },
+   {
+    "id": "V.4",
+    "zh": "公共財政與稅",
+    "en": "Public finance & taxation",
+    "covers": "公共財政、國家預算、政府支出、決算、稅制、稅收、所得稅、營業稅、稅率、公共債務、政府赤字、政府採購、政府契約、標案、財政補助、地方財政、審計報告、國營事業",
+    "covers_en": "public finance, national budgets, government spending, final accounts, tax systems, tax revenue, income tax, sales tax, tax rates, public debt, government deficits, government procurement, government contracts, tenders, fiscal transfers, local government finance, audit reports, state-owned enterprises"
+   },
+   {
+    "id": "V.5",
+    "zh": "貿易與國際經濟",
+    "en": "Trade & the international economy",
+    "covers": "國際貿易、進出口統計、關稅、貿易協定、國際收支、經常帳、外人直接投資、全球供應鏈、海關、貿易便捷化、出口管制、國際經濟組織數據、匯款、貿易平衡",
+    "covers_en": "international trade, import-export statistics, tariffs, trade agreements, balance of payments, current account, foreign direct investment, global supply chains, customs, trade facilitation, export controls, international economic organisation data, remittances, trade balance"
+   },
+   {
+    "id": "V.6",
+    "zh": "企業與產業",
+    "en": "Companies & industries",
+    "covers": "企業、公司登記、商業登記、產業統計、產業結構、中小企業、零售業、服務業、觀光產業、旅館、餐飲業、製造業產值、企業排名、商業普查、企業併購、商業模式、創業",
+    "covers_en": "companies, company registration, business registers, industry statistics, industrial structure, small and medium enterprises, retail, services, tourism industry, hotels, restaurant industry, manufacturing output, company rankings, business census, mergers and acquisitions, business models, entrepreneurship"
+   },
+   {
+    "id": "V.7",
+    "zh": "智慧財產：專利、商標與著作權",
+    "en": "Intellectual property: patents, trademarks & copyright",
+    "covers": "智慧財產、專利、專利檢索、專利分類、商標、著作權、工業設計權、地理標示、開放授權、創用 CC、授權條款、公共領域、植物品種權、智財訴訟、專利布局",
+    "covers_en": "intellectual property, patents, patent search, patent classification, trademarks, copyright, industrial design rights, geographical indications, open licensing, Creative Commons, licence terms, public domain, plant variety rights, IP litigation, patent landscaping"
+   },
+   {
+    "id": "V.8",
+    "zh": "勞動與所得分配",
+    "en": "Labor & income distribution",
+    "covers": "勞動市場、就業、失業率、薪資、工時、基本工資、職業分類統計、勞動參與、工會、勞資爭議、勞動條件、所得分配、所得不均、吉尼係數、財富分配、退休金制度（職業）、外籍勞工、職業災害統計",
+    "covers_en": "labour market, employment, unemployment rate, wages, working hours, minimum wage, occupational statistics, labour-force participation, trade unions, labour disputes, working conditions, income distribution, income inequality, Gini coefficient, wealth distribution, occupational pensions, migrant workers, occupational injury statistics"
+   },
+   {
+    "id": "V.9",
+    "zh": "物價、消費與生活水準",
+    "en": "Prices, consumption & living standards",
+    "covers": "物價、消費者物價指數、通貨膨脹、躉售物價、商品價格、油價、食品價格、家庭收支、消費支出、生活費用、購買力平價、生活水準、消費者保護、消費爭議、大宗商品價格、彩券與博弈消費",
+    "covers_en": "prices, consumer price index, inflation, wholesale prices, commodity prices, fuel prices, food prices, household income and expenditure, consumer spending, cost of living, purchasing power parity, living standards, consumer protection, consumer complaints, bulk commodity prices, lottery and gambling spending"
+   },
+   {
+    "id": "V.10",
+    "zh": "土地與不動產",
+    "en": "Land & real estate",
+    "covers": "土地、地籍、土地登記、地價、不動產、房價、實價登錄、租金、住宅、住宅存量、空屋、房屋貸款、不動產交易、土地徵收、農地、商業不動產",
+    "covers_en": "land, cadastre, land registration, land values, real estate, house prices, actual transaction prices, rents, housing, housing stock, vacant homes, mortgages, property transactions, land expropriation, farmland, commercial real estate"
+   },
+   {
+    "id": "V.11",
+    "zh": "發展與貧窮",
+    "en": "Development & poverty",
+    "covers": "經濟發展、開發中國家、貧窮、貧窮線、多面向貧窮、永續發展目標、人類發展指數、官方發展援助、國際援助、發展融資、微型金融、糧食不安全、發展指標、低收入國家、經濟援助計畫",
+    "covers_en": "economic development, developing countries, poverty, poverty lines, multidimensional poverty, Sustainable Development Goals, Human Development Index, official development assistance, foreign aid, development finance, microfinance, food insecurity, development indicators, low-income countries, aid programmes"
+   }
+  ]
+ },
+ {
+  "id": "VI",
+  "zh": "人類社會：治理與各國",
+  "en": "Society: governance & nations",
+  "subs": [
+   {
+    "id": "VI.1",
+    "zh": "國家與政府體制",
+    "en": "States & systems of government",
+    "covers": "國家、政府體制、憲法、民主與威權、政體、元首、內閣、中央政府組織、政府更迭、政變、聯邦制、民主指數、政治體制比較、國籍與公民身分",
+    "covers_en": "states, systems of government, constitutions, democracy and authoritarianism, regime types, heads of state, cabinets, central government structure, changes of government, coups, federalism, democracy indices, comparative politics, nationality and citizenship"
+   },
+   {
+    "id": "VI.2",
+    "zh": "法律與司法",
+    "en": "Law & courts",
+    "covers": "法律、各國法規、法典、法規命令、行政規則、判決、判例法、司法裁判書、法院、司法制度、訴訟程序、律師、仲裁、公報、法律資料庫、國際私法、法律條文沿革、個資保護法、司法統計、案件量",
+    "covers_en": "law, statutes of every country, legal codes, regulations, administrative rules, court judgments, case law, court decisions, courts, judicial systems, civil procedure, lawyers, arbitration, official gazettes, legal databases, private international law, legislative history of provisions, data-protection law, judicial statistics, caseloads"
+   },
+   {
+    "id": "VI.3",
+    "zh": "立法、選舉與政黨",
+    "en": "Legislatures, elections & parties",
+    "covers": "國會、立法院、議會議事規則、法案、立法程序、議員、立委薪資與待遇、表決紀錄、選舉、選舉結果、投票率、政黨、政治獻金、競選經費、公民投票、選區劃分、遊說",
+    "covers_en": "parliaments, legislatures, parliamentary rules of procedure, bills, legislative process, legislators, legislator pay and allowances, roll-call votes, elections, election results, voter turnout, political parties, political donations, campaign finance, referendums, districting, lobbying"
+   },
+   {
+    "id": "VI.4",
+    "zh": "公共行政與政府透明",
+    "en": "Public administration & transparency",
+    "covers": "公共行政、政府機關、公務員、文官制度、政府資訊公開、開放政府、政府透明、電子化政府、政府網站與服務、行政效能、政策評估、施政計畫、政府統計（行政）、貪腐、廉政、陳情與申訴、監察",
+    "covers_en": "public administration, government agencies, civil servants, civil service, freedom of information, open government, government transparency, e-government, government websites and services, administrative performance, policy evaluation, government programmes, administrative statistics, corruption, integrity, petitions and complaints, ombudsman"
+   },
+   {
+    "id": "VI.5",
+    "zh": "國際關係與國際組織",
+    "en": "International relations & organizations",
+    "covers": "國際關係、外交、邦交、條約、國際組織、聯合國、國際法、經濟制裁、地緣政治、國際衝突調解、外交史文件、使領館、國際會議、區域組織、護照與簽證政策",
+    "covers_en": "international relations, diplomacy, diplomatic recognition, treaties, international organisations, United Nations, international law, economic sanctions, geopolitics, conflict mediation, diplomatic documents, embassies and consulates, international conferences, regional organisations, passports and visa policy"
+   },
+   {
+    "id": "VI.6",
+    "zh": "國防與安全",
+    "en": "Defense & security",
+    "covers": "國防、軍事、軍隊、國防預算、軍購、武器移轉、軍備、核武、武裝衝突資料、戰爭傷亡、恐怖主義、國家安全、警察、消防、犯罪統計、治安、矯正與監獄、槍枝管制、緊急救護、海巡",
+    "covers_en": "defence, military, armed forces, defence budgets, arms procurement, arms transfers, armaments, nuclear weapons, armed-conflict data, war casualties, terrorism, national security, police, fire services, crime statistics, public safety, corrections and prisons, gun control, emergency medical services, coast guard"
+   },
+   {
+    "id": "VI.7",
+    "zh": "人權與社會福利",
+    "en": "Human rights & social welfare",
+    "covers": "人權、公民權利、言論自由、性別平等、LGBT 權益、身心障礙權益、兒童權利、社會福利、社會救助、社會保險、國民年金、長期照顧、托育、難民與庇護、轉型正義、反歧視",
+    "covers_en": "human rights, civil rights, freedom of expression, gender equality, LGBT rights, disability rights, children's rights, social welfare, social assistance, social insurance, national pensions, long-term care, childcare, refugees and asylum, transitional justice, anti-discrimination"
+   },
+   {
+    "id": "VI.8",
+    "zh": "教育",
+    "en": "Education",
+    "covers": "教育、教育制度、學校、課程綱要、學生人數、高等教育、大學排名、學位、國際學力評比、教師、教育經費、終身學習、技職教育、線上課程、教材、識字率、留學、語言檢定、能力測驗統計",
+    "covers_en": "education, education systems, schools, curricula, student enrolment, higher education, university rankings, degrees, international assessments, teachers, education spending, lifelong learning, vocational education, online courses, teaching materials, literacy rates, studying abroad, language proficiency tests, exam statistics"
+   },
+   {
+    "id": "VI.9",
+    "zh": "社會結構、族群與家庭",
+    "en": "Social structure, peoples & family",
+    "covers": "社會結構、社會階層、社會流動、族群、原住民族（社會現況）、家庭、家戶結構、婚姻與家庭型態、親屬、青年、宗教人口分布、社會網絡、社區、社會調查、社會學、文化人類學、民族誌",
+    "covers_en": "social structure, social stratification, social mobility, ethnic groups, Indigenous peoples today, families, household structure, marriage and family patterns, kinship, youth, religious demographics, social networks, communities, social surveys, sociology, cultural anthropology, ethnography"
+   },
+   {
+    "id": "VI.10",
+    "zh": "城市與地方",
+    "en": "Cities & local government",
+    "covers": "城市、都市化、地方政府、縣市、鄉鎮、市政資料、都市計畫、分區使用、都市更新、智慧城市、城市排名、公共設施、公園綠地、地方選區服務、城市統計、村里",
+    "covers_en": "cities, urbanisation, local government, counties and municipalities, townships, municipal data, urban planning, zoning, urban renewal, smart cities, city rankings, public facilities, parks and green space, local services, urban statistics, villages and neighbourhoods"
+   },
+   {
+    "id": "VI.11",
+    "zh": "媒體與輿論",
+    "en": "Media & public opinion",
+    "covers": "新聞媒體、新聞事件、報紙、廣播電視產業、新聞自由、民意調查、價值觀調查、社會信任、輿論、廣告、公關、假訊息、事實查核、媒體所有權、閱聽率、傳播學",
+    "covers_en": "news media, news events, newspapers, broadcasting industry, press freedom, opinion polls, values surveys, social trust, public opinion, advertising, public relations, disinformation, fact-checking, media ownership, audience ratings, communication studies"
+   },
+   {
+    "id": "VI.12",
+    "zh": "各國概況",
+    "en": "Countries: national portals & statistics",
+    "covers": "各國概況、國家簡介、國家統計機關、國家入口網、首都、國旗、國歌、國家象徵、國際排名綜覽、國家比較、領土與屬地、國家指標總表、駐外單位國情資料",
+    "covers_en": "country profiles, country overviews, national statistics offices, national portals, capitals, national flags, national anthems, national symbols, international rankings overview, country comparisons, territories and dependencies, national indicator tables, country briefs"
+   }
+  ]
+ },
+ {
+  "id": "VII",
+  "zh": "藝術與文化",
+  "en": "Arts & culture",
+  "subs": [
+   {
+    "id": "VII.1",
+    "zh": "語言與文字",
+    "en": "Languages & writing",
+    "covers": "語言、語言學、語法、語音、方言、語言分布、瀕危語言、文字系統、漢字、字形與字源、Unicode 與字元集、羅馬拼音、注音、手語、翻譯、語料庫、詞頻",
+    "covers_en": "languages, linguistics, grammar, phonetics, dialects, language distribution, endangered languages, writing systems, Chinese characters, glyphs and etymology, Unicode and character sets, romanisation, Zhuyin, sign languages, translation, text corpora, word frequency"
+   },
+   {
+    "id": "VII.2",
+    "zh": "文學",
+    "en": "Literature",
+    "covers": "文學、詩、小說、散文、古典文學、經典文本全文、作家、文學獎、文學批評、兒童文學、漫畫、韓漫與網路漫畫、出版與暢銷書、電子書、神話文學改編",
+    "covers_en": "literature, poetry, novels, essays, classical literature, full texts of classics, writers, literary prizes, literary criticism, children's literature, comics, webtoons and web comics, publishing and bestsellers, e-books, literary retellings"
+   },
+   {
+    "id": "VII.3",
+    "zh": "視覺藝術",
+    "en": "Visual arts",
+    "covers": "視覺藝術、繪畫、雕塑、繪畫與雕塑館藏、攝影、版畫、書法、插畫、藝術家、藝術運動與流派、藝術史、藝術市場與拍賣、當代藝術、公共藝術、藝術影像資料庫",
+    "covers_en": "visual arts, painting, sculpture, painting and sculpture collections, photography, printmaking, calligraphy, illustration, artists, art movements and styles, art history, art market and auctions, contemporary art, public art, art image databases"
+   },
+   {
+    "id": "VII.4",
+    "zh": "建築與設計",
+    "en": "Architecture & design",
+    "covers": "建築、建築史、建築師、建築風格、知名建築物、室內設計、景觀設計、平面設計、字體與字型、工業設計、產品設計、色彩系統、設計獎、使用者介面視覺設計、標誌設計",
+    "covers_en": "architecture, architectural history, architects, architectural styles, notable buildings, interior design, landscape architecture, graphic design, typography and typefaces, industrial design, product design, colour systems, design awards, UI visual design, logo design"
+   },
+   {
+    "id": "VII.5",
+    "zh": "音樂",
+    "en": "Music",
+    "covers": "音樂、樂理、作曲家、樂譜、符號音樂語料庫、錄音目錄、唱片、歌曲、樂器、音樂類型、流行音樂排行榜、民族音樂、古典音樂、爵士與搖擺樂、歌詞、音樂版權登記、音樂資訊檢索",
+    "covers_en": "music, music theory, composers, sheet music, symbolic music corpora, recordings catalogues, records, songs, musical instruments, music genres, pop charts, ethnomusicology, classical music, jazz and swing, lyrics, music rights registries, music information retrieval"
+   },
+   {
+    "id": "VII.6",
+    "zh": "戲劇、舞蹈與表演",
+    "en": "Theatre, dance & performance",
+    "covers": "戲劇、劇場、舞蹈、社交舞與搖擺舞、芭蕾、現代舞、歌劇、音樂劇、傳統戲曲、表演藝術團體、演出節目、表演場館、馬戲、偶戲、舞蹈記譜",
+    "covers_en": "theatre, stage, dance, social and swing dance, ballet, modern dance, opera, musicals, traditional opera, performing-arts companies, performance listings, performance venues, circus, puppetry, dance notation"
+   },
+   {
+    "id": "VII.7",
+    "zh": "電影、影視與遊戲",
+    "en": "Film, television & games",
+    "covers": "電影、電影資料庫、導演與演員、電視節目、影集、紀錄片、動畫、電子遊戲、遊戲作品資料庫、影展與獎項、票房、串流影音內容、Podcast 節目、廣播劇、影視分級、影視產業",
+    "covers_en": "film, film databases, directors and actors, television programmes, series, documentaries, animation, video games, game title databases, film festivals and awards, box office, streaming content, podcast shows, radio drama, content ratings, film and TV industry"
+   },
+   {
+    "id": "VII.8",
+    "zh": "工藝與民俗",
+    "en": "Crafts & folklore",
+    "covers": "工藝、手工藝、陶瓷、織品與染織、刺繡、木工、漆器、金工與首飾、竹藤編織、玻璃工藝、皮革工藝、剪紙與年畫、民間美術、玩具、傳統工藝技法、工藝師",
+    "covers_en": "crafts, handicrafts, ceramics, textiles and dyeing, embroidery, woodworking, lacquerware, metalwork and jewellery, bamboo and rattan weaving, glass craft, leatherwork, paper cutting and New Year prints, folk art, toys, traditional craft techniques, craftspeople"
+   },
+   {
+    "id": "VII.9",
+    "zh": "飲食、服飾與日常生活",
+    "en": "Food, dress & everyday life",
+    "covers": "飲食文化、烹飪、料理、飲料、茶、咖啡、酒、餐桌禮儀、服飾、時尚、服裝史、日常生活、生活時間運用、家務、禮儀、居家生活、收藏、集郵、郵票",
+    "covers_en": "food culture, cooking, cuisines, beverages, tea, coffee, wine and spirits, table manners, clothing, fashion, history of dress, beauty and cosmetics, everyday life, time use, housework, etiquette, home life, collecting, philately, stamps"
+   },
+   {
+    "id": "VII.10",
+    "zh": "體育與競技",
+    "en": "Sport & games",
+    "covers": "體育、運動賽事、比賽成績、運動紀錄、奧運、職業聯賽、運動員、運動統計、電子競技、棋類、橋牌、桌遊、益智遊戲、戶外運動、登山活動、健身、博弈與彩券遊戲",
+    "covers_en": "sport, sporting events, match results, sports records, Olympics, professional leagues, athletes, sports statistics, esports, chess and board strategy games, bridge, board games, puzzles, outdoor recreation, mountaineering, fitness, gambling and lottery games"
+   },
+   {
+    "id": "VII.11",
+    "zh": "文化資產與博物館",
+    "en": "Cultural heritage & museums",
+    "covers": "文化資產、世界遺產、古蹟、歷史建築、紀念物、考古遺址保存、無形文化資產、博物館、博物館藏品目錄、文物、文物數位典藏、展覽、紀念館、文化政策、文化統計",
+    "covers_en": "cultural heritage, World Heritage, monuments, historic buildings, memorials, archaeological site conservation, intangible cultural heritage, museums, museum object catalogues, artefacts, digital heritage collections, exhibitions, memorial halls, cultural policy, cultural statistics"
+   }
+  ]
+ },
+ {
+  "id": "VIII",
+  "zh": "技術：資訊與 AI",
+  "en": "Technology: computing & AI",
+  "subs": [
+   {
+    "id": "VIII.1",
+    "zh": "計算理論與演算法",
+    "en": "Theory of computation & algorithms",
+    "covers": "計算理論、演算法、資料結構、計算複雜度、可計算性、自動機、形式語言、圖論演算法、最佳化演算法、數值方法、平行計算、分散式演算法、量子演算法、程式競賽題庫",
+    "covers_en": "theory of computation, algorithms, data structures, computational complexity, computability, automata, formal languages, graph algorithms, optimisation algorithms, numerical methods, parallel computing, distributed algorithms, quantum algorithms, competitive-programming problems"
+   },
+   {
+    "id": "VIII.2",
+    "zh": "軟體與程式語言",
+    "en": "Software & programming languages",
+    "covers": "軟體、程式語言、軟體工程、開源專案、程式庫、API 文件、作業系統、編譯器、開發工具、版本控制、軟體套件庫、雲端開發、DevOps、軟體測試、嵌入式軟體、韌體、軟體版本與生命週期",
+    "covers_en": "software, programming languages, software engineering, open-source projects, libraries, API documentation, operating systems, compilers, developer tools, version control, package registries, cloud development, DevOps, software testing, embedded software, firmware, software versions and lifecycles"
+   },
+   {
+    "id": "VIII.3",
+    "zh": "網路與通訊協定",
+    "en": "Networks & protocols",
+    "covers": "網際網路、網路協定、RFC、TCP/IP、路由、交換器、DNS、IP 位址分配、自治系統號碼、網路測量、Wi-Fi 與 IEEE 802 標準、藍牙、工業網路協定、物聯網協定、網路架構、網路管理",
+    "covers_en": "the Internet, network protocols, RFCs, TCP/IP, routing, switching, DNS, IP address allocation, autonomous system numbers, network measurement, Wi-Fi and IEEE 802 standards, Bluetooth, industrial network protocols, IoT protocols, network architecture, network management"
+   },
+   {
+    "id": "VIII.4",
+    "zh": "資料、資料庫與知識表示",
+    "en": "Data, databases & knowledge representation",
+    "covers": "資料、資料庫、資料格式、資料模型、知識表示、知識圖譜、本體論（資訊）、語意網、連結資料、詮釋資料標準、資料清理、資料工程、資料視覺化、資料品質、搜尋引擎技術",
+    "covers_en": "data, databases, data formats, data models, knowledge representation, knowledge graphs, ontologies, semantic web, linked data, metadata standards, data cleaning, data engineering, data visualisation, data quality, search-engine technology"
+   },
+   {
+    "id": "VIII.5",
+    "zh": "人工智慧與機器學習",
+    "en": "Artificial intelligence & machine learning",
+    "covers": "人工智慧、機器學習、深度學習、大型語言模型、模型卡、AI 基準測試、訓練資料集、電腦視覺、自然語言處理、語音辨識、強化學習、AI 代理、提示工程、AI 廠商文件、AI 安全、AI 治理與政策",
+    "covers_en": "artificial intelligence, machine learning, deep learning, large language models, model cards, AI benchmarks, training datasets, computer vision, natural language processing, speech recognition, reinforcement learning, AI agents, prompt engineering, AI vendor documentation, AI safety, AI governance and policy"
+   },
+   {
+    "id": "VIII.6",
+    "zh": "資訊安全與密碼學",
+    "en": "Information security & cryptography",
+    "covers": "資訊安全、網路安全、漏洞、CVE、資安通報、惡意程式、勒索軟體、駭客攻擊事件、密碼學、加密、數位簽章、憑證、身分驗證、隱私技術、資安標準、資料外洩",
+    "covers_en": "information security, cybersecurity, vulnerabilities, CVEs, security advisories, malware, ransomware, cyberattack incidents, cryptography, encryption, digital signatures, certificates, authentication, privacy technology, security standards, data breaches"
+   },
+   {
+    "id": "VIII.7",
+    "zh": "人機互動與數位媒體",
+    "en": "Human–computer interaction & digital media",
+    "covers": "人機互動、使用者經驗、無障礙設計、虛擬實境、擴增實境、3D 電腦圖學、3D 模型、動作捕捉、遊戲引擎、影像處理、影音編碼格式、數位影像、數位音訊、數位媒體製作、穿戴裝置互動、腦機介面",
+    "covers_en": "human-computer interaction, user experience, accessibility, virtual reality, augmented reality, 3D computer graphics, 3D models, motion capture, game engines, image processing, audio-video codecs, digital images, digital audio, digital media production, wearable interaction, brain-computer interfaces"
+   },
+   {
+    "id": "VIII.8",
+    "zh": "資訊產業與平臺",
+    "en": "The computing industry & platforms",
+    "covers": "資訊產業、科技公司、平臺、雲端服務、服務狀態頁、應用程式商店、社群媒體平臺、搜尋引擎服務、網路使用統計、數位經濟、電子商務、平臺治理、資料中心、科技產品發表、SaaS",
+    "covers_en": "computing industry, technology companies, platforms, cloud services, service status pages, app stores, social-media platforms, search services, internet usage statistics, digital economy, e-commerce, platform governance, data centres, tech product launches, SaaS"
+   }
+  ]
+ },
+ {
+  "id": "IX",
+  "zh": "技術：工程與產業",
+  "en": "Technology: engineering & industry",
+  "subs": [
+   {
+    "id": "IX.1",
+    "zh": "能源與電力",
+    "en": "Energy & power",
+    "covers": "能源、電力、發電、電網、電價、能源統計、石油、天然氣、煤、核能發電、再生能源、太陽能與風能資源資料、水力發電、儲能與電池、氫能、能源效率、能源政策",
+    "covers_en": "energy, electricity, power generation, power grids, electricity prices, energy statistics, oil, natural gas, coal, nuclear power, renewable energy, solar and wind resource data, hydropower, energy storage and batteries, hydrogen, energy efficiency, energy policy"
+   },
+   {
+    "id": "IX.2",
+    "zh": "材料、製造與化工",
+    "en": "Materials, manufacturing & chemical engineering",
+    "covers": "製造業技術、製程、化學工程、化工產品、塑膠、橡膠、紡織製造、紙漿與造紙、3D 列印、積層製造、工業生產、品質管理、精實生產、化學品安全資料表、危險化學品管理、工廠",
+    "covers_en": "manufacturing technology, production processes, chemical engineering, chemical products, plastics, rubber, textile manufacturing, pulp and paper, 3D printing, additive manufacturing, industrial production, quality management, lean production, safety data sheets, hazardous chemical management, factories"
+   },
+   {
+    "id": "IX.3",
+    "zh": "機械與機器人",
+    "en": "Machinery & robotics",
+    "covers": "機械工程、機械設計、工具機、引擎、齒輪與傳動、液壓氣壓、自動化、工業控制、機器人、機器人型號、機器人模擬器、機器人學、感測與致動器、控制系統",
+    "covers_en": "mechanical engineering, machine design, machine tools, engines, gears and transmissions, hydraulics and pneumatics, automation, industrial control, robots, robot models, robot simulators, robotics, sensors and actuators, control systems"
+   },
+   {
+    "id": "IX.4",
+    "zh": "電子與半導體",
+    "en": "Electronics & semiconductors",
+    "covers": "電子學、電子元件、元件規格書、半導體、晶片、積體電路、晶片設計套件、EDA、晶圓製造、半導體產業資料、印刷電路板、嵌入式硬體、處理器、記憶體、量子電腦硬體、電子產品拆解",
+    "covers_en": "electronics, electronic components, component datasheets, semiconductors, chips, integrated circuits, process design kits, EDA, wafer fabrication, semiconductor industry data, printed circuit boards, embedded hardware, processors, memory, quantum computing hardware, electronics teardowns"
+   },
+   {
+    "id": "IX.5",
+    "zh": "電信與頻譜",
+    "en": "Telecommunications & spectrum",
+    "covers": "電信、行動通訊、4G 與 5G、頻譜分配、無線電、衛星通訊、寬頻、光纖網路、海底電纜、電信業者、網路覆蓋率、通訊資費、業餘無線電、電信監理",
+    "covers_en": "telecommunications, mobile communications, 4G and 5G, spectrum allocation, radio, satellite communications, broadband, fibre networks, submarine cables, telecom operators, network coverage, telecom tariffs, amateur radio, telecom regulation"
+   },
+   {
+    "id": "IX.6",
+    "zh": "土木、建築與基礎建設",
+    "en": "Civil engineering & infrastructure",
+    "covers": "土木工程、結構工程、建築法規、耐震設計規範、橋梁設計規範、建築技術、營建、隧道、道路工程、水利工程、水壩、供水系統、下水道、基礎建設、公共工程、大地工程、建築物資料",
+    "covers_en": "civil engineering, structural engineering, building codes, seismic design codes, bridge design codes, building technology, construction, tunnels, road engineering, hydraulic engineering, dams, water supply systems, sewers, infrastructure, public works, geotechnical engineering, building data"
+   },
+   {
+    "id": "IX.7",
+    "zh": "交通運輸",
+    "en": "Transport",
+    "covers": "交通運輸、公路、鐵路、捷運、公車、大眾運輸運量、時刻表、交通流量、交通事故、車輛、電動車、自行車、海運、港口、物流、貨運、駕照與車籍、交通政策",
+    "covers_en": "transport, highways, railways, metro, buses, urban transit ridership, timetables, traffic volume, traffic accidents, vehicles, electric vehicles, bicycles, shipping, ports, logistics, freight, driver and vehicle registration, transport policy"
+   },
+   {
+    "id": "IX.8",
+    "zh": "航空與太空",
+    "en": "Aviation & spaceflight",
+    "covers": "航空、航班、機場、飛機型號、航空安全與事故、無人機、太空飛行、太空船規格、運載火箭規格、發射紀錄、人造衛星、衛星軌道、太空站、太空碎片、太空產業、航太工程",
+    "covers_en": "aviation, flights, airports, aircraft types, aviation safety and accidents, drones, spaceflight, spacecraft specifications, launch vehicle specifications, launch records, artificial satellites, satellite orbits, space stations, space debris, space industry, aerospace engineering"
+   },
+   {
+    "id": "IX.9",
+    "zh": "農業與糧食生產",
+    "en": "Agriculture & food production",
+    "covers": "農業、農作物、作物品種、農產品產量、畜牧生產、漁業、漁獲統計、養殖、林業生產、糧食供應、肥料、農藥使用、灌溉、農業普查、農業技術、農產品貿易量、智慧農業",
+    "covers_en": "agriculture, crops, crop varieties, agricultural output, livestock production, fisheries, catch statistics, aquaculture, forestry production, food supply, fertilisers, pesticide use, irrigation, agricultural census, agricultural technology, agricultural trade volumes, smart farming"
+   },
+   {
+    "id": "IX.10",
+    "zh": "生醫工程",
+    "en": "Biomedical engineering",
+    "covers": "生醫工程、醫療器材、醫療器材許可、醫學影像設備、義肢、植入物、穿戴式健康裝置、生物材料、組織工程、醫療機器人、診斷設備、數位健康、醫療資訊系統",
+    "covers_en": "biomedical engineering, medical devices, medical device approvals, medical imaging equipment, prosthetics, implants, wearable health devices, biomaterials, tissue engineering, surgical robots, diagnostic equipment, digital health, health information systems"
+   },
+   {
+    "id": "IX.11",
+    "zh": "採礦與冶金",
+    "en": "Mining & metallurgy",
+    "covers": "採礦、礦產資源、礦藏儲量、礦業統計、冶金、鋼鐵、有色金屬、稀土、關鍵礦物、礦石、選礦、礦場安全、金屬價格產量、煉製",
+    "covers_en": "mining, mineral resources, mineral reserves, mining statistics, metallurgy, iron and steel, non-ferrous metals, rare earths, critical minerals, ores, mineral processing, mine safety, metal output, refining"
+   },
+   {
+    "id": "IX.12",
+    "zh": "標準、檢驗與認證",
+    "en": "Standards, testing & certification",
+    "covers": "標準、國際標準、國家標準、ISO、IEC、檢驗、測試、認證、驗證、實驗室認可、合格評定、消費品安全、產品召回、強制檢驗、商品標示規定、產品安規認證、標準制定組織",
+    "covers_en": "standards, international standards, national standards, ISO, IEC, inspection, testing, certification, verification, laboratory accreditation, conformity assessment, consumer product safety, product recalls, mandatory inspection, product labelling rules, product safety marks, standards development organisations"
+   }
+  ]
+ },
+ {
+  "id": "X",
+  "zh": "宗教與思想",
+  "en": "Religion & thought",
+  "subs": [
+   {
+    "id": "X.1",
+    "zh": "佛教",
+    "en": "Buddhism",
+    "covers": "佛教、佛經、大藏經、佛陀、上座部佛教、大乘佛教、藏傳佛教、禪宗、淨土宗、佛教寺院、僧團、佛教哲學、佛教藝術、禪修、佛教節日",
+    "covers_en": "Buddhism, Buddhist sutras, Buddhist canon, the Buddha, Theravada, Mahayana, Tibetan Buddhism, Zen, Pure Land, Buddhist monasteries, sangha, Buddhist philosophy, Buddhist art, meditation, Buddhist festivals"
+   },
+   {
+    "id": "X.2",
+    "zh": "印度教與南亞諸教",
+    "en": "Hinduism & South Asian traditions",
+    "covers": "印度教、吠陀、奧義書、史詩、印度神祇、瑜伽、耆那教、錫克教、印度哲學派別、梵文宗教文獻、印度教節日、印度寺廟",
+    "covers_en": "Hinduism, Vedas, Upanishads, Hindu epics, Hindu deities, yoga, Jainism, Sikhism, Indian philosophical schools, Sanskrit religious texts, Hindu festivals, religious views of caste, Hindu temples"
+   },
+   {
+    "id": "X.3",
+    "zh": "猶太教",
+    "en": "Judaism",
+    "covers": "猶太教、希伯來聖經、妥拉、塔木德、拉比文獻、猶太律法、猶太節日、會堂、猶太歷史宗教面、卡巴拉、猶太教派別、猶太飲食律法",
+    "covers_en": "Judaism, Hebrew Bible, Torah, Talmud, rabbinic literature, Jewish law, Jewish holidays, synagogues, religious Jewish history, Kabbalah, Jewish denominations, kashrut"
+   },
+   {
+    "id": "X.4",
+    "zh": "基督宗教",
+    "en": "Christianity",
+    "covers": "基督宗教、聖經、新約、天主教、新教、東正教、教會史、神學、聖人、教宗、教派、宣教、禮拜儀式、基督教節日、教會文獻",
+    "covers_en": "Christianity, the Bible, New Testament, Catholicism, Protestantism, Orthodox Christianity, church history, theology, saints, popes, denominations, missions, liturgy, Christian festivals, church documents"
+   },
+   {
+    "id": "X.5",
+    "zh": "伊斯蘭",
+    "en": "Islam",
+    "covers": "伊斯蘭、古蘭經、聖訓、先知穆罕默德、伊斯蘭法、遜尼派、什葉派、蘇菲主義、清真寺、朝覲、齋戒月、伊斯蘭神學、伊斯蘭曆節日、清真認證",
+    "covers_en": "Islam, Quran, hadith, Prophet Muhammad, sharia, Sunni Islam, Shia Islam, Sufism, mosques, Hajj, Ramadan, Islamic theology, Islamic festivals, halal certification"
+   },
+   {
+    "id": "X.6",
+    "zh": "儒、道與東亞傳統",
+    "en": "Confucian, Daoist & East Asian traditions",
+    "covers": "儒家、四書五經、孔子、理學、道家、老子與莊子、道教、道藏、氣功與導引、內丹、神道、韓國儒教、東亞宗教傳統、祖先崇拜（儒家禮制）、諸子百家",
+    "covers_en": "Confucianism, Four Books and Five Classics, Confucius, Neo-Confucianism, Daoist philosophy, Laozi and Zhuangzi, Daoist religion, Daoist canon, qigong and daoyin, internal alchemy, Shinto, Korean Confucianism, East Asian religious traditions, Confucian ancestral rites, Hundred Schools of Thought"
+   },
+   {
+    "id": "X.7",
+    "zh": "原住民信仰、民間信仰與神話",
+    "en": "Indigenous & folk religion, mythology",
+    "covers": "原住民信仰、民間信仰、媽祖與廟宇信仰、神話、傳說、民間故事、民俗、歲時節俗、農民曆習俗、占卜、薩滿、生命禮俗與喪葬禮俗、新興宗教、祆教與巴哈伊等其他宗教",
+    "covers_en": "Indigenous religion, folk religion, Mazu and temple cults, mythology, legends, folktales, folklore, seasonal festival customs, almanac customs, divination, shamanism, rites of passage and funeral customs, new religious movements, Zoroastrianism, Baha'i and other religions"
+   },
+   {
+    "id": "X.8",
+    "zh": "哲學：存有、知識、心靈",
+    "en": "Philosophy: being, knowledge & mind",
+    "covers": "哲學、形上學、存有論、知識論、心靈哲學、意識、語言哲學、美學、東方哲學比較、無神論與宗教哲學、哲學家、哲學百科、現象學、存在主義、分析哲學",
+    "covers_en": "philosophy, metaphysics, ontology, epistemology, philosophy of mind, consciousness, philosophy of language, aesthetics, comparative Eastern philosophy, atheism and philosophy of religion, philosophers, philosophy encyclopedias, phenomenology, existentialism, analytic philosophy"
+   },
+   {
+    "id": "X.9",
+    "zh": "倫理與政治思想",
+    "en": "Ethics & political thought",
+    "covers": "倫理學、道德哲學、應用倫理、生命倫理、AI 倫理、動物倫理、環境倫理、政治哲學、正義理論、自由主義、社會主義思想、民族主義思想、政治思想史、意識形態、效益主義",
+    "covers_en": "ethics, moral philosophy, applied ethics, bioethics, AI ethics, animal ethics, environmental ethics, political philosophy, theories of justice, liberalism, socialist thought, nationalist thought, history of political thought, ideologies, utilitarianism"
+   }
+  ]
+ },
+ {
+  "id": "XI",
+  "zh": "歷史",
+  "en": "History",
+  "subs": [
+   {
+    "id": "XI.1",
+    "zh": "史前與考古",
+    "en": "Prehistory & archaeology",
+    "covers": "史前史、考古學、石器時代、青銅器時代、考古遺址、考古發掘報告、出土器物、放射性碳定年、岩畫、巨石遺跡、史前聚落、考古資料庫",
+    "covers_en": "prehistory, archaeology, Stone Age, Bronze Age, archaeological sites, excavation reports, excavated artefacts, radiocarbon dating, rock art, megaliths, prehistoric settlements, archaeological databases"
+   },
+   {
+    "id": "XI.2",
+    "zh": "古代文明",
+    "en": "Ancient civilizations",
+    "covers": "古代文明、美索不達米亞、古埃及、古希臘、古羅馬、先秦與秦漢、古印度、波斯帝國、馬雅與阿茲特克、印加、古代文字與銘文、古典時代、上古帝國",
+    "covers_en": "ancient civilisations, Mesopotamia, ancient Egypt, ancient Greece, ancient Rome, pre-Qin and Qin-Han China, ancient India, Persian Empire, Maya and Aztec, Inca, ancient scripts and inscriptions, classical antiquity, ancient empires"
+   },
+   {
+    "id": "XI.3",
+    "zh": "中古世界",
+    "en": "The medieval world",
+    "covers": "中古世界、中世紀歐洲、拜占庭、伊斯蘭黃金時代、唐宋元明前期、十字軍、封建制度、絲路、中古日本與朝鮮、維京人",
+    "covers_en": "the medieval world, medieval Europe, Byzantium, Islamic Golden Age, Tang-Song-Yuan and early Ming, Crusades, feudalism, Silk Road, medieval Japan and Korea, Vikings"
+   },
+   {
+    "id": "XI.4",
+    "zh": "近世（約 1500–1800）",
+    "en": "Early modern (c. 1500–1800)",
+    "covers": "近世、大航海時代、文藝復興、宗教改革、殖民帝國、鄂圖曼帝國、明清時期、江戶時代、科學革命時代、啟蒙運動、奴隸貿易、荷西與明鄭時期臺灣",
+    "covers_en": "early modern period, Age of Discovery, Renaissance, Reformation, colonial empires, Ottoman Empire, Ming-Qing era, Edo period, era of the Scientific Revolution, Enlightenment, slave trade, Dutch, Spanish and Koxinga-era Taiwan"
+   },
+   {
+    "id": "XI.5",
+    "zh": "近現代（1800–1945）",
+    "en": "Modern (1800–1945)",
+    "covers": "近現代、工業革命、帝國主義、民族國家形成、十九世紀革命、清末民初、日治時期臺灣、明治維新、第一次世界大戰、第二次世界大戰、經濟大恐慌、殖民地統治",
+    "covers_en": "modern era, Industrial Revolution, imperialism, rise of nation-states, nineteenth-century revolutions, late Qing and early Republic China, Japanese-era Taiwan, Meiji Restoration, First World War, Second World War, Great Depression, colonial rule"
+   },
+   {
+    "id": "XI.6",
+    "zh": "當代（1945 以後）",
+    "en": "Contemporary (since 1945)",
+    "covers": "當代史、冷戰、去殖民化、韓戰與越戰、戰後臺灣、戒嚴與民主化、歐洲整合、蘇聯解體、全球化、九一一事件、近年重大歷史事件、當代社會運動",
+    "covers_en": "contemporary history, Cold War, decolonisation, Korean and Vietnam Wars, postwar Taiwan, martial law and democratisation, European integration, collapse of the USSR, globalisation, 9/11, recent major historical events, contemporary social movements"
+   },
+   {
+    "id": "XI.7",
+    "zh": "區域與國別史",
+    "en": "Regional & national histories",
+    "covers": "區域史、國別史、臺灣史通史、中國通史、日本史、韓國史、東南亞史、歐洲各國史、非洲史、美洲史、民族與族群史、地方志、通史年表",
+    "covers_en": "regional history, national history, general history of Taiwan, general history of China, history of Japan, history of Korea, Southeast Asian history, histories of European countries, African history, history of the Americas, history of a people, local gazetteers, general history timelines, history not tied to one period"
+   },
+   {
+    "id": "XI.8",
+    "zh": "科學與技術史",
+    "en": "History of science & technology",
+    "covers": "科學史、技術史、醫學史、數學史、天文學史、發明與發明家、工業技術演進、計算機史、科學家傳記、科學革命研究、技術變遷、古代科技",
+    "covers_en": "history of science, history of technology, history of medicine, history of mathematics, history of astronomy, inventions and inventors, evolution of industrial technology, history of computing, scientists' biographies, Scientific Revolution studies, technological change, ancient science and technology"
+   },
+   {
+    "id": "XI.9",
+    "zh": "史料、檔案與史學方法",
+    "en": "Sources, archives & historical method",
+    "covers": "史料、檔案、檔案館、手稿、善本古籍、特藏、歷史文書、口述歷史、舊報紙數位化、歷史地圖、族譜與家譜、史學方法、史料考證、古文書解讀、歷史照片",
+    "covers_en": "historical sources, archives, archival repositories, manuscripts, rare books, special collections, historical documents, oral history, digitised historic newspapers, historical maps, genealogy and family trees, historical method, source criticism, palaeography, historical photographs"
+   }
+  ]
+ },
+ {
+  "id": "XII",
+  "zh": "治學工具",
+  "en": "Tools of scholarship",
+  "subs": [
+   {
+    "id": "XII.1",
+    "zh": "數學",
+    "en": "Mathematics",
+    "covers": "數學、代數、幾何、拓樸、數論、微積分、分析、離散數學、組合數學、線性代數、數學常數、整數數列、定理與證明、數學公式、應用數學、趣味數學",
+    "covers_en": "mathematics, algebra, geometry, topology, number theory, calculus, analysis, discrete mathematics, combinatorics, linear algebra, mathematical constants, integer sequences, theorems and proofs, mathematical formulas, applied mathematics, recreational mathematics"
+   },
+   {
+    "id": "XII.2",
+    "zh": "邏輯",
+    "en": "Logic",
+    "covers": "邏輯學、形式邏輯、命題邏輯、述詞邏輯、模態邏輯、集合論、證明論、模型論、謬誤、論證分析、批判思考、悖論、形式化證明系統",
+    "covers_en": "logic, formal logic, propositional logic, predicate logic, modal logic, set theory, proof theory, model theory, fallacies, argument analysis, critical thinking, paradoxes, formal proof systems"
+   },
+   {
+    "id": "XII.3",
+    "zh": "統計與機率",
+    "en": "Statistics & probability",
+    "covers": "統計學、機率、統計方法、抽樣與調查方法、迴歸分析、假設檢定、貝氏統計、時間序列、實驗設計、統計軟體、統計分布、風險與機率估算、計量經濟方法、資料分析方法",
+    "covers_en": "statistics, probability, statistical methods, sampling and survey methodology, regression analysis, hypothesis testing, Bayesian statistics, time series, experimental design, statistical software, probability distributions, risk and probability estimation, econometric methods, data analysis methods"
+   },
+   {
+    "id": "XII.4",
+    "zh": "科學方法與科學哲學",
+    "en": "Scientific method & philosophy of science",
+    "covers": "科學方法、科學哲學、可重複性、再現性危機、研究誠信、研究倫理審查、同儕驗證、公民科學方法、偽科學辨識、證據等級、系統性回顧方法",
+    "covers_en": "scientific method, philosophy of science, replicability, reproducibility crisis, research integrity, research ethics review, peer verification, citizen-science methods, identifying pseudoscience, levels of evidence, systematic review methods"
+   },
+   {
+    "id": "XII.5",
+    "zh": "學術出版與文獻",
+    "en": "Scholarly publishing & literature",
+    "covers": "學術出版、期刊、論文、預印本、引用與引文分析、同儕審查、開放取用、學位論文、研討會論文、學術搜尋、研究經費與補助、學術排名指標、撤稿",
+    "covers_en": "scholarly publishing, journals, papers, preprints, citations and citation analysis, peer review, open access, theses and dissertations, conference proceedings, academic search, research funding and grants, bibliometric indicators, retractions"
+   },
+   {
+    "id": "XII.6",
+    "zh": "圖書館、檔案與知識組織",
+    "en": "Libraries, archives & knowledge organization",
+    "covers": "圖書館、圖書館目錄、聯合目錄、圖書分類法、主題標目、編目規則、書目資料、權威檔、知識組織、索引典、數位圖書館、館藏查詢、電子書、書內搜尋、全文檢索、公版書",
+    "covers_en": "libraries, library catalogues, union catalogues, library classification, subject headings, cataloguing rules, bibliographic records, authority files, knowledge organisation, thesauri, digital libraries, holdings search, interlibrary loan, e-books, search inside books, full-text search, public-domain books"
+   },
+   {
+    "id": "XII.7",
+    "zh": "百科、辭典與參考工具",
+    "en": "Encyclopedias, dictionaries & reference works",
+    "covers": "百科全書、維基百科、辭典、字典、雙語詞典、術語表、名人傳記辭典、年鑑、事實手冊、名言錄、問答與常識、參考工具書、地圖集",
+    "covers_en": "encyclopedias, Wikipedia, dictionaries, character dictionaries, bilingual dictionaries, glossaries, biographical dictionaries, yearbooks, fact books, quotations, Q&A and general knowledge, reference books, atlases"
+   },
+   {
+    "id": "XII.8",
+    "zh": "資料目錄與開放資料平臺",
+    "en": "Data catalogs & open data platforms",
+    "covers": "資料目錄、開放資料平臺、政府開放資料入口、研究資料庫存放、資料集搜尋、資料市集、資料存放庫、資料引用、統計資料庫入口、開放資料授權、資料 API 目錄、資料集清單",
+    "covers_en": "data catalogues, open data platforms, government open-data portals, research data repositories, dataset search, data marketplaces, data archives, data citation, statistical database portals, open-data licences, data API directories, dataset lists"
+   },
+   {
+    "id": "XII.9",
+    "zh": "識別碼、代碼表與基準資料",
+    "en": "Identifiers, code lists & reference data",
+    "covers": "識別碼、代碼表、基準資料、國家代碼、貨幣代碼、語言代碼、DOI、ISBN、ISSN、ORCID、郵遞區號、行業分類代碼、海關商品分類代碼、疾病分類代碼 ICD、職業分類代碼、統一編號、條碼與商品編碼",
+    "covers_en": "identifiers, code lists, reference data, country codes, currency codes, language codes, DOI, ISBN, ISSN, ORCID, postal codes, industry classification codes, HS commodity codes, ICD disease codes, occupation classification codes, business ID numbers, barcodes and product codes"
+   }
+  ]
+ }
+]
