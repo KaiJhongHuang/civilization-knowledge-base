@@ -15,7 +15,7 @@
 | 欄位 | 說明 |
 |---|---|
 | sector | 領域（111 個子分類之一，另有 `sub` 欄記編號如 IV.3；12 大類的對應寫在 `taxonomy.js`） |
-| name / publisher / scope | 名稱、發布者、涵蓋範圍（TW、Global、US…） |
+| name / publisher / scope | 名稱、發布者、涵蓋範圍。單一國家用 ISO 3166-1 兩碼（TW、US、JP、GB…），歐盟用 EU，跨國用 Global 或區域名稱 |
 | url / endpoint | 給人看的網址、機器端點（可空） |
 | tier / basis | 權威度 S、A、B、C 與一句依據 |
 | importance | 核心、常用、偏門（網頁上顯示為「專門」） |
