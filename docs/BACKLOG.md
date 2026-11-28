@@ -40,3 +40,12 @@
 - 國科會 學術倫理專頁
 - 中研院史語所 甲骨文數位典藏
 - Grid-India（印度電網調度資料）
+
+## 2026-11-28 實測未成功，待換路再試
+
+- 網站的 robots 規定不允許自動抓取：NCBI E-utilities、GitLab.com API、planet.openstreetmap.org、香港電子版香港法例
+- 讀不到該站的 robots 規定（時好時壞或擋海外）：台電機組發電量 JSON、法務部法務統計資訊網、Harvard Dataverse API、WADA 禁用清單、data.gov.tw 部分資料集頁
+- 網站回錯誤：國發會人口推估查詢系統、文化部文化統計、農業部農業統計資料查詢、Meteoritical Bulletin、UN Member States 頁
+- 轉址到另一網域，需以新網址再測：Cboe VIX 歷史資料（cdn-api.cboe.com）
+- 回空白內容：EUR-Lex 的 ELI 網址（歐盟人工智慧法）
+- 氣象署開放資料平臺的資料集頁需要 JavaScript，API 需授權碼；顯著有感地震、自動氣象站、雨量站、颱風警報四筆仍經 data.gov.tw，待改指向氣象署 API 並以授權碼實測
