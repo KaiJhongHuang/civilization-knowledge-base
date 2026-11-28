@@ -5,6 +5,7 @@
 - 網站：https://kaijhonghuang.github.io/civilization-knowledge-base/ （`index.html` 首頁、`catalog.html` 目錄；兩者共用 `taxonomy.js` 的 12 大類與 111 個領域的對應）
 - 目錄資料：[`catalog.json`](catalog.json)，一行一筆，依領域排序
 - 分類表：[`taxonomy.json`](taxonomy.json)（12 大類、111 個領域，含中英文名與編號）
+- 首頁數字：改過 `catalog.json` 後執行 `python3 stats.py`，重新產生首頁讀取的 `stats.json`
 - 評級方法與補驗證流程：[`RUBRIC.md`](RUBRIC.md)
 - 實測路線與踩坑筆記：[`ROUTES.md`](ROUTES.md)
 - 社群大清單（未評級）：`bulk.json`，來自 public-apis 與 awesome-public-datasets
