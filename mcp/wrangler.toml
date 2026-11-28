@@ -1,0 +1,5 @@
+# Remote MCP server on Cloudflare Workers:  npx wrangler deploy -c mcp/wrangler.toml   (from the repository root)
+name = "civilization-knowledge-base"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

@@ -38,5 +38,5 @@ with open("catalog.json", "w") as o:
     o.write("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in d) + "\n]\n")
 print("skipped as already present:", dup)
 print(n0, "->", len(d), dict(collections.Counter(x["sub"].split(".")[0] for x in add)))
-subprocess.run([sys.executable, "stats.py"], check=True)
+subprocess.run([sys.executable, "tools/stats.py"], check=True)
 sys.exit(subprocess.run([sys.executable, "tools/validate.py"]).returncode)

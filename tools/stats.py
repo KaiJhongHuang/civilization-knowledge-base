@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate stats.json (the small file the home page reads) from catalog.json and taxonomy.json.
-Run after every change to catalog.json:  python3 stats.py"""
+Run from the repository root after every change to catalog.json:  python3 tools/stats.py"""
 import json
 T = json.load(open("taxonomy.json"))
 d = json.load(open("catalog.json"))

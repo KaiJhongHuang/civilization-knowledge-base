@@ -48,7 +48,7 @@ Claude Desktop 或其他用設定檔的用戶端：
 
 ```
 npx wrangler login
-npx wrangler deploy
+npx wrangler deploy -c mcp/wrangler.toml
 ```
 
 部署後端點是 `https://civilization-knowledge-base.<你的子網域>.workers.dev/mcp`，把這個網址加為自訂連接器即可。

@@ -5,7 +5,7 @@ Copyright (c) 2026 KaiJhongHuang
 This license applies to the website code in this repository (index.html,
 catalog.html, taxonomy.js and any scripts or tooling). The catalog data and documentation are licensed
 separately under CC BY 4.0: see LICENSE-DATA. Third-party material is listed
-in THIRD-PARTY-NOTICES.md.
+in docs/THIRD-PARTY-NOTICES.md.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
