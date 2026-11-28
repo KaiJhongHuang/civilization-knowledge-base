@@ -232,6 +232,11 @@ html.night[lang^="zh"] .how li,
 html.night[lang^="zh"] .lede,
 html.night[lang^="zh"] footer p{font-weight:500}
 
+
+.sc{flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px 'Libre Franklin','Noto Sans TC',system-ui,sans-serif;color:var(--mute);border:1px solid var(--rule);padding:1px 6px;margin-right:2px}
+.pl{white-space:nowrap}
+.it:target>summary{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+@media (max-width:600px){.sc{display:none}}
 </style>
 </head>
 <body>
@@ -259,7 +264,8 @@ html.night[lang^="zh"] footer p{font-weight:500}
     <button class="chip" type="button" data-f="core" aria-pressed="false"></button>
     <button class="chip" type="button" data-f="ver" aria-pressed="false"></button>
     <button class="chip" type="button" data-f="easy" aria-pressed="false"></button>
-    <button class="chip" type="button" data-f="tw" aria-pressed="false"></button>
+    <button class="chip" type="button" data-f="ex" aria-pressed="false"></button>
+<button class="chip" type="button" data-f="tw" aria-pressed="false"></button>
     <button class="chip" type="button" id="exp" aria-pressed="false"></button>
   </div>
 </div></div>
@@ -272,7 +278,7 @@ html.night[lang^="zh"] footer p{font-weight:500}
 <script>
 {
 const T={zh:{title:"地球文明知識庫",cat:"目錄",home:"首頁",lede:"人類文明各領域最具權威的公開知識來源，從物質、地球、生命，到社會、技術與思想。每筆都評了權威度，並標明 AI 能不能直接取用。",
- q:"搜尋，例如「CPI」「CVE」「匯率」「專利」",cur:"權威目錄",all:"社群大清單",S:"S 法定一手",A:"A 官方彙整",core:"核心",ver:"已驗證",easy:"AI 可取用",easyAll:"只看免金鑰",tw:"臺灣",exp:"全部展開",col:"全部收合",
+ q:"搜尋，例如「CPI」「CVE」「匯率」「專利」",cur:"權威目錄",all:"社群大清單",S:"S 法定一手",A:"A 官方彙整",core:"核心",ver:"已驗證",easy:"AI 可取用",ex:"有範例",link:"本筆連結",ranked:(n,q)=>`「${q}」找到 ${n} 筆，依相關度排序。`,moreR:n=>`再顯示 ${n} 筆`,easyAll:"只看免金鑰",tw:"臺灣",exp:"全部展開",col:"全部收合",
  t1:"知識來源",t2:"個領域",t3:"S 級一手",t4:"已驗證",loading:"載入目錄中…",loadErr:"目錄載入失敗，重新整理再試一次。",none:"沒有符合的來源。放寬篩選，或到「社群大清單」找。",
  items:"筆",direct:"可取用",cats:"個領域",vOn:"驗證 ",vNo:"待驗證",open:"開啟網站",basis:"依據：",kw:"可查：",ret:"回傳：",alt:"GitHub 替代路：",altO:"（官方）",altC:"（社群鏡像）",copy:"複製",copied:"已複製",manual:"請手動選取",
  R:{o:"直接取用",g:"GitHub",k:"需金鑰",b:"需瀏覽器","?":"未測試"},I:{"核心":"核心","常用":"常用","偏門":"專門"},
@@ -281,7 +287,7 @@ const T={zh:{title:"地球文明知識庫",cat:"目錄",home:"首頁",lede:"人�
  howB:`<h4>權威度：看誰發布、憑什麼</h4><div class="scroll"><table><tr><td><b>S</b> 法定一手</td><td>依法負責產生或公告這類資料的機關本身，或標準的制定者本身。例：主計總處、中央銀行、證交所、IETF、NIST NVD。</td></tr><tr><td><b>A</b> 官方彙整</td><td>國際組織、政府共同平臺、國家級研究機構、學界公認基礎設施。例：World Bank、WHO、data.gov.tw、Crossref。</td></tr><tr><td><b>B</b> 專業機構</td><td>業界協會、主要研究機構、方法公開的非營利資料計畫。例：Our World in Data、Epoch AI。</td></tr><tr><td><b>C</b> 社群與聚合</td><td>社群整理、商業聚合、第三方鏡像。好用，但數字要追溯到一手來源才算數。</td></tr></table></div><h4>重要度與驗證</h4><p>每個領域挑出「核心」來源並實測。其餘標為「常用」或「專門」；未附驗證日期者尚未實測，使用前請依下列流程補驗證。</p><h4>補驗證流程</h4><ol><li>發布者：網域屬於機關本身，或從機關官網連得到。不是的話最高給 C。</li><li>角色：是不是這類資料的法定或公認發布者。是就 S，彙整他人資料就 A 或 B。</li><li>一手或轉載：有沒有標示來源與授權。</li><li>維護：最後更新日期。即時型資料超過一年沒更新，降一級。</li><li>抽查：取出一筆資料，與另一個獨立來源比對其中一項數值。</li><li>實測：測試端點，記錄能否直接取用，並將日期寫回目錄。</li></ol>`,
  foot:`<p>取用方式以雲端 AI 環境的實測為準：「直接取用」表示以一般 HTTP 請求即可取得；「GitHub」表示可整批下載；「需瀏覽器」表示網站阻擋海外或自動化連線；「需金鑰」表示須先免費註冊。許多臺灣政府網站僅限境內連線。</p><p>社群大清單來自 public-apis 與 awesome-public-datasets，共 3,607 筆，未評級、未實測。資料與原始碼：<a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>。</p><p>目錄資料採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，網站程式採 MIT。授權只涵蓋目錄本身；各來源的資料仍適用它們自己的條款。</p>`},
 en:{title:"Civilization Knowledge Base",cat:"The Catalog",home:"Home",lede:"The most authoritative public knowledge sources across human civilization, from matter, Earth and life to society, technology and thought. Every source is rated for authority and marked for whether an AI can fetch it directly.",
- q:"Search, e.g. CPI, CVE, exchange rate, patent",cur:"Rated catalog",all:"Community list",S:"S First-party",A:"A Official",core:"Core",ver:"Verified",easy:"AI-fetchable",easyAll:"No key only",tw:"Taiwan",exp:"Expand all",col:"Collapse all",
+ q:"Search, e.g. CPI, CVE, exchange rate, patent",cur:"Rated catalog",all:"Community list",S:"S First-party",A:"A Official",core:"Core",ver:"Verified",easy:"AI-fetchable",easyAll:"No key only",tw:"Taiwan",ex:"With example",link:"Link to this entry",ranked:(n,q)=>`${n} results for “${q}”, ranked by relevance.`,moreR:n=>`Show ${n} more`,exp:"Expand all",col:"Collapse all",
  t1:"sources",t2:"fields",t3:"tier S",t4:"verified",loading:"Loading catalog…",loadErr:"Could not load the catalog. Reload to try again.",none:"No matching sources. Loosen the filters or try the community list.",
  items:"",direct:"direct",cats:"fields",vOn:"Verified ",vNo:"Not yet verified",open:"Open site",basis:"Basis: ",kw:"Look up: ",ret:"Returns: ",alt:"GitHub route: ",altO:" (official)",altC:" (community mirror)",copy:"Copy",copied:"Copied",manual:"Select manually",
  R:{o:"Direct",g:"GitHub",k:"Key",b:"Browser","?":"Untested"},I:{"核心":"Core","常用":"Common","偏門":"Niche"},
@@ -291,32 +297,40 @@ en:{title:"Civilization Knowledge Base",cat:"The Catalog",home:"Home",lede:"The 
  foot:`<p>Reach is measured from a cloud AI environment: “Direct” can be fetched over HTTP; “GitHub” can be downloaded in bulk; “Browser” means the site blocks overseas or automated access; “Key” needs a free registration. Many Taiwanese government sites are reachable only from Taiwan.</p><p>The community list comes from public-apis and awesome-public-datasets (3,607 entries, unrated and untested). Data and source: <a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>.</p><p>The catalog is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the site code is MIT. The license covers the catalog itself; each source’s data remains under its own terms.</p>`}};
 const {SE,G}=window.CKB;
 const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];const hb=+(/^#b(\d+)$/.exec(location.hash)||[])[1]||0;
-const RC={o:"ok",g:"ok",k:"key",b:"","?":"un"};
+const RC={o:"ok",g:"ok",k:"key",b:"","?":"un"};const sid=x=>{let n=5381;const s=x.url+"|"+x.name;for(let i=0;i<s.length;i++)n=((n<<5)+n+s.charCodeAt(i))>>>0;return"s"+n.toString(36)};let pin=(/^#(s[0-9a-z]+)$/.exec(location.hash)||[])[1]||"";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="zh";try{const s=localStorage.getItem("ckb-lang");lang=s==="en"||s==="zh"?s:(/^zh/i.test(navigator.language||"")?"zh":"en")}catch(e){lang=/^zh/i.test(navigator.language||"")?"zh":"en"}
 let cat=null,catErr=false,bulk=null,bulkErr=false,view="cur",q="",shown=60,allOpen=false;
-const F={S:false,A:false,core:false,ver:false,easy:false,tw:false};
+const F={S:false,A:false,core:false,ver:false,easy:false,ex:false,tw:false};
 const t=()=>T[lang];
 const f=(x,k)=>lang==="en"&&x[k+"_en"]?x[k+"_en"]:x[k];
 const sn=s=>lang==="en"?(SE[s]||s):s;
 const sep=()=>lang==="en"?" · ":"・";
 const rx=()=>q?new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"):null;
 const hl=(s,r)=>{const e=esc(s||"");return r?e.replace(r,m=>`<mark>${m}</mark>`):e};
-const hit=s=>!q||q.toLowerCase().split(/\s+/).every(w=>s.toLowerCase().includes(w));
+const nz=s=>(s||"").toLowerCase().replace(/台/g,"臺");const hit=s=>!q||nz(q).split(/\s+/).every(w=>nz(s).includes(w));
 const safe=u=>/^https?:\/\//.test(u)?u:"#";
-const pass=x=>{const ts=[];if(F.S)ts.push("S");if(F.A)ts.push("A");return(!ts.length||ts.includes(x.tier))&&(!F.core||x.importance==="核心")&&(!F.ver||x.verified)&&(!F.easy||x.reach==="o"||x.reach==="g")&&(!F.tw||x.scope==="TW")&&hit([x.name,x.name_en,x.publisher,x.publisher_en,x.sector,SE[x.sector],x.note,x.note_en,x.basis,x.url,x.endpoint,x.keys,x.keys_en,x.sub,x.alt].join(" "))};
+const pass=x=>{const ts=[];if(F.S)ts.push("S");if(F.A)ts.push("A");return(!ts.length||ts.includes(x.tier))&&(!F.core||x.importance==="核心")&&(!F.ver||x.verified)&&(!F.easy||x.reach==="o"||x.reach==="g")&&(!F.ex||x.sample)&&(!F.tw||x.scope==="TW")&&hit([x.name,x.name_en,x.publisher,x.publisher_en,x.sector,SE[x.sector],x.note,x.note_en,x.basis,x.url,x.endpoint,x.keys,x.keys_en,x.sub,x.alt,x.returns,x.returns_en].join(" "))};
 const tally=()=>{if(!cat){$("#tally").innerHTML="";return}const n=k=>cat.filter(k).length;$("#tally").innerHTML=[[cat.length,t().t1],[G.reduce((a,g)=>a+g[3].length,0),t().t2],[n(x=>x.tier==="S"),t().t3],[n(x=>x.verified),t().t4]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("")};
-const row=(x,r)=>{const L=t(),k=RC[x.reach]!==undefined?x.reach:"?",note=f(x,"note"),basis=f(x,"basis");return `<details class="it"><summary><span class="gr ${esc(x.tier)}">${esc(x.tier)}</span><span class="nm">${hl(f(x,"name"),r)}</span><span class="nt">${hl(note,r)}</span>${x.mcp?'<span class="tg key">MCP</span>':""}<span class="tg ${RC[k]}">${L.R[k]}</span></summary><div class="dt"><p>${hl(f(x,"publisher"),r)}${sep()}${esc(x.scope)}${sep()}${L.I[x.importance]||esc(x.importance)}${sep()}${x.verified?L.vOn+esc(x.verified):L.vNo}${sep()}<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${L.open}</a></p>${note?`<p>${hl(note,r)}</p>`:""}${basis?`<p class="b">${L.basis}${hl(basis,r)}</p>`:""}${x.endpoint?`<div class="ep"><code>${hl(x.endpoint,r)}</code><button class="cp" type="button" data-t="${esc(x.endpoint)}">${L.copy}</button></div>`:""}${x.mcp?`<div class="ep"><code>MCP  ${esc(x.mcp)}</code><button class="cp" type="button" data-t="${esc(x.mcp)}">${L.copy}</button></div>${f(x,"mcp_info")?`<p class="b">${esc(f(x,"mcp_info"))}</p>`:""}`:""}${x.alt?`<p class="b">${L.alt}<a href="${safe(x.alt)}" target="_blank" rel="noopener">${esc(x.alt.replace("https://github.com/",""))}</a>${x.alt_kind==="official"?L.altO:L.altC}${f(x,"alt_info")?"　"+esc(f(x,"alt_info")):""}</p>`:""}${x.sample?`<p class="b">${L.ret}${esc(f(x,"returns"))}</p><div class="ep"><code>${esc(x.sample)}</code><button class="cp" type="button" data-t="${esc(x.sample)}">${L.copy}</button></div>`:""}${f(x,"keys")?`<p class="b kw">${L.kw}${esc(f(x,"keys"))}</p>`:""}</div></details>`};
+const row=(x,r)=>{const L=t(),k=RC[x.reach]!==undefined?x.reach:"?",note=f(x,"note"),basis=f(x,"basis");const id=sid(x);return `<details class="it" id="${id}"${pin===id?" open":""}><summary><span class="gr ${esc(x.tier)}">${esc(x.tier)}</span><span class="nm">${hl(f(x,"name"),r)}</span><span class="nt">${hl(note,r)}</span>${x.mcp?'<span class="tg key">MCP</span>':""}<span class="tg ${RC[k]}">${L.R[k]}</span></summary><div class="dt"><p>${hl(f(x,"publisher"),r)}${sep()}${esc(x.scope)}${sep()}${L.I[x.importance]||esc(x.importance)}${sep()}${x.verified?L.vOn+esc(x.verified):L.vNo}${sep()}<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${L.open}</a>${sep()}<a href="#${id}" class="pl">${L.link}</a></p>${note?`<p>${hl(note,r)}</p>`:""}${basis?`<p class="b">${L.basis}${hl(basis,r)}</p>`:""}${x.endpoint?`<div class="ep"><code>${hl(x.endpoint,r)}</code><button class="cp" type="button" data-t="${esc(x.endpoint)}">${L.copy}</button></div>`:""}${x.mcp?`<div class="ep"><code>MCP  ${esc(x.mcp)}</code><button class="cp" type="button" data-t="${esc(x.mcp)}">${L.copy}</button></div>${f(x,"mcp_info")?`<p class="b">${esc(f(x,"mcp_info"))}</p>`:""}`:""}${x.alt?`<p class="b">${L.alt}<a href="${safe(x.alt)}" target="_blank" rel="noopener">${esc(x.alt.replace("https://github.com/",""))}</a>${x.alt_kind==="official"?L.altO:L.altC}${f(x,"alt_info")?"　"+esc(f(x,"alt_info")):""}</p>`:""}${x.sample?`<p class="b">${L.ret}${esc(f(x,"returns"))}</p><div class="ep"><code>${esc(x.sample)}</code><button class="cp" type="button" data-t="${esc(x.sample)}">${L.copy}</button></div>`:""}${f(x,"keys")?`<p class="b kw">${L.kw}${esc(f(x,"keys"))}</p>`:""}</div></details>`};
 const renderCur=()=>{
   const L=t();
   if(!cat){$("#list").innerHTML=`<p class="empty">${catErr?L.loadErr:L.loading}</p>`;return}
   const r=rx(),m=new Map();
+  if(q){
+    const ws=nz(q).split(/\s+/).filter(Boolean),has=(s,w)=>nz(s).includes(w);
+    const sc=x=>{let v=0;for(const w of ws){if(has(x.name,w)||has(x.name_en,w))v+=100;if(has(x.keys,w)||has(x.keys_en,w))v+=40;if(has(x.sector,w)||has(SE[x.sector],w))v+=20;if(has(x.publisher,w)||has(x.publisher_en,w))v+=15;if(has(x.note,w)||has(x.note_en,w))v+=8}
+      return v+({S:8,A:5,B:2}[x.tier]||0)+(x.verified?6:0)+(x.reach==="o"||x.reach==="g"?4:0)+(x.importance==="核心"?5:0)+(x.sample?3:0)};
+    const xs=cat.filter(pass).map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]),page=xs.slice(0,shown);
+    $("#list").innerHTML=xs.length?`<p class="note">${L.ranked(xs.length,esc(q))}</p><div class="rows flat">${page.map(x=>row(x,r).replace('<span class="nm">',`<span class="sc">${esc(sn(x.sector))}</span><span class="nm">`)).join("")}</div>`+(xs.length>shown?`<button class="more" type="button" id="more">${L.moreR(Math.min(60,xs.length-shown))}</button>`:""):`<p class="empty">${L.none}</p>`;
+    return}
+  const ps=pin&&(cat.find(x=>sid(x)===pin)||{}).sector;
   for(const x of cat){if(!pass(x))continue;if(!m.has(x.sector))m.set(x.sector,[]);m.get(x.sector).push(x)}
   const open=allOpen||q||Object.values(F).some(Boolean),known=new Set(G.flatMap(g=>g[3])),rest=[...m.keys()].filter(k=>!known.has(k));
   const cnt=n=>lang==="en"?n:`${n} ${L.items}`;
-  const sec=(n,xs)=>`<details class="sec"${open?" open":""}><summary><b>${esc(sn(n))}</b><span>${cnt(xs.length)}${sep()}S ${xs.filter(x=>x.tier==="S").length}${sep()}${L.direct} ${xs.filter(x=>x.reach==="o"||x.reach==="g").length}</span></summary><div class="rows">${xs.map(x=>row(x,r)).join("")}</div></details>`;
-  const html=[...G,...(rest.length?[["",L.other,L.other,rest]]:[])].map(([e,zh,en,ss],gi)=>{const have=ss.filter(n=>m.has(n));if(!have.length)return"";const n=have.reduce((a,k)=>a+m.get(k).length,0);return `<details class="grp" id="b${gi+1}"${open||hb===gi+1?" open":""}><summary><div><b><i class="rn">${ROM[gi]||""}</i>${esc(lang==="en"?en:zh)}</b><small>${have.map(s=>esc(sn(s))).join(lang==="en"?", ":"、")}</small></div><span>${lang==="en"?`${have.length} ${L.cats}${sep()}${n}`:`${have.length} ${L.cats}${sep()}${n} ${L.items}`}</span></summary>${have.map(k=>sec(k,m.get(k))).join("")}</details>`}).join("");
+  const sec=(n,xs)=>`<details class="sec"${open||n===ps?" open":""}><summary><b>${esc(sn(n))}</b><span>${cnt(xs.length)}${sep()}S ${xs.filter(x=>x.tier==="S").length}${sep()}${L.direct} ${xs.filter(x=>x.reach==="o"||x.reach==="g").length}</span></summary><div class="rows">${xs.map(x=>row(x,r)).join("")}</div></details>`;
+  const html=[...G,...(rest.length?[["",L.other,L.other,rest]]:[])].map(([e,zh,en,ss],gi)=>{const have=ss.filter(n=>m.has(n));if(!have.length)return"";const n=have.reduce((a,k)=>a+m.get(k).length,0);return `<details class="grp" id="b${gi+1}"${open||hb===gi+1||(ps&&ss.includes(ps))?" open":""}><summary><div><b><i class="rn">${ROM[gi]||""}</i>${esc(lang==="en"?en:zh)}</b><small>${have.map(s=>esc(sn(s))).join(lang==="en"?", ":"、")}</small></div><span>${lang==="en"?`${have.length} ${L.cats}${sep()}${n}`:`${have.length} ${L.cats}${sep()}${n} ${L.items}`}</span></summary>${have.map(k=>sec(k,m.get(k))).join("")}</details>`}).join("");
   $("#list").innerHTML=html||`<p class="empty">${L.none}</p>`;
 };
 const renderAll=()=>{
@@ -351,8 +365,9 @@ $("#list").addEventListener("click",e=>{
 addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
 {const u=new URLSearchParams(location.search).get("q");if(u){q=u.trim();$("#q").value=q}}
 $("#theme").addEventListener("click",()=>{const t=document.documentElement.className==="night"?"day":"night";document.documentElement.className=t;try{localStorage.setItem("ckb-theme",t)}catch(e){}});
+addEventListener("hashchange",()=>{const p=(/^#(s[0-9a-z]+)$/.exec(location.hash)||[])[1];if(p){pin=p;if(!q){render()}const e=document.getElementById(p);if(e){e.open=true;e.scrollIntoView({block:"center"})}}});
 setView("cur");
-getJ("catalog.json",d=>{cat=d;tally();render();if(hb){const e=document.getElementById("b"+hb);if(e)e.scrollIntoView()}else if(location.hash==="#how"){$("#how").open=true;$("#how").scrollIntoView()}},()=>{catErr=true;render()});
+getJ("catalog.json",d=>{cat=d;tally();render();if(pin){const e=document.getElementById(pin);if(e)e.scrollIntoView({block:"center"})}else if(hb){const e=document.getElementById("b"+hb);if(e)e.scrollIntoView()}else if(location.hash==="#how"){$("#how").open=true;$("#how").scrollIntoView()}},()=>{catErr=true;render()});
 }
 </script>
 </body>
