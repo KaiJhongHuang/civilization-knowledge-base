@@ -1,0 +1,12 @@
+{
+  "name": "civilization-knowledge-base",
+  "version": "1.0.0",
+  "description": "Rated directory of authoritative public knowledge sources, with an MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:KaiJhongHuang/civilization-knowledge-base",
+  "bin": { "civilization-knowledge-base": "mcp/stdio.js" },
+  "files": ["mcp/", "catalog.json", "taxonomy.json"],
+  "engines": { "node": ">=18" },
+  "scripts": { "mcp": "node mcp/stdio.js", "test": "node mcp/test.js" }
+}

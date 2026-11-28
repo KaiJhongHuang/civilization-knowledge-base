@@ -9,6 +9,15 @@
 - 評級方法與補驗證流程：[`RUBRIC.md`](RUBRIC.md)
 - 實測路線與踩坑筆記：[`ROUTES.md`](ROUTES.md)
 - 社群大清單（未評級）：`bulk.json`，來自 public-apis 與 awesome-public-datasets
+- MCP 伺服器：[`mcp/`](mcp/)，讓 AI 助理直接查這份目錄，用法見 [mcp/README.md](mcp/README.md)
+
+## 給 AI 用：MCP 伺服器
+
+```
+npx -y github:KaiJhongHuang/civilization-knowledge-base
+```
+
+提供四個唯讀工具：`search_sources`（搜尋）、`get_source`（單筆完整資料）、`list_fields`（分類表）、`get_guide`（用法說明）。本機用 stdio，遠端可部署到 Cloudflare Workers。詳見 [mcp/README.md](mcp/README.md)。
 
 ## catalog.json 欄位
 
@@ -22,16 +31,34 @@
 | reach | o 直接取用、g GitHub、k 需金鑰、b 需瀏覽器、? 未測（從雲端 AI 環境看） |
 | verified | 實測日期，空白代表尚未驗證 |
 | note | 一句用途或踩坑 |
+| keys / keys_en | 可查項目關鍵詞，供搜尋用 |
+| sample、returns | 選填。實測過的範例網址，以及它回傳什麼 |
+| alt、alt_kind、alt_info | 選填。同一份資料在 GitHub 上的替代路 |
 | mcp、mcp_info | 選填。該來源官方提供的 MCP 伺服器端點與狀態；完整清單見 [MCP.md](MCP.md) |
-| *_en | 選填。name、publisher、basis、note 的英文 |
+| *_en | name、publisher、basis、note 等欄位的英文 |
+
+每筆的固定編號由 `url` 與 `name` 算出（如 `s1abcde`），目錄頁的固定連結 `catalog.html#編號` 與 MCP 的 `id` 用的是同一個。
 
 ## 更新方式
 
-驗證或新增一筆時，直接改 `catalog.json` 對應的那一行並 commit。新增來源的 `sector` 要用既有領域名稱。
+- 改一筆：直接改 `catalog.json` 對應的那一行，然後執行 `python3 stats.py`。
+- 新增多筆：寫成一行一筆的 JSON 檔，執行 `python3 tools/merge.py 新檔.jsonl`。它會略過重複、重新排序、更新首頁數字並做檢查。
+- 檢查：`python3 tools/validate.py`（欄位、分類、重複、排序）與 `node mcp/test.js`（MCP 與搜尋）。每次 push，GitHub Actions 會自動跑這兩項。
+- 新增來源的 `sector` 要用既有領域名稱，`sub` 要對得上 `taxonomy.json`。
+
+## 檔案結構
+
+| 路徑 | 內容 |
+|---|---|
+| `catalog.json`、`taxonomy.json` | 資料本體，其他檔案都由它們產生或讀取 |
+| `index.html`、`catalog.html`、`taxonomy.js`、`stats.json` | 靜態網站（GitHub Pages），不需建置 |
+| `mcp/` | MCP 伺服器：`core.js` 共用邏輯、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
+| `tools/`、`stats.py` | 合併、檢查、統計 |
+| `RUBRIC.md`、`ROUTES.md`、`MCP.md`、`BACKLOG.md` | 評級方法、實測筆記、各機構官方 MCP 清單、待辦 |
 
 ## 授權 License
 
-- 網站程式（`index.html`、`catalog.html`、`taxonomy.js`）：[MIT](LICENSE)
+- 程式（`index.html`、`catalog.html`、`taxonomy.js`、`mcp/`、`tools/`、`stats.py`）：[MIT](LICENSE)
 - 目錄資料與文件（`catalog.json`、`ROUTES.md`、`RUBRIC.md`、`README.md`）：[CC BY 4.0](LICENSE-DATA)。使用時請標示來源：Civilization Knowledge Base (github.com/KaiJhongHuang/civilization-knowledge-base), CC BY 4.0
 - `bulk.json` 取自 public-apis 與 awesome-public-datasets（皆為 MIT），見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
