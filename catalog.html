@@ -277,15 +277,15 @@ html.night[lang^="zh"] footer p{font-weight:500}
 <script src="taxonomy.js"></script>
 <script>
 {
-const T={zh:{title:"地球文明知識庫",cat:"目錄",home:"首頁",lede:"人類文明各領域最具權威的公開知識來源，從物質、地球、生命，到社會、技術與思想。每筆都評了權威度，並標明 AI 能不能直接取用。",
- q:"搜尋，例如「CPI」「CVE」「匯率」「專利」",cur:"權威目錄",all:"社群大清單",S:"S 法定一手",A:"A 官方彙整",core:"核心",ver:"已驗證",easy:"AI 可取用",ex:"有範例",link:"本筆連結",ranked:(n,q)=>`「${q}」找到 ${n} 筆，依相關度排序。`,moreR:n=>`再顯示 ${n} 筆`,easyAll:"只看免金鑰",tw:"臺灣",exp:"全部展開",col:"全部收合",
- t1:"知識來源",t2:"個領域",t3:"S 級一手",t4:"已驗證",loading:"載入目錄中…",loadErr:"目錄載入失敗，重新整理再試一次。",none:"沒有符合的來源。放寬篩選，或到「社群大清單」找。",
- items:"筆",direct:"可取用",cats:"個領域",vOn:"驗證 ",vNo:"待驗證",open:"開啟網站",basis:"依據：",kw:"可查：",ret:"回傳：",alt:"GitHub 替代路：",altO:"（官方）",altC:"（社群鏡像）",copy:"複製",copied:"已複製",manual:"請手動選取",
+const T={zh:{title:"地球文明知識庫",cat:"目錄",home:"首頁",lede:"人類文明各領域最具權威的公開知識來源，從物質、地球、生命，到社會、技術與思想。每筆皆評定權威等級，並註明 AI 能否直接取用。",
+ q:"搜尋來源，例如 CPI、CVE、匯率、專利",cur:"評級目錄",all:"社群清單",S:"S 法定一手",A:"A 官方彙整",core:"核心",ver:"已驗證",easy:"AI 可取用",ex:"有範例",link:"本筆連結",ranked:(n,q)=>`「${q}」找到 ${n} 筆，依相關度排序。`,moreR:n=>`再顯示 ${n} 筆`,easyAll:"只看免金鑰",tw:"臺灣",exp:"全部展開",col:"全部收合",
+ t1:"個來源",t2:"個領域",t3:"S 級",t4:"經實測驗證",loading:"載入目錄中…",loadErr:"目錄載入失敗，請重新整理頁面。",none:"沒有符合條件的來源。請放寬篩選，或改查「社群清單」。",
+ items:"筆",direct:"可取用",cats:"個領域",vOn:"驗證於 ",vNo:"待驗證",open:"開啟網站",basis:"依據：",kw:"可查：",ret:"回傳：",alt:"GitHub 替代路：",altO:"（官方）",altC:"（社群鏡像）",copy:"複製",copied:"已複製",manual:"請手動選取",
  R:{o:"直接取用",g:"GitHub",k:"需金鑰",b:"需瀏覽器","?":"未測試"},I:{"核心":"核心","常用":"常用","偏門":"專門"},
- bulkLoad:"載入 3,600 筆清單中…",bulkErr:"清單載入失敗，重新整理再試一次。",bulkNote:(n,q)=>`${n} 筆${q?`符合「${q}」`:""}。未經評級與實測，說明沿用英文原文；引用前請依本站的補驗證流程逐項查核。`,bulkNone:"沒有符合的項目。",more:n=>`再顯示 60 筆（還有 ${n} 筆）`,ds:"資料集",key:"金鑰 ",nokey:"免金鑰",other:"其他",
+ bulkLoad:"載入 3,600 筆清單中…",bulkErr:"清單載入失敗，請重新整理頁面。",bulkNote:(n,q)=>`${n} 筆${q?`符合「${q}」`:""}。未經評級與實測，說明沿用英文原文；引用前請依本站的補驗證流程逐項查核。`,bulkNone:"沒有符合的項目。",more:n=>`再顯示 60 筆（還有 ${n} 筆）`,ds:"資料集",key:"需 ",nokey:"免金鑰",other:"其他",
  howS:"評級方法與補驗證流程",
- howB:`<h4>權威度：看誰發布、憑什麼</h4><div class="scroll"><table><tr><td><b>S</b> 法定一手</td><td>依法負責產生或公告這類資料的機關本身，或標準的制定者本身。例：主計總處、中央銀行、證交所、IETF、NIST NVD。</td></tr><tr><td><b>A</b> 官方彙整</td><td>國際組織、政府共同平臺、國家級研究機構、學界公認基礎設施。例：World Bank、WHO、data.gov.tw、Crossref。</td></tr><tr><td><b>B</b> 專業機構</td><td>業界協會、主要研究機構、方法公開的非營利資料計畫。例：Our World in Data、Epoch AI。</td></tr><tr><td><b>C</b> 社群與聚合</td><td>社群整理、商業聚合、第三方鏡像。好用，但數字要追溯到一手來源才算數。</td></tr></table></div><h4>重要度與驗證</h4><p>每個領域挑出「核心」來源並實測。其餘標為「常用」或「專門」；未附驗證日期者尚未實測，使用前請依下列流程補驗證。</p><h4>補驗證流程</h4><ol><li>發布者：網域屬於機關本身，或從機關官網連得到。不是的話最高給 C。</li><li>角色：是不是這類資料的法定或公認發布者。是就 S，彙整他人資料就 A 或 B。</li><li>一手或轉載：有沒有標示來源與授權。</li><li>維護：最後更新日期。即時型資料超過一年沒更新，降一級。</li><li>抽查：取出一筆資料，與另一個獨立來源比對其中一項數值。</li><li>實測：測試端點，記錄能否直接取用，並將日期寫回目錄。</li></ol>`,
- foot:`<p>取用方式以雲端 AI 環境的實測為準：「直接取用」表示以一般 HTTP 請求即可取得；「GitHub」表示可整批下載；「需瀏覽器」表示網站阻擋海外或自動化連線；「需金鑰」表示須先免費註冊。許多臺灣政府網站僅限境內連線。</p><p>社群大清單來自 public-apis 與 awesome-public-datasets，共 3,607 筆，未評級、未實測。資料與原始碼：<a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>。</p><p>目錄資料採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，網站程式採 MIT。授權只涵蓋目錄本身；各來源的資料仍適用它們自己的條款。</p>`},
+ howB:`<h4>權威度：由誰發布、依據為何</h4><div class="scroll"><table><tr><td><b>S</b> 法定一手</td><td>依法負責產生或公告這類資料的機關本身，或標準的制定者本身。例：主計總處、中央銀行、證交所、IETF、NIST NVD。</td></tr><tr><td><b>A</b> 官方彙整</td><td>國際組織、政府共同平臺、國家級研究機構、學界公認基礎設施。例：World Bank、WHO、data.gov.tw、Crossref。</td></tr><tr><td><b>B</b> 專業機構</td><td>業界協會、主要研究機構、方法公開的非營利資料計畫。例：Our World in Data、Epoch AI。</td></tr><tr><td><b>C</b> 社群與聚合</td><td>社群整理、商業聚合、第三方鏡像。可供參考，但數字須追溯至一手來源方可引用。</td></tr></table></div><h4>重要度與驗證</h4><p>各領域選出「核心」來源，逐一實測。其餘標為「常用」或「專門」；未附驗證日期者尚未實測，使用前請依下列流程補驗證。</p><h4>補驗證流程</h4><ol><li>發布者：網域屬於機關本身，或可從機關官網連結到達；否則最高評為 C。</li><li>角色：是否為該類資料的法定或公認發布者。是則評為 S；若為彙整他人資料，評為 A 或 B。</li><li>一手或轉載：是否標明資料來源與授權。</li><li>維護：查核最後更新日期；即時型資料逾一年未更新者，降一級。</li><li>抽查：取出一筆資料，與另一個獨立來源比對其中一項數值。</li><li>實測：測試端點，記錄能否直接取用，並將日期寫回目錄。</li></ol>`,
+ foot:`<p>取用方式以雲端 AI 環境的實測為準：「直接取用」表示以一般 HTTP 請求即可取得；「GitHub」表示可整批下載；「需瀏覽器」表示網站阻擋海外或自動化連線；「需金鑰」表示須先免費註冊。許多臺灣政府網站僅限境內連線。</p><p>社群清單彙整自 public-apis 與 awesome-public-datasets，共 3,607 筆，未經評級與實測。資料與原始碼：<a href="https://github.com/KaiJhongHuang/civilization-knowledge-base">GitHub</a>。</p><p>目錄資料採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，網站程式碼採 MIT 授權。上述授權僅及於目錄本身，各來源的資料仍依其各自條款。</p>`},
 en:{title:"Civilization Knowledge Base",cat:"The Catalog",home:"Home",lede:"The most authoritative public knowledge sources across human civilization, from matter, Earth and life to society, technology and thought. Every source is rated for authority and marked for whether an AI can fetch it directly.",
  q:"Search, e.g. CPI, CVE, exchange rate, patent",cur:"Rated catalog",all:"Community list",S:"S First-party",A:"A Official",core:"Core",ver:"Verified",easy:"AI-fetchable",easyAll:"No key only",tw:"Taiwan",ex:"With example",link:"Link to this entry",ranked:(n,q)=>`${n} results for “${q}”, ranked by relevance.`,moreR:n=>`Show ${n} more`,exp:"Expand all",col:"Collapse all",
  t1:"sources",t2:"fields",t3:"tier S",t4:"verified",loading:"Loading catalog…",loadErr:"Could not load the catalog. Reload to try again.",none:"No matching sources. Loosen the filters or try the community list.",
@@ -306,7 +306,7 @@ const F={S:false,A:false,core:false,ver:false,easy:false,ex:false,tw:false};
 const t=()=>T[lang];
 const f=(x,k)=>lang==="en"&&x[k+"_en"]?x[k+"_en"]:x[k];
 const sn=s=>lang==="en"?(SE[s]||s):s;
-const sep=()=>lang==="en"?" · ":"・";
+const sep=()=>lang==="en"?" · ":" · ";
 const rx=()=>q?new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"):null;
 const hl=(s,r)=>{const e=esc(s||"");return r?e.replace(r,m=>`<mark>${m}</mark>`):e};
 const nz=s=>(s||"").toLowerCase().replace(/台/g,"臺");const hit=s=>!q||nz(q).split(/\s+/).every(w=>nz(s).includes(w));
