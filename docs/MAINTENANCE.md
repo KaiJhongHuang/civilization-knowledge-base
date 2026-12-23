@@ -34,3 +34,11 @@
 - xAI 新聞、ADP 就業報告、勞動部職類別薪資調查：抓取額度用完，未驗證。
 - 美國 USGS MRDS 網址指向 1996 年光碟紀錄，應改為 mrdata.usgs.gov/mrds。
 - 中選會開放資料只看到 2024-02 以前的資料夾，需確認 2025 年後的選舉資料位置。
+
+## 2026-12-23 前緣來源補充（第一批）
+
+依「軟體工程師何時被取代、接下來能賺錢的工作、AI 帶來全球富裕是否可能」三題，分八路平行搜尋：AI 實驗室官方發布、AI 評測結果資料、AI 對職業影響研究、各國官方勞動統計、職缺與薪資、AI 採用調查、機器人與能源成本、預測平臺與前緣人物發言。共找到約 160 筆候選，本批只收今天實際打開確認過的 30 筆，其餘待網頁抓取額度恢復後驗證再收。
+
+**新增 30 筆**
+- AI（18）：Anthropic 負責任擴展政策與風險報告、Claude 模型棄用時程、Anthropic 威脅情報報告、Google GTIG AI 威脅追蹤、Microsoft 負責任 AI 透明度報告、OpenAI Model Spec、Inspect Evals、Mollick O*NET 電腦任務實測、Aider 排行榜、LiveBench、τ²-bench、SWE-bench 投稿紀錄、SWE-Bench Pro、MLE-bench、ForecastBench、MLPerf 推論結果彙總、SemiAnalysis InferenceX、GitHub Innovation Graph。
+- 勞動與產業（12）：ILO 生成式 AI 職業暴露指數 2025、AIOE 職業暴露指數、GPTs are GPTs 暴露分數、Microsoft Research AI 職業適用性分數、Ramp AI 指數、加拿大統計局企業 AI 使用、Eurostat ICT 專業人員、紐約聯準會大學畢業生勞動市場、Revelio 公開勞動統計、Hacker News「Who is hiring」、英國統計局 Textkernel 線上職缺、美國 WARN 裁員通報彙整。
