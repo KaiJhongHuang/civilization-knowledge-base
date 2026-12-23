@@ -54,7 +54,7 @@ npx -y github:KaiJhongHuang/civilization-knowledge-base
 | `index.html`、`catalog.html`、`taxonomy.js`、`stats.json` | 靜態網站（GitHub Pages），不需建置 |
 | `mcp/` | MCP 伺服器：`core.js` 共用邏輯、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
 | `tools/` | `merge.py` 合併、`validate.py` 檢查、`stats.py` 統計 |
-| `docs/` | `RUBRIC.md` 評級方法、`ROUTES.md` 實測筆記、`OFFICIAL-MCP-SERVERS.md` 各機構官方 MCP 清單、`BACKLOG.md` 待辦、`THIRD-PARTY-NOTICES.md` 第三方聲明 |
+| `docs/` | `RUBRIC.md` 評級方法、`ROUTES.md` 實測筆記、`OFFICIAL-MCP-SERVERS.md` 各機構官方 MCP 清單、`BACKLOG.md` 待辦、`MAINTENANCE.md` 維護紀錄、`THIRD-PARTY-NOTICES.md` 第三方聲明 |
 
 ## 授權 License
 

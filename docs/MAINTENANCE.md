@@ -1,0 +1,36 @@
+# 維護紀錄
+
+每輪維護記下日期、測了什麼、改了什麼、新增什麼、還有哪些待查。逐筆結果不放在這裡；條目本身的 `verified` 日期與說明欄已經更新。
+
+## 2026-12-23（第一輪例行維護）
+
+**測試範圍**：527 筆。
+- 有範例網址（sample）的 211 筆，加上網址在 GitHub 上的已驗證來源，共 218 筆：GitHub 上 164 筆用 curl 抓 raw 檔並查 repo 最後一次提交日期；其他 54 筆用網頁抓取實測範例網址。
+- 已驗證、重要度為核心、網址不在 GitHub 的 283 筆：逐筆打一次端點或首頁。
+- 人工智慧與機器學習（VIII.5）中 reach 為「?」的 26 筆。
+
+**結果**（網頁類 337 筆）：可用 231、有改版 24、搬家 2、改需金鑰 3、改收費 1、停更 2、我們的抓取工具讀不到 74。GitHub 類 164 筆中 162 筆可用，2 筆檔案路徑失效（已修正）。沒有發現已經關站、又找不到替代的來源。
+
+**改了什麼**
+- 搬家：Chronicling America 併入 loc.gov 典藏頁；TPTP 搬到 tptp.tptp.org；Europeana API 說明頁搬到 api.europeana.eu；IAEA PRIS 轉到 PRIS Analytics；領事事務局簽證資訊改指向免簽／落地簽一覽頁；OWID 貧窮資料集的 GitHub repo 已移除，改用 OWID 圖表 CSV；PHOIBLE 主檔改為 zip。
+- 改需金鑰或收費：OpenFEC、美國國家檔案館 Catalog API、FoodData Central（只有 API）改為 k；LBMA 金價歷史表改為登入加授權；JARVIS 網頁資料庫改需註冊；OpenAlex 回應出現計費欄位。
+- 停更：IOC 世界鳥類名錄（15.2 為最後一版，編者改推 AviList）；Darwin Correspondence Project 已解散。
+- 可取用程度：14 筆從 b（需瀏覽器）改為 o（雲端可直接讀，例如 Chronicling America、戶政司、勞動部、統計資訊網、台電即時發電、央行統計 API、經濟部統計處、POWO、UNESCO 世界遺產）；3 筆改為 b（IAEA PRIS、Meta 透明度中心、博碩士論文系統）；食藥署資料平臺改回「?」待重測。
+- 說明欄更新：ECMWF 開放資料只保留最近 12 次預報並新增 0.1° 檔；FRED CSV 第一欄改名 observation_date；CelesTrak 新物件已無 TLE 格式；AWS 健康狀態改走 Personal Health Dashboard；Project Gutenberg XML OPDS 2027 年停用；dMGH 改為新平臺測試版；勞動基金統計彙編改版。
+- 評級：UK AI Security Institute 由 A 改 S（政府機關發布自家評估）。
+- VIII.5 未測的 26 筆中 22 筆已驗證並補上範例（ARC Prize、SWE-bench 改從 GitHub 撈排行榜 JSON、Epoch AI 基準資料、AI Incident Database RSS、MCP 規格、OpenML、Stanford AI Index 等）。
+
+**新增 27 筆**
+- AI 前緣（16）：METR 任務時間跨度、METR 研究、METR 分析資料（GitHub）、OpenAI 研究索引、OpenAI 安全與對齊、OpenAI 部署安全中心、Google DeepMind RSS、Meta AI 部落格、xAI 新聞（未驗證）、Hugging Face Daily Papers、arXiv 分類 RSS、GitHub Changelog、NIST 後量子密碼標準、Microsoft 量子安全計畫公告、NIST CAISI、歐盟 AI 辦公室。
+- AI 與勞動市場（11）：BLS 就業預測、職業展望手冊、OEWS、JOLTS、CES；Indeed Hiring Lab 職缺指數與 AI 職缺占比；Challenger 裁員報告；Anthropic Economic Index 資料集；Stanford 數位經濟實驗室 Canaries 儀表板；ADP 全國就業報告（未驗證）。
+- 更新：O*NET 改為可直接取用（31.1 版單表 JSON）；BLS Public Data API 補上 FRED 替代路線。
+
+**待查**
+- 讀不到的 74 筆多為臺灣政府站（純 JavaScript 或擋海外）、NCBI 改出 reCAPTCHA、robots.txt 擋自動抓取（PyPI、arXiv export、HKO、CelesTrak、BLS API）。這些沒有證據已經失效，reach 維持原值，下輪換瀏覽器路線再測。
+- 這次抓取到的是舊快取、無法確認新鮮度：中央社 RSS、e-Gov 法令、CBDB、Claude 模型頁、歐盟制裁 XML、ECHA SVHC。
+- UN Comtrade 免金鑰預覽 API 兩次失敗，需確認是否改為必須金鑰。
+- 「DeepSeek API 文件」兩筆網址相同，待合併。
+- NIST AI RMF 與 CAISI 頁面用詞疑似改版，需人工到官網確認名稱後再更新說明。
+- xAI 新聞、ADP 就業報告、勞動部職類別薪資調查：抓取額度用完，未驗證。
+- 美國 USGS MRDS 網址指向 1996 年光碟紀錄，應改為 mrdata.usgs.gov/mrds。
+- 中選會開放資料只看到 2024-02 以前的資料夾，需確認 2025 年後的選舉資料位置。
