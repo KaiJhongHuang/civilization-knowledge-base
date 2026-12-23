@@ -42,3 +42,10 @@
 **新增 30 筆**
 - AI（18）：Anthropic 負責任擴展政策與風險報告、Claude 模型棄用時程、Anthropic 威脅情報報告、Google GTIG AI 威脅追蹤、Microsoft 負責任 AI 透明度報告、OpenAI Model Spec、Inspect Evals、Mollick O*NET 電腦任務實測、Aider 排行榜、LiveBench、τ²-bench、SWE-bench 投稿紀錄、SWE-Bench Pro、MLE-bench、ForecastBench、MLPerf 推論結果彙總、SemiAnalysis InferenceX、GitHub Innovation Graph。
 - 勞動與產業（12）：ILO 生成式 AI 職業暴露指數 2025、AIOE 職業暴露指數、GPTs are GPTs 暴露分數、Microsoft Research AI 職業適用性分數、Ramp AI 指數、加拿大統計局企業 AI 使用、Eurostat ICT 專業人員、紐約聯準會大學畢業生勞動市場、Revelio 公開勞動統計、Hacker News「Who is hiring」、英國統計局 Textkernel 線上職缺、美國 WARN 裁員通報彙整。
+
+## 2026-12-23 前緣來源補充（第二批）
+
+第一批剩下的 121 筆候選逐筆打開驗證：可用 102、搬家 6、我們的抓取工具讀不到 11、不收 2（OpenAI 威脅情報與 FRI XPT 回顧都是單篇文章，不是可重複取用的來源）。去掉重複後新增 116 筆（2269→2385），其中 107 筆今天實測過，11 筆是確認為官方頁但需瀏覽器（reach b，未填驗證日）。
+
+- 涵蓋：各國官方勞動與 AI 使用統計（美國 BLS AI 暴露分類、CPS、BTOS、HTOPS；Eurostat、ONS、加拿大；日本厚生勞動省、總務省、job tag、IPA；韓國 고용24 與網路使用調查；臺灣勞動部職類別薪資、無薪假、國發會人才供需）、AI 採用調查（FRED 生成式 AI 採用、Gallup、Pew、McKinsey、BCG、Microsoft、OpenAI Signals）、AI 評測排行榜（Terminal-Bench、OSWorld、HELM、HAL、SEAL、LMArena 資料集、HLE、MathArena、BFCL 等）、實驗室一手發布（OpenAI／DeepMind 安全框架、API 棄用與價格、DeepMind 模型卡、Frontier Model Forum、UK AISI 趨勢報告、OECD 廣島報告框架）、預測平臺與前緣人物（Metaculus、Polymarket、Kalshi、LEAP、ESPAI、AI 2027、Altman、Amodei、Import AI、GTC）、能源與算力成本（IEA 能源與 AI、LBNL、NREL ATB、Lazard、BNEF、IRENA、Epoch 資料中心與硬體、Azure 價格 API、CME 算力期貨）、機器人（JARA、A3、中國國家統計局）。
+- 值得注意：BLS 的 AI 暴露分類頁標題已改為「SI（Super Intelligence）exposure categories」；Vending-Bench 2 已於 2026-12 退役；Epoch GPU 叢集資料集已停止維護；Metaculus 條款禁止拿資料評估 AI 模型；CSIS 太空發射成本頁停在 2022。
