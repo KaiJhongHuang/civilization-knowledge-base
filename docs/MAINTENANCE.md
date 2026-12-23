@@ -14,6 +14,8 @@
 - 網址、端點或範例更新 47 筆，例如 USGS Water Services 改指向新的 Water Data API（舊服務 2027-02-22 關閉）、LMArena 改名 Arena、xAI 文件改到 docs.grok.com、義大利銀行改新版 BDS、OECD TiVA、data.gov.uk 的 CKAN 主機、能源署能源統計專區、MOPS 新版、Open Khipu v2.1.0。
 - 說明欄補 179 筆變化，例如 Fed Data Download Program 2027-07-01 下架、Wikimedia 舊 XML 傾印 2027-01 停止、UCDP API 改需權杖、Liquipedia API 改付費、Uber Movement 已停止服務、AI Ethics Guidelines Global Inventory 停止維護、CAPEC 停在 3.9 版。
 
+**補測（2026-12-24 凌晨）**：第 1 份中原本只有搜尋或舊快取證據的條目，改用雲端瀏覽器逐筆重開。再新增驗證日期 235 筆、可取用程度改 164 筆、網址更新 12 筆、說明補 34 筆（例如 Getty AAT SPARQL 免金鑰可用、德國聯邦檔案館 invenio 改需登入、NIST AI RMF 頁面改名）。目前 1,641 筆有驗證日期。
+
 **待查**
 - 仍讀不到的 359 筆（多為臺灣政府站限海外、robots.txt、人機驗證、純 JavaScript），reach 維持原值。
 - 約 100 筆只有搜尋或舊快取證據、或新網址只是機構首頁，未改網址，列入下輪人工確認（例如 NOAA ONI v6、IPCC DDC、AFLOW、FAO FishStat、publiccode.yml、X API 計費、環境部 data.moenv API 金鑰判定）。
