@@ -4,6 +4,8 @@
 
 export const SERVER_INFO = { name: "civilization-knowledge-base", version: "1.0.0" };
 export const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+import { COUNTRY } from "./countries.js";
+
 export const SITE = "https://kaijhonghuang.github.io/civilization-knowledge-base/";
 
 const TIER_W = { S: 12, A: 8, B: 4, C: 0, D: -6 };
@@ -23,16 +25,12 @@ const TIER = {
 };
 
 // Country words in a query act as a scope preference (most entries do not repeat the country in their text).
-const COUNTRY = {
-  TW: ["臺灣", "taiwan", "中華民國", "我國", "國內"], US: ["美國", "usa", "united states", "america"], JP: ["日本", "japan"], KR: ["韓國", "南韓", "korea"],
-  CN: ["中國", "china", "大陸"], HK: ["香港", "hong kong"], GB: ["英國", "uk", "britain", "united kingdom"], DE: ["德國", "germany"], FR: ["法國", "france"],
-  EU: ["歐盟", "歐洲", "eu", "europe"], IN: ["印度", "india"], SG: ["新加坡", "singapore"], AU: ["澳洲", "australia"], CA: ["加拿大", "canada"],
-  IT: ["義大利", "italy"], ES: ["西班牙", "spain"], NL: ["荷蘭", "netherlands"], BR: ["巴西", "brazil"], MX: ["墨西哥", "mexico"], RU: ["俄羅斯", "russia"],
-  ID: ["印尼", "indonesia"], TH: ["泰國", "thailand"], VN: ["越南", "vietnam"], MY: ["馬來西亞", "malaysia"], PH: ["菲律賓", "philippines"], NZ: ["紐西蘭", "new zealand"],
-  CH: ["瑞士", "switzerland"], TR: ["土耳其", "turkey"], IL: ["以色列", "israel"], ZA: ["南非", "south africa"], SA: ["沙烏地", "saudi"],
-};
+// The table lives in countries.js; longer names are tried first ("papua new guinea" before "guinea").
 const SCOPE_OF = {};
 for (const [cc, ws] of Object.entries(COUNTRY)) for (const w of ws) SCOPE_OF[w] = cc;
+const SCOPE_WORDS = Object.keys(SCOPE_OF).sort((p, q) => q.length - p.length);
+// "latin america", "south america" ... are regions, not the United States.
+const REGION_AMERICA = /(latin|south|north|central)\s+america/;
 
 const nz = (s) => (s || "").toLowerCase().replace(/台/g, "臺");
 const isCJK = (s) => /[㐀-鿿]/.test(s);
@@ -79,9 +77,11 @@ function terms(q) {
   let s = " " + nz(q) + " ";
   const scopes = new Set();
   const words = [];
-  for (const [w, cc] of Object.entries(SCOPE_OF)) {
+  for (const w of SCOPE_WORDS) {
+    const cc = SCOPE_OF[w];
+    if (w === "america" && REGION_AMERICA.test(s)) continue;
     const cjk = isCJK(w);
-    const re = cjk ? null : new RegExp("[^a-z]" + w.replace(/ /g, "\\s+") + "[^a-z]");
+    const re = cjk ? null : new RegExp("[^a-z]" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + "[^a-z]");
     if (cjk ? s.includes(w) : re.test(s)) {
       scopes.add(cc);
       words.push(w);
@@ -115,6 +115,8 @@ function hit(field, w) {
 }
 
 export function search(ix, a = {}) {
+  // Result language: as asked, else English unless the query contains Chinese (no query: Chinese, the catalog's first language).
+  const lang = a.lang || (a.query && !isCJK(a.query) ? "en" : "zh");
   const { ws, scopes, words } = a.query ? terms(a.query) : { ws: [], scopes: new Set(), words: [] };
   // Rare terms count more than common ones.
   const N = ix.rows.length;
@@ -162,7 +164,8 @@ export function search(ix, a = {}) {
   return {
     total: out.length,
     terms: ws.length + (scopes.size ? 1 : 0),
-    results: out.slice(0, limit).map((o) => brief(ix, o.r, a.lang, ws.length ? o.matched : undefined)),
+    lang,
+    results: out.slice(0, limit).map((o) => brief(ix, o.r, lang, ws.length ? o.matched : undefined)),
   };
 }
 
@@ -257,7 +260,7 @@ export const TOOLS = [
         reach: { type: "array", items: { type: "string", enum: ["o", "g", "k", "b", "?"] }, description: "o open, g GitHub, k needs key, b needs browser, ? untested." },
         verified_only: { type: "boolean", description: "Only entries that have been test-fetched." },
         has_example: { type: "boolean", description: "Only entries with a tested example URL." },
-        lang: { type: "string", enum: ["zh", "en"], description: "Language of names and notes in the result. Default zh." },
+        lang: { type: "string", enum: ["zh", "en"], description: "Language of names and notes in the result. Default: en, or zh when the query contains Chinese." },
         limit: { type: "integer", minimum: 1, maximum: 50, description: "Default 10." },
       },
     },

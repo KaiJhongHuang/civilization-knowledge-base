@@ -1,0 +1,45 @@
+name: Add a source · 新增來源
+description: Propose an authoritative public source for the catalog
+title: "Add: "
+labels: ["new source"]
+body:
+  - type: input
+    id: name
+    attributes: { label: "Name · 名稱", description: "Official name of the source or dataset" }
+    validations: { required: true }
+  - type: input
+    id: publisher
+    attributes: { label: "Publisher · 發布者", description: "Official full name of the institution" }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: "URL", description: "Opened today, on the institution's own site" }
+    validations: { required: true }
+  - type: input
+    id: scope
+    attributes: { label: "Scope · 涵蓋範圍", description: "ISO 3166-1 alpha-2 code (TW, US, GB ...), EU, Global, or a region" }
+    validations: { required: true }
+  - type: dropdown
+    id: tier
+    attributes:
+      label: "Authority · 權威度"
+      options:
+        - "S: legally responsible body, or the standard's author"
+        - "A: official or recognised compilation"
+        - "B: professional body with a public method"
+        - "C: community or commercial aggregator"
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why is it authoritative? · 權威依據", description: "One sentence" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What does it provide, and how did you reach it? · 提供什麼、怎麼取得", description: "Which data, formats, languages. Any API endpoint you saw working. Whether it needed a key or a browser." }
+    validations: { required: true }
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checks
+      options:
+        - { label: "I opened this URL today and it is the institution's own site", required: true }

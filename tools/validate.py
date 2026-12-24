@@ -22,7 +22,21 @@ def source_id(x):  # same as catalog.html and mcp/core.js
     return n
 
 
+def country_names():
+    """English country names from mcp/countries.js -> ISO code, to catch a scope written as a name."""
+    out = {}
+    for code, body in re.findall(r'^\s+([A-Z]{2}): \[(.*?)\],', open("mcp/countries.js").read(), re.M):
+        if code == "EU":  # "Europe" is a legitimate regional scope (e.g. Council of Europe bodies)
+            continue
+        for w in re.findall(r'"([^"]+)"', body):
+            if re.fullmatch(r"[a-z .'-]+", w) and len(w) > 3:
+                out[w] = code
+    out.update({"usa": "US", "uk": "GB"})
+    return out
+
+
 def main():
+    COUNTRY_NAME = country_names()
     T = json.load(open("taxonomy.json"))
     zh = {s["id"]: s["zh"] for b in T for s in b["subs"]}
     order = list(zh)
@@ -42,6 +56,8 @@ def main():
             errs.append(f"{who}: tier {x['tier']}")
         if x["reach"] not in ("o", "g", "k", "b", "?"):
             errs.append(f"{who}: reach {x['reach']}")
+        if x["scope"].strip().lower() in COUNTRY_NAME:
+            errs.append(f'{who}: scope "{x["scope"]}" should be the ISO code {COUNTRY_NAME[x["scope"].strip().lower()]}')
         if x["importance"] not in IMPORTANCE:
             errs.append(f"{who}: importance {x['importance']}")
         if not x["url"].startswith("http"):

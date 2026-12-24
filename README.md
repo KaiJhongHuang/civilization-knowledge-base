@@ -1,5 +1,7 @@
 # 地球文明知識庫 Civilization Knowledge Base
 
+繁體中文 · [English](docs/README.en.md) · [參與貢獻 Contributing](docs/CONTRIBUTING.md)
+
 人類文明各領域最具權威的公開知識來源目錄。每筆都評了權威度，並標明 AI 能不能直接取用。
 
 - 網站：https://kaijhonghuang.github.io/civilization-knowledge-base/ （`index.html` 首頁、`catalog.html` 目錄；兩者共用 `taxonomy.js` 的 12 大類與 111 個領域的對應）
@@ -16,6 +18,8 @@
 ```
 npx -y github:KaiJhongHuang/civilization-knowledge-base
 ```
+
+搜尋結果的語言跟著查詢走：查詢含中文回中文，否則回英文；要指定可傳 `lang`（MCP）或 `--en`、`--zh`（命令列）。
 
 有 shell 的 AI session 不必接 MCP：`git clone --depth 1` 後執行 `node mcp/cli.js "關鍵詞"`，就能用同一套排序搜尋，輸出會寫明在雲端怎麼拿到資料（見 [mcp/README.md](mcp/README.md)）。
 
@@ -54,9 +58,9 @@ npx -y github:KaiJhongHuang/civilization-knowledge-base
 |---|---|
 | `catalog.json`、`taxonomy.json` | 資料本體，其他檔案都由它們產生或讀取 |
 | `index.html`、`catalog.html`、`taxonomy.js`、`stats.json` | 靜態網站（GitHub Pages），不需建置 |
-| `mcp/` | MCP 伺服器與命令列：`core.js` 共用邏輯、`cli.js` 命令列搜尋、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
+| `mcp/` | MCP 伺服器與命令列：`core.js` 共用邏輯、`countries.js` 國名表、`cli.js` 命令列搜尋、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
 | `tools/` | `merge.py` 合併、`validate.py` 檢查、`stats.py` 統計 |
-| `docs/` | `RUBRIC.md` 評級方法、`ROUTES.md` 實測筆記、`OFFICIAL-MCP-SERVERS.md` 各機構官方 MCP 清單、`BACKLOG.md` 待辦、`MAINTENANCE.md` 維護紀錄、`THIRD-PARTY-NOTICES.md` 第三方聲明 |
+| `docs/` | `RUBRIC.md` 評級方法、`ROUTES.md` 實測筆記、`OFFICIAL-MCP-SERVERS.md` 各機構官方 MCP 清單、`BACKLOG.md` 待辦、`MAINTENANCE.md` 維護紀錄、`README.en.md` 英文說明、`CONTRIBUTING.md` 貢獻指南、`THIRD-PARTY-NOTICES.md` 第三方聲明 |
 
 ## 授權 License
 

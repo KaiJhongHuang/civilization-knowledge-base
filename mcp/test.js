@@ -40,6 +40,24 @@ const expect = [
   ["臺灣 地震 規模", /USGS 臺灣範圍地震|地震測報/],
   ["比特幣 價格", /Coinbase|Kraken|CoinGecko|Binance/],
 ];
+// English queries: same check, on English names and publishers
+const expectEn = [
+  ["US unemployment rate", /Bureau of Labor Statistics|FRED/],
+  ["earthquake catalog", /USGS|ISC|EMSC/],
+  ["euro exchange rates", /European Central Bank|ECB/],
+  ["clinical trials", /ClinicalTrials/],
+  ["UK legislation", /legislation\.gov\.uk/],
+  ["Kenya census", /Kenya National Bureau of Statistics/],
+  ["Brazil central bank interest rate", /Banco Central do Brasil/],
+  ["South Korea statistics", /KOSIS|Statistics Korea/],
+];
+const topEn = (query) => search(ix, { query }).results.map((r) => r.name + " " + r.publisher + " " + r.url);
+for (const [q, re] of expectEn) assert.ok(topEn(q).slice(0, 3).some((n) => re.test(n)), "search (en): " + q + " -> " + topEn(q).slice(0, 3).join(" | "));
+// result language follows the query unless lang is given; "latin america" is a region, not the United States
+assert.equal(search(ix, { query: "earthquake" }).lang, "en");
+assert.equal(search(ix, { query: "地震" }).lang, "zh");
+assert.equal(search(ix, { query: "earthquake", lang: "zh" }).lang, "zh");
+assert.ok(!search(ix, { query: "latin america inflation" }).results.slice(0, 3).every((r) => r.scope === "US"));
 // short Latin terms match whole words only ("ISS" must not hit "issues", "AI" must not hit "email")
 assert.ok(search(ix, { query: "ISS" }).total < 40, "ISS too broad");
 for (const [q, re] of expect) assert.ok(top(q).slice(0, 5).some((n) => re.test(n)), "search: " + q + " -> " + top(q).slice(0, 5).join(" | "));

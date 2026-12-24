@@ -103,3 +103,12 @@
 - 歷史、人物與文化 20：Pantheon、跨驗證歷史名人資料庫、Cliopatria、historical-basemaps、OpenHistoricalMap、World Historical Gazetteer、TGAZ（含 CHGIS）、PeriodO、D-PLACE、DRH、Clio Infra、HYDE 3.3、6000 年城市人口、經濟複雜度地圖集、Reliance on Science、SciSciNet-v2、PainterPalette、ArtGraph、WASABI、Grambank。
 - AI 與科研資訊層 16：OECD AI 事件與危害監測（以 LLM 判讀新聞）、MIT AI 風險資料庫、Semantic Scholar 資料集 API、FineWeb-Edu、Common Corpus、PubTator3、GH Archive、OpenSSF Scorecard、Stack Exchange 傾印、LiteLLM 模型價格表、models.dev、FMTI、unarXive 2024、Can I use、web-features、OpenReview API。
 - 不收約 60 筆，原因多為與既有條目重複、已停更（如 Cosmopedia、Ecosystem Graphs、OSS Insight、CSET ORCA、WHGI、T-REx、Freebase）、商業付費（Open Syllabus）、品質或維護狀態不明、無法機器讀取。PatentsView 已併入 USPTO Open Data Portal，不另列。
+
+## 2026-12-25 給全球使用者：英文介面與國名辨識
+
+- 英文說明：新增 `docs/README.en.md`、`docs/CONTRIBUTING.md`（中英）與兩個 issue 表單（新增來源、回報條目問題）。
+- 搜尋結果語言跟著查詢：查詢含中文回中文，否則回英文；MCP 的 `lang` 與命令列的 `--en`、`--zh`、`--lang` 可指定。命令列的標籤、取用說明、guide 與 fields 都有英文版。
+- 國名辨識從 31 國擴到約 190 國（`mcp/countries.js`，中英文國名），長名稱先比對（Papua New Guinea 不會被當成 Guinea）；`latin america` 等區域名不再被當成美國；`US`、`U.S.` 會辨識為美國。
+- scope 統一：18 筆把國名寫成全名的條目改為 ISO 兩碼（Taiwan→TW、Japan→JP、USA／United States→US、UK→GB、China→CN、Australia→AU）；`tools/validate.py` 新增檢查，scope 寫成英文國名會報錯。
+- 測試：`mcp/test.js` 新增 8 個英文查詢與語言判斷的檢查。另以 60 個英文查詢抽測，前三筆命中 57 個；未命中的三個是 GDP by country（World Bank 排第五）、CVE vulnerability（NVD 排第五）、container shipping rates（目錄沒有貨櫃運價來源，待補）。
+- 已知缺口：沒有 BLS 的 CPI 專屬條目（目前由 BLS Public Data API 與 FRED 涵蓋）。

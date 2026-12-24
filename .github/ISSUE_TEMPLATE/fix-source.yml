@@ -1,0 +1,19 @@
+name: Fix an entry · 回報條目問題
+description: A link is dead, a source moved, a rating or reach is wrong
+title: "Fix: "
+labels: ["fix"]
+body:
+  - type: input
+    id: id
+    attributes: { label: "Entry id or name · 條目編號或名稱", description: "The id looks like s1abcde; it is shown on the catalog page and in search results" }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What is wrong · 問題類型"
+      options: ["Dead link", "Source moved (new URL)", "Wrong rating", "Reach changed (now needs key / browser / is open)", "Wrong description", "Other"]
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: "Details · 說明", description: "What you saw, and the correct URL or value if you know it" }
+    validations: { required: true }
