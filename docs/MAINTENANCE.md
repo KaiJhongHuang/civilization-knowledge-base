@@ -78,4 +78,4 @@
 - 新增 26 筆（2385→2411）：AI 泡沫訊號 10 筆（美國普查局營建支出含資料中心、聯準會與英格蘭銀行金融穩定報告、PJM 容量拍賣、Synergy、Dell'Oro、CF Benchmarks 與 SemiAnalysis GPU 租價指數、Epoch 前沿 AI 公司資料、CBRE 資料中心趨勢）；工作與預言追蹤 4 筆（DORA、LinkedIn 勞動市場報告、Hudson Labs 馬斯克預言成績單、Long Bets）；之後可補清單 12 筆（FRI XPT、Vending-Bench 3、OSWorld 2.0、TWNIC 台灣網路報告、數位近用調查、DeepSeek／Mistral／NVIDIA 的 Hugging Face 組織頁、Gemini API 價格與棄用時程、METR 動態、AviList）。
 - 仍未解：Kalshi、Upwork、Stack Exchange API 在雲端環境讀不到；OpenCompass 榜單內容沒載出；其餘待確認項目記在維護工作檔。
 - 第三波第二輪：再查 132 筆仍待確認的條目，改網址 5、端點 6、樣本 2、reach 8、驗證 22（如 TBN v2.6 API 免金鑰、IMF GFS 新資料集頁、REST Countries v5 需金鑰、臺鐵新網域、戶政司村里別人口動態 ODRP061、World Bank GEP API、IERS 20 C04、LDA 搬到 lda.gov、NYPL Repo API 已停用）。新增 10 筆工作與取代訊號來源（勞動部職位空缺、JILPT 供需推估、澳洲就業預測、美國非雇主企業統計、Coursera、MBO Partners、CompTIA 科技就業月報、TrueUp、SignalFire、GitClear），總數 2421。第三輪再驗證 12 筆（WIS2 Global Discovery Catalogue 免金鑰 JSON、Getty SPARQL 搬到 data.getty.edu、UCUM 改指官方 GitHub 的 2.3 版 XML 等）。
-- 整理：合併 DeepSeek API 文件的重複條目（2421→2420）；NIST AI RMF 與 CAISI 條目依官方頁改名為 SI RMF 與 CAISSI（舊名保留在名稱與關鍵字）。
+- 整理：合併 DeepSeek API 文件的重複條目（2421→2420）；NIST AI RMF 與 CAISI 條目依官方頁改名為 SI RMF 與 CAISSI（舊名保留在名稱與關鍵字）。 另以瀏覽器確認 NOAA ONI v6（官方監測已改用 RONI）與 X API 文件搬到 docs.x.com、只剩按量計費。
