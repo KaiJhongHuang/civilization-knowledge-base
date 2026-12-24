@@ -65,20 +65,21 @@ function printResults(res, ix) {
   console.log("\n要看完整欄位（回傳格式、關鍵詞、替代路）：node mcp/cli.js get <id>");
 }
 
-// When the top results all need a key, a browser or are untested, also show the best ones a cloud session can fetch now.
+// When the first result needs a key, a browser or is untested, also show the best ones a cloud session can fetch now.
 function cloudFallback(res, ix, a) {
   const ok = (r) => r.reach === "o" || r.reach === "g";
-  if (a.reach || !res.results.length || res.results.slice(0, 3).some(ok)) return;
+  if (a.reach || !res.results.length || ok(res.results[0])) return;
   const more = search(ix, { ...a, reach: ["o", "g"], limit: 12 });
   // Here term coverage matters more than the country preference: keep the ones matching the most query terms.
   more.results = more.results.map((r, i) => ({ r, i })).sort((p, q) => (q.r.matched_terms || 0) - (p.r.matched_terms || 0) || p.i - q.i).map((o) => o.r);
-  const need = Math.max(1, (res.results[0].matched_terms || 1) - 1);
+  const top = res.results[0].matched_terms || 1;
+  const need = top >= 2 ? Math.max(2, top - 1) : 1;
   more.results = more.results.filter((r) => (r.matched_terms || 0) >= need).slice(0, 3);
   if (!more.results.length) {
-    console.log("\n前幾筆在雲端都拿不到（要金鑰、瀏覽器或未實測），目錄裡也沒有雲端直接可取的同類來源。");
+    console.log("\n第一筆在雲端拿不到（要金鑰、瀏覽器或未實測），目錄裡也沒有雲端直接可取的同類來源。");
     return;
   }
-  console.log("\n前幾筆在雲端都拿不到。雲端直接可取的同類來源：");
+  console.log("\n第一筆在雲端拿不到（要金鑰、瀏覽器或未實測）。雲端直接可取的同類來源：");
   for (const r of more.results) {
     const x = ix.byId.get(r.id);
     console.log(`- ${x.name}｜${x.tier}・reach ${x.reach}・id ${r.id}｜${x.sample || x.endpoint || x.url}`);
@@ -97,7 +98,7 @@ const GUIDE = `地球文明知識庫：用法
    - 用具體名詞（指標、資料集、機關、法規），中英文都可；詞少比詞多好。
    - 句子裡寫國名（臺灣、日本、美國）會把該國來源排前面；也可加 --scope TW。
    - 篩選：--cloud（只列雲端直接拿得到的 o、g）  --tier S,A  --reach o,g  --field V.4  --verified  --example  --limit 5  --en
-   - 前三筆都拿不到時，結果最後會附上雲端直接可取的同類來源。
+   - 第一筆在雲端拿不到時，結果最後會附上雲端直接可取的同類來源。
 2. 看結果：排序已考慮權威度、實測與否、可取用性。優先 S、A，有 ✓ 日期與「範例」的最好用。
    「取用」一行告訴你在雲端 session 怎麼拿：shell（只通 GitHub）、WebFetch、金鑰、瀏覽器。
 3. 需要時 get <id> 看完整欄位：returns（回傳格式與欄位）、keys、alt（被擋時的 GitHub 替代路）。
