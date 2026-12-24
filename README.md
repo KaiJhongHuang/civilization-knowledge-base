@@ -17,6 +17,8 @@
 npx -y github:KaiJhongHuang/civilization-knowledge-base
 ```
 
+有 shell 的 AI session 不必接 MCP：`git clone --depth 1` 後執行 `node mcp/cli.js "關鍵詞"`，就能用同一套排序搜尋，輸出會寫明在雲端怎麼拿到資料（見 [mcp/README.md](mcp/README.md)）。
+
 提供四個唯讀工具：`search_sources`（搜尋）、`get_source`（單筆完整資料）、`list_fields`（分類表）、`get_guide`（用法說明）。本機用 stdio，遠端可部署到 Cloudflare Workers。詳見 [mcp/README.md](mcp/README.md)。
 
 ## catalog.json 欄位
@@ -52,7 +54,7 @@ npx -y github:KaiJhongHuang/civilization-knowledge-base
 |---|---|
 | `catalog.json`、`taxonomy.json` | 資料本體，其他檔案都由它們產生或讀取 |
 | `index.html`、`catalog.html`、`taxonomy.js`、`stats.json` | 靜態網站（GitHub Pages），不需建置 |
-| `mcp/` | MCP 伺服器：`core.js` 共用邏輯、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
+| `mcp/` | MCP 伺服器與命令列：`core.js` 共用邏輯、`cli.js` 命令列搜尋、`stdio.js` 本機、`worker.js` 遠端、`test.js` 自我測試 |
 | `tools/` | `merge.py` 合併、`validate.py` 檢查、`stats.py` 統計 |
 | `docs/` | `RUBRIC.md` 評級方法、`ROUTES.md` 實測筆記、`OFFICIAL-MCP-SERVERS.md` 各機構官方 MCP 清單、`BACKLOG.md` 待辦、`MAINTENANCE.md` 維護紀錄、`THIRD-PARTY-NOTICES.md` 第三方聲明 |
 

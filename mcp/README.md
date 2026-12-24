@@ -42,6 +42,19 @@ Claude Desktop 或其他用設定檔的用戶端：
 
 本機版讀的是下載當時的 `catalog.json`。設環境變數 `CKB_REMOTE=1` 會改讀網站上的最新版。
 
+## 命令列（給有 shell 的 AI session 與人）CLI
+
+不需要 MCP 用戶端：clone 之後直接搜尋，輸出是每筆幾行的純文字，含「在雲端 session 怎麼拿到資料」。
+
+```
+git clone -q --depth 1 https://github.com/KaiJhongHuang/civilization-knowledge-base /tmp/ckb
+node /tmp/ckb/mcp/cli.js "台積電 月營收"
+node /tmp/ckb/mcp/cli.js search "CPI" --scope US --tier S,A --limit 5
+node /tmp/ckb/mcp/cli.js get <id>
+node /tmp/ckb/mcp/cli.js fields V
+node /tmp/ckb/mcp/cli.js guide
+```
+
 ## 遠端使用（Streamable HTTP）Remote
 
 網頁版與手機版的 AI 助理只能接遠端伺服器。`mcp/worker.js` 是給 Cloudflare Workers 的版本，無狀態、不需登入，資料從 GitHub Pages 讀取並快取十分鐘，所以目錄更新後不必重新部署。

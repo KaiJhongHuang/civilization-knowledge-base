@@ -34,7 +34,12 @@ const expect = [
   ["臺灣消費者物價指數年增率", /主計總處|物價/],
   ["RFC", /RFC|IETF/],
   ["實價登錄", /實價登錄/],
+  ["備轉容量率", /今日系統供需/],
+  ["ISS 國際太空站 位置", /國際太空站|ISS/],
+  ["SpaceX 下一次發射", /Launch Library|SpaceX/],
 ];
+// short Latin terms match whole words only ("ISS" must not hit "issues", "AI" must not hit "email")
+assert.ok(search(ix, { query: "ISS" }).total < 40, "ISS too broad");
 for (const [q, re] of expect) assert.ok(top(q).slice(0, 5).some((n) => re.test(n)), "search: " + q + " -> " + top(q).slice(0, 5).join(" | "));
 assert.ok(call("search_sources", { query: "law", scope: "JP", tier: ["S"] }).results.every((r) => r.scope === "JP" && r.tier === "S"));
 assert.ok(call("search_sources", { field: "IX.8", limit: 50 }).results.every((r) => r.field.startsWith("IX.8 ")));

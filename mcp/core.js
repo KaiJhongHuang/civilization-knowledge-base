@@ -92,8 +92,17 @@ function terms(q) {
 
 // How well one term matches one field: 1 = substring hit; for longer CJK terms, the share of
 // character bigrams found (so "臺灣消費者物價指數" still finds "消費者物價指數").
+// Short Latin terms (AI, ISS, BMI, CPI ...) must match a whole word, or they hit "imaging", "issues", "submitted".
+const reCache = new Map();
+function has(field, w) {
+  if (isCJK(w) || w.length > 4) return field.includes(w);
+  let re = reCache.get(w);
+  if (!re) reCache.set(w, (re = new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)")));
+  return re.test(field);
+}
+
 function hit(field, w) {
-  if (field.includes(w)) return 1;
+  if (has(field, w)) return 1;
   if (isCJK(w) && w.length >= 4) {
     let n = 0;
     for (let i = 0; i < w.length - 1; i++) if (field.includes(w.slice(i, i + 2))) n++;
@@ -109,7 +118,7 @@ export function search(ix, a = {}) {
   const N = ix.rows.length;
   const idf = ws.map((w) => {
     let df = 0;
-    for (const r of ix.rows) if (r.f.name.includes(w) || r.f.keys.includes(w) || r.f.sector.includes(w) || r.f.pub.includes(w) || r.f.rest.includes(w)) df++;
+    for (const r of ix.rows) if (has(r.f.name, w) || has(r.f.keys, w) || has(r.f.sector, w) || has(r.f.pub, w) || has(r.f.rest, w)) df++;
     return Math.log(1 + N / (1 + df));
   });
   const limit = Math.min(Math.max(a.limit || 10, 1), 50);
