@@ -37,6 +37,8 @@ const expect = [
   ["備轉容量率", /今日系統供需/],
   ["ISS 國際太空站 位置", /國際太空站|ISS/],
   ["SpaceX 下一次發射", /Launch Library|SpaceX/],
+  ["臺灣 地震 規模", /USGS 臺灣範圍地震|地震測報/],
+  ["比特幣 價格", /Coinbase|Kraken|CoinGecko|Binance/],
 ];
 // short Latin terms match whole words only ("ISS" must not hit "issues", "AI" must not hit "email")
 assert.ok(search(ix, { query: "ISS" }).total < 40, "ISS too broad");

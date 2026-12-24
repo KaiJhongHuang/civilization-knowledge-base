@@ -4,6 +4,7 @@
 //
 //   node mcp/cli.js "台積電 月營收"            search (default command)
 //   node mcp/cli.js search "CPI" --scope US --tier S,A --reach o,g --limit 5
+//   node mcp/cli.js "空氣品質" --cloud           only sources a cloud session can fetch now (reach o or g)
 //   node mcp/cli.js get s1abcde               one source in full (id from search, or a name)
 //   node mcp/cli.js fields [V]                fields and source counts; with a branch, what each covers
 //   node mcp/cli.js guide                     how to read the output and fetch the data
@@ -54,12 +55,34 @@ function printResults(res, ix) {
     console.log(`\n${i + 1}. ${x.name}｜${x.publisher}`);
     console.log(`   ${x.tier}・reach ${x.reach}・${v}・${x.scope}・${r.field}・id ${r.id}`);
     console.log(`   取用：${access(x)}`);
+    const host = (u) => (String(u).match(/^https?:\/\/([^/]+)/) || [])[1];
+    const main = x.sample || x.endpoint;
     if (x.sample) console.log(`   範例：${x.sample}`);
     else if (x.endpoint) console.log(`   端點：${x.endpoint}`);
-    else console.log(`   網址：${x.url}`);
+    if (!main || host(main) !== host(x.url)) console.log(`   網址：${x.url}`);
     if (x.note) console.log(`   說明：${cut(x.note, 140)}`);
   });
   console.log("\n要看完整欄位（回傳格式、關鍵詞、替代路）：node mcp/cli.js get <id>");
+}
+
+// When the top results all need a key, a browser or are untested, also show the best ones a cloud session can fetch now.
+function cloudFallback(res, ix, a) {
+  const ok = (r) => r.reach === "o" || r.reach === "g";
+  if (a.reach || !res.results.length || res.results.slice(0, 3).some(ok)) return;
+  const more = search(ix, { ...a, reach: ["o", "g"], limit: 12 });
+  // Here term coverage matters more than the country preference: keep the ones matching the most query terms.
+  more.results = more.results.map((r, i) => ({ r, i })).sort((p, q) => (q.r.matched_terms || 0) - (p.r.matched_terms || 0) || p.i - q.i).map((o) => o.r);
+  const need = Math.max(1, (res.results[0].matched_terms || 1) - 1);
+  more.results = more.results.filter((r) => (r.matched_terms || 0) >= need).slice(0, 3);
+  if (!more.results.length) {
+    console.log("\n前幾筆在雲端都拿不到（要金鑰、瀏覽器或未實測），目錄裡也沒有雲端直接可取的同類來源。");
+    return;
+  }
+  console.log("\n前幾筆在雲端都拿不到。雲端直接可取的同類來源：");
+  for (const r of more.results) {
+    const x = ix.byId.get(r.id);
+    console.log(`- ${x.name}｜${x.tier}・reach ${x.reach}・id ${r.id}｜${x.sample || x.endpoint || x.url}`);
+  }
 }
 
 function printSource(x) {
@@ -73,7 +96,8 @@ const GUIDE = `地球文明知識庫：用法
 1. 搜尋：node mcp/cli.js "具體的詞"   例："台積電 月營收"、"CPI 美國"、"地震 臺灣"
    - 用具體名詞（指標、資料集、機關、法規），中英文都可；詞少比詞多好。
    - 句子裡寫國名（臺灣、日本、美國）會把該國來源排前面；也可加 --scope TW。
-   - 篩選：--tier S,A  --reach o,g  --field V.4  --verified  --example  --limit 5  --en
+   - 篩選：--cloud（只列雲端直接拿得到的 o、g）  --tier S,A  --reach o,g  --field V.4  --verified  --example  --limit 5  --en
+   - 前三筆都拿不到時，結果最後會附上雲端直接可取的同類來源。
 2. 看結果：排序已考慮權威度、實測與否、可取用性。優先 S、A，有 ✓ 日期與「範例」的最好用。
    「取用」一行告訴你在雲端 session 怎麼拿：shell（只通 GitHub）、WebFetch、金鑰、瀏覽器。
 3. 需要時 get <id> 看完整欄位：returns（回傳格式與欄位）、keys、alt（被擋時的 GitHub 替代路）。
@@ -88,7 +112,7 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i];
     if (!t.startsWith("--")) a._.push(t);
-    else if (["verified", "example", "en"].includes(t.slice(2))) a[t.slice(2)] = true;
+    else if (["verified", "example", "en", "cloud"].includes(t.slice(2))) a[t.slice(2)] = true;
     else a[t.slice(2)] = argv[++i];
   }
   return a;
@@ -106,7 +130,7 @@ if (cmd === "guide") {
   const ix = buildIndex(catalog, taxonomy);
   const list = (s) => (s ? String(s).split(",").map((t) => t.trim()).filter(Boolean) : undefined);
   if (cmd === "search") {
-    const res = search(ix, {
+    const opts = {
       query: args._.join(" "),
       scope: args.scope,
       field: args.field,
@@ -116,8 +140,11 @@ if (cmd === "guide") {
       has_example: args.example,
       lang: args.en ? "en" : "zh",
       limit: Number(args.limit) || 8,
-    });
+    };
+    if (args.cloud) opts.reach = ["o", "g"];
+    const res = search(ix, opts);
     printResults(res, ix);
+    cloudFallback(res, ix, opts);
   } else if (cmd === "get") {
     const q = args._.join(" ");
     const x = /^s[0-9a-z]+$/.test(q) ? getSource(ix, { id: q }) : getSource(ix, { name: q });

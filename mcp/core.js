@@ -78,16 +78,18 @@ const STOP = new Set("the a an of in on for to by and or how many much what whic
 function terms(q) {
   let s = " " + nz(q) + " ";
   const scopes = new Set();
+  const words = [];
   for (const [w, cc] of Object.entries(SCOPE_OF)) {
     const cjk = isCJK(w);
     const re = cjk ? null : new RegExp("[^a-z]" + w.replace(/ /g, "\\s+") + "[^a-z]");
     if (cjk ? s.includes(w) : re.test(s)) {
       scopes.add(cc);
+      words.push(w);
       s = cjk ? s.split(w).join(" ") : s.replace(re, " ");
     }
   }
   const ws = s.split(/[\s,，、;；:：()（）「」"'?？!！。.\/]+/).filter((w) => w && !(w.length < 2 && !isCJK(w)) && !STOP.has(w));
-  return { ws, scopes };
+  return { ws, scopes, words };
 }
 
 // How well one term matches one field: 1 = substring hit; for longer CJK terms, the share of
@@ -113,7 +115,7 @@ function hit(field, w) {
 }
 
 export function search(ix, a = {}) {
-  const { ws, scopes } = a.query ? terms(a.query) : { ws: [], scopes: new Set() };
+  const { ws, scopes, words } = a.query ? terms(a.query) : { ws: [], scopes: new Set(), words: [] };
   // Rare terms count more than common ones.
   const N = ix.rows.length;
   const idf = ws.map((w) => {
@@ -141,9 +143,10 @@ export function search(ix, a = {}) {
       const w = ws[i];
       const t = 100 * hit(r.f.name, w) + 40 * hit(r.f.keys, w) + 20 * hit(r.f.sector, w) + 15 * hit(r.f.pub, w) + 8 * hit(r.f.rest, w);
       if (t > 0) matched++;
-      s += t * idf[i];
+      s += t * idf[i] * idf[i]; // squared: a rare, specific term outweighs a generic one like "price" or "index"
     }
-    const inScope = scopes.has(x.scope);
+    // A global source named after the country (e.g. "USGS 臺灣範圍地震") counts as in scope too.
+    const inScope = scopes.has(x.scope) || words.some((w) => r.f.name.includes(w));
     if (scopes.size) {
       if (inScope) {
         matched++;
