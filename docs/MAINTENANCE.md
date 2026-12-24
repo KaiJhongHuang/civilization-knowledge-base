@@ -93,3 +93,13 @@
 - 仍未解：Kalshi、Upwork、Stack Exchange API 在雲端環境讀不到；OpenCompass 榜單內容沒載出；其餘待確認項目記在維護工作檔。
 - 第三波第二輪：再查 132 筆仍待確認的條目，改網址 5、端點 6、樣本 2、reach 8、驗證 22（如 TBN v2.6 API 免金鑰、IMF GFS 新資料集頁、REST Countries v5 需金鑰、臺鐵新網域、戶政司村里別人口動態 ODRP061、World Bank GEP API、IERS 20 C04、LDA 搬到 lda.gov、NYPL Repo API 已停用）。新增 10 筆工作與取代訊號來源（勞動部職位空缺、JILPT 供需推估、澳洲就業預測、美國非雇主企業統計、Coursera、MBO Partners、CompTIA 科技就業月報、TrueUp、SignalFire、GitClear），總數 2421。第三輪再驗證 12 筆（WIS2 Global Discovery Catalogue 免金鑰 JSON、Getty SPARQL 搬到 data.getty.edu、UCUM 改指官方 GitHub 的 2.3 版 XML 等）。
 - 整理：合併 DeepSeek API 文件的重複條目（2421→2420）；NIST AI RMF 與 CAISI 條目依官方頁改名為 SI RMF 與 CAISSI（舊名保留在名稱與關鍵字）。 另以瀏覽器確認 NOAA ONI v6（官方監測已改用 RONI）與 X API 文件搬到 docs.x.com、只剩按量計費。
+
+## 2026-12-24 用程式或 AI 整理的知識集
+
+搜尋別人用程式或大型語言模型（LLM）搜集、抽取、整理後公開的知識集（知識圖譜、結構化資料集、可查詢的 API），分三路：通用知識圖譜與百科衍生、歷史人物文化與科技演進、AI 與科研資訊層。每筆的說明都寫明內容怎麼產生；LLM 抽取或生成的內容最高給 B，AI 生成百科與 LLM 生成知識庫給 C，說明寫明不能當事實來源。
+
+- 新增 55 筆（2432→2487），其中 25 筆今天實測（GitHub 資料用 raw 與 git 確認，其他打開網頁或端點）；網頁抓取回舊快取的未填驗證日。
+- 通用知識圖譜 19：DBpedia（SPARQL 實測回 JSON，補 Wikidata 查詢服務的替代路）、YAGO 4.5、QLever、ConceptNet、ATOMIC 2020、CSKG、EventKG、Wikidata5M、WikiKG90Mv2、CaLiGraph、GPTKB（整份由 LLM 生成）、BabelNet、ORKG、OpenCitations、Wikipedia Citations、Wikimedia 結構化內容、KILT、Kiwix、Grokipedia（AI 生成百科）。
+- 歷史、人物與文化 20：Pantheon、跨驗證歷史名人資料庫、Cliopatria、historical-basemaps、OpenHistoricalMap、World Historical Gazetteer、TGAZ（含 CHGIS）、PeriodO、D-PLACE、DRH、Clio Infra、HYDE 3.3、6000 年城市人口、經濟複雜度地圖集、Reliance on Science、SciSciNet-v2、PainterPalette、ArtGraph、WASABI、Grambank。
+- AI 與科研資訊層 16：OECD AI 事件與危害監測（以 LLM 判讀新聞）、MIT AI 風險資料庫、Semantic Scholar 資料集 API、FineWeb-Edu、Common Corpus、PubTator3、GH Archive、OpenSSF Scorecard、Stack Exchange 傾印、LiteLLM 模型價格表、models.dev、FMTI、unarXive 2024、Can I use、web-features、OpenReview API。
+- 不收約 60 筆，原因多為與既有條目重複、已停更（如 Cosmopedia、Ecosystem Graphs、OSS Insight、CSET ORCA、WHGI、T-REx、Freebase）、商業付費（Open Syllabus）、品質或維護狀態不明、無法機器讀取。PatentsView 已併入 USPTO Open Data Portal，不另列。
