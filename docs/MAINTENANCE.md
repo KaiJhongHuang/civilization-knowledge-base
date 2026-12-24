@@ -69,3 +69,11 @@
 
 - 涵蓋：各國官方勞動與 AI 使用統計（美國 BLS AI 暴露分類、CPS、BTOS、HTOPS；Eurostat、ONS、加拿大；日本厚生勞動省、總務省、job tag、IPA；韓國 고용24 與網路使用調查；臺灣勞動部職類別薪資、無薪假、國發會人才供需）、AI 採用調查（FRED 生成式 AI 採用、Gallup、Pew、McKinsey、BCG、Microsoft、OpenAI Signals）、AI 評測排行榜（Terminal-Bench、OSWorld、HELM、HAL、SEAL、LMArena 資料集、HLE、MathArena、BFCL 等）、實驗室一手發布（OpenAI／DeepMind 安全框架、API 棄用與價格、DeepMind 模型卡、Frontier Model Forum、UK AISI 趨勢報告、OECD 廣島報告框架）、預測平臺與前緣人物（Metaculus、Polymarket、Kalshi、LEAP、ESPAI、AI 2027、Altman、Amodei、Import AI、GTC）、能源與算力成本（IEA 能源與 AI、LBNL、NREL ATB、Lazard、BNEF、IRENA、Epoch 資料中心與硬體、Azure 價格 API、CME 算力期貨）、機器人（JARA、A3、中國國家統計局）。
 - 值得注意：BLS 的 AI 暴露分類頁標題已改為「SI（Super Intelligence）exposure categories」；Vending-Bench 2 已於 2026-12 退役；Epoch GPU 叢集資料集已停止維護；Metaculus 條款禁止拿資料評估 AI 模型；CSIS 太空發射成本頁停在 2022。
+
+## 2026-12-24 第三波（待人工條目、讀不到條目、有期限條目、新來源）
+
+- 第二輪留下待人工確認的 132 筆逐筆再查，加上第一輪待查 18 筆與 13 筆改用瀏覽器重測：改網址 21、改端點 7、改樣本 4、改 reach 7、補說明 43、更新驗證日 45。
+- 有期限的條目：Wikimedia 傾印端點改指 MediaWiki Content File Exports（舊 XML 傾印 2027-01 停止）；Federal Reserve Board Data Download 改指 FRED 的聯準會資料專區（DDP 預製資料包 2027-03-31 停用、頁面 2027-07-01 下架）。
+- 值得注意：NIST AI RMF 頁改為 SI Risk Management Framework、CAISI 改名 CAISSI；xAI 新聞頁轉到 SpaceX Super Intelligence；美國普查局 BTOS 的 AI 使用題改稱 SI（formerly AI）Use；WDCGG 停止註冊、公開資料免登入；Discogs API 每個請求都要認證。
+- 新增 26 筆（2385→2411）：AI 泡沫訊號 10 筆（美國普查局營建支出含資料中心、聯準會與英格蘭銀行金融穩定報告、PJM 容量拍賣、Synergy、Dell'Oro、CF Benchmarks 與 SemiAnalysis GPU 租價指數、Epoch 前沿 AI 公司資料、CBRE 資料中心趨勢）；工作與預言追蹤 4 筆（DORA、LinkedIn 勞動市場報告、Hudson Labs 馬斯克預言成績單、Long Bets）；之後可補清單 12 筆（FRI XPT、Vending-Bench 3、OSWorld 2.0、TWNIC 台灣網路報告、數位近用調查、DeepSeek／Mistral／NVIDIA 的 Hugging Face 組織頁、Gemini API 價格與棄用時程、METR 動態、AviList）。
+- 仍未解：Kalshi、Upwork、Stack Exchange API 在雲端環境讀不到；OpenCompass 榜單內容沒載出；其餘待確認項目記在維護工作檔。
