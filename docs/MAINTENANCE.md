@@ -112,3 +112,4 @@
 - scope 統一：18 筆把國名寫成全名的條目改為 ISO 兩碼（Taiwan→TW、Japan→JP、USA／United States→US、UK→GB、China→CN、Australia→AU）；`tools/validate.py` 新增檢查，scope 寫成英文國名會報錯。
 - 測試：`mcp/test.js` 新增 8 個英文查詢與語言判斷的檢查。另以 60 個英文查詢抽測，前三筆命中 57 個；未命中的三個是 GDP by country（World Bank 排第五）、CVE vulnerability（NVD 排第五）、container shipping rates（目錄沒有貨櫃運價來源，待補）。
 - 已知缺口：沒有 BLS 的 CPI 專屬條目（目前由 BLS Public Data API 與 FRED 涵蓋）。
+- 各國核心來源：新增 4 筆國家統計機關（瑞典 SCB、挪威 SSB、丹麥 DST、緬甸 CSO），都是當天以搜尋結果的官方網址開頁確認。原定補 48 國（非洲、亞洲與中東、歐洲與美洲各 16 國，每國統計局、央行、法規庫），因雲端工作階段兩度重啟、且自行組出的網址會觸發權限詢問而未完成；尚未補的國家清單與做法見 `docs/BACKLOG.md`「各國核心來源」。

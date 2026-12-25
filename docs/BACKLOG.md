@@ -55,3 +55,17 @@
 - 轉址到另一網域，需以新網址再測：Cboe VIX 歷史資料（cdn-api.cboe.com）
 - 回空白內容：EUR-Lex 的 ELI 網址（歐盟人工智慧法）
 - 氣象署開放資料平臺的資料集頁需要 JavaScript，API 需授權碼；顯著有感地震、自動氣象站、雨量站、颱風警報四筆仍經 data.gov.tw，待改指向氣象署 API 並以授權碼實測
+
+## 各國核心來源（2026-12-25 起）
+
+目標：每個國家至少有國家統計機關（VI.12）、央行統計頁（V.2）、官方法規庫或公報（VI.2）三筆。目前約 50 國有條目。
+
+做法：先用搜尋找到機關官網，只開搜尋結果裡出現過的網址（自行組出的網址在雲端會觸發權限詢問）；開頁確認是機關自己的網站才填 `verified`；只有在頁面上看到文件化的 API 才填 `endpoint`。
+
+第一批待補（依人口與資料開放程度挑選）：
+
+- 非洲：CD、TZ、UG、DZ、SD、AO、MZ、CI、CM、MG、SN、ZM、ZW、RW、TN、NE（CI、SN、NE 共用 BCEAO，CM 用 BEAC，區域央行各收一筆）
+- 亞洲與中東：MM（統計局已收，缺央行與法規）、IQ、UZ、NP、LK、KZ、KH、JO、AZ、LA、PG、MN、QA、KW、OM、GE
+- 歐洲與美洲：SE、NO、DK（統計局已收，缺央行與法規）、FI、RO、BE、PT、GR、CZ、HU、AT、IE、EC、GT、BO、DO
+
+其他已知缺口：貨櫃運價（目錄沒有來源）、美國 CPI 專屬條目（bls.gov 擋自動化連線，目前由 BLS Public Data API 與 FRED 涵蓋）。
